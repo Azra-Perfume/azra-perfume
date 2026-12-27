@@ -1,12 +1,11 @@
-# AZRA website details to confirm
+# AZRA content details to confirm
 
-These details were not confirmed in the supplied public-facing website content, so the site asks customers to contact AZRA instead of making a claim.
+The site does not make claims for these unconfirmed details. AZRA can update the copy when the business confirms them.
 
-- Current price for each perfume, attar and gift set.
-- Fragrance notes and scent descriptions for each product.
-- Product sizes / volumes and exact contents of each gift pairing.
-- Current availability and any product variations.
-- Delivery areas, estimated delivery times and delivery charges.
-- The exact product photos to use in place of the concept images.
-- Public business address and any additional contact channels, if AZRA wants them listed.
-- Public canonical website URL for SEO metadata, once the site has a final domain.
+- Current price for every perfume, attar and gift set.
+- Fragrance notes and product-specific scent descriptions.
+- Product sizes / volumes and exact gift set contents.
+- Current availability and product variations.
+- Delivery areas, expected delivery timing and delivery charges.
+- Final photographs of the exact products customers will receive.
+- Public business address and any other contact channels, if AZRA wants them listed.
