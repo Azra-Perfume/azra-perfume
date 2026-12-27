@@ -103,9 +103,11 @@
       <div class="finder-intro reveal"><p class="eyebrow" data-i18n="finderKicker">Follow your curiosity</p><h2 id="finder-title" data-i18n="finderTitle">Where does your scent story begin?</h2><p data-i18n="finderText">Choose a format, then explore the names in that part of the collection.</p></div>
       <div class="constellation-wrap reveal">
         <svg class="constellation-lines" viewBox="0 0 760 290" aria-hidden="true"><path d="M90 190 208 80 318 170 438 52 560 154 677 77M208 80 224 236 318 170 390 260 560 154 602 244"/><circle cx="90" cy="190" r="3"/><circle cx="208" cy="80" r="3"/><circle cx="318" cy="170" r="3"/><circle cx="438" cy="52" r="3"/><circle cx="560" cy="154" r="3"/><circle cx="677" cy="77" r="3"/></svg>
-        <button class="constellation-node node-one" type="button" data-format="perfume"><span class="node-dot"></span><span data-i18n="finderPerfume">Perfume</span></button>
-        <button class="constellation-node node-two" type="button" data-format="attar"><span class="node-dot"></span><span data-i18n="finderAttar">Attar</span></button>
-        <button class="constellation-node node-three" type="button" data-format="gift"><span class="node-dot"></span><span data-i18n="finderGift">Gift pairings</span></button>
+        <div class="constellation-choices">
+          <button class="constellation-node" type="button" data-format="perfume" aria-pressed="false"><span class="node-index">01</span><span class="node-copy"><strong data-i18n="finderPerfume">Perfume</strong><small data-i18n="finderPerfumeDetail">Explore the perfume collection</small></span><span class="node-arrow" aria-hidden="true">↗</span></button>
+          <button class="constellation-node" type="button" data-format="attar" aria-pressed="false"><span class="node-index">02</span><span class="node-copy"><strong data-i18n="finderAttar">Attar</strong><small data-i18n="finderAttarDetail">Discover the attar option</small></span><span class="node-arrow" aria-hidden="true">↗</span></button>
+          <button class="constellation-node" type="button" data-format="gift" aria-pressed="false"><span class="node-index">03</span><span class="node-copy"><strong data-i18n="finderGift">Gift pairings</strong><small data-i18n="finderGiftDetail">See fragrance pairings</small></span><span class="node-arrow" aria-hidden="true">↗</span></button>
+        </div>
         <p class="constellation-result" id="finder-result" aria-live="polite" data-i18n="finderHint">Select a point in the constellation.</p>
       </div>
       <a class="finder-link" href="#collection"><span data-i18n="seeAll">See the full collection</span><span aria-hidden="true">↗</span></a>
