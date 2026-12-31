@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AZRA — Quiet Botanical Fragrance Exhibition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "env-ivory": "#F7F4EE",
+              "env-olive": "#EAECE4",
+              "env-stone": "#EDE7DE",
+              "env-rose": "#F2E5E2",
+              "env-sage": "#E4EAE4",
+              "env-sand": "#F3ECE0",
+              "env-charcoal": "#2B2A27",
+              "on-env-charcoal": "#F7F0E5",
+              "light-primary": "#424837",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#5A604E",
+              "light-on-primary-container": "#D4DAC4",
+              "light-secondary": "#785651",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#FDD0C8",
+              "light-on-secondary-container": "#795751",
+              "light-tertiary": "#404937",
+              "light-on-tertiary": "#FFFFFF",
+              "light-tertiary-container": "#57614D",
+              "light-on-tertiary-container": "#D1DBC3",
+              "light-error": "#BA1A1A",
+              "light-on-error": "#FFFFFF",
+              "light-error-container": "#FFDAD6",
+              "light-on-error-container": "#93000A",
+              "light-background": "#F7F4EE",
+              "light-on-background": "#1E1B15",
+              "light-surface": "#F7F4EE",
+              "light-surface-dim": "#E0D9CE",
+              "light-surface-bright": "#FFF8F0",
+              "light-surface-container-lowest": "#FFFFFF",
+              "light-surface-container-low": "#FAF3E7",
+              "light-surface-container": "#F4EDE2",
+              "light-surface-container-high": "#EFE7DC",
+              "light-surface-container-highest": "#E9E2D7",
+              "light-on-surface": "#1E1B15",
+              "light-surface-variant": "#E3E3D9",
+              "light-on-surface-variant": "#464840",
+              "light-outline": "#76786F",
+              "light-outline-variant": "#C7C7BD",
+              "light-inverse-surface": "#333029",
+              "light-inverse-on-surface": "#F7F0E5",
+              "light-inverse-primary": "#C3C9B3",
+              "dark-primary": "#C3C9B3",
+              "dark-on-primary": "#2D3223",
+              "dark-primary-container": "#5A604E",
+              "dark-on-primary-container": "#D4DAC4",
+              "dark-secondary": "#E9BCB5",
+              "dark-on-secondary": "#452925",
+              "dark-secondary-container": "#61413C",
+              "dark-on-secondary-container": "#D9AEA8",
+              "dark-tertiary": "#C0CAB2",
+              "dark-on-tertiary": "#2A3322",
+              "dark-tertiary-container": "#57614D",
+              "dark-on-tertiary-container": "#D1DBC3",
+              "dark-error": "#FFB4AB",
+              "dark-on-error": "#690005",
+              "dark-error-container": "#93000A",
+              "dark-on-error-container": "#FFDAD6",
+              "dark-background": "#16130D",
+              "dark-on-background": "#E9E2D7",
+              "dark-surface": "#16130D",
+              "dark-surface-dim": "#16130D",
+              "dark-surface-bright": "#3C3931",
+              "dark-surface-container-lowest": "#100E08",
+              "dark-surface-container-low": "#1E1B15",
+              "dark-surface-container": "#221F19",
+              "dark-surface-container-high": "#2D2A23",
+              "dark-surface-container-highest": "#38342D",
+              "dark-on-surface": "#E9E2D7",
+              "dark-surface-variant": "#464840",
+              "dark-on-surface-variant": "#C7C7BD",
+              "dark-outline": "#909188",
+              "dark-outline-variant": "#464840",
+              "dark-inverse-surface": "#E9E2D7",
+              "dark-inverse-on-surface": "#333029",
+              "dark-inverse-primary": "#5B614F",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "64px",
+              "section-lg": "96px",
+              "page-margin": "24px",
+            },
+            fontFamily: {
+              display: ['"Gelasio"', "sans-serif"],
+              headline: ['"Gelasio"', "sans-serif"],
+              title: ['"Commissioner"', "sans-serif"],
+              body: ['"Commissioner"', "sans-serif"],
+              label: ['"Commissioner"', "sans-serif"],
+              mono: ['"Source Code Pro"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "72px",
+                {
+                  lineHeight: "76px",
+                  letterSpacing: "-1.5px",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "500",
+                },
+              ],
+              "display-md": [
+                "48px",
+                {
+                  lineHeight: "54px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "400",
+                },
+              ],
+              "display-md-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-lg": [
+                "36px",
+                {
+                  lineHeight: "42px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "headline-sm": [
+                "24px",
+                { lineHeight: "30px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "title-lg": [
+                "20px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "title-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "16px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "16px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.25px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-sm": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "400",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "180ms",
+              "image-swap": "420ms",
+              "surface-enter": "360ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "image-swap": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "cubic-bezier(0.2, 0, 0, 1)",
+              "image-swap": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Commissioner:wght@400;500&amp;family=Source+Code+Pro&amp;family=Noto+Serif+Bengali:wght@400;500&amp;family=Hind+Siliguri:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html[lang="bn"] .font-headline,
+      html[lang="bn"] .font-display {
+        font-family: "Noto Serif Bengali", "Gelasio", serif;
+      }
+      html[lang="bn"] .font-body,
+      html[lang="bn"] .font-label,
+      html[lang="bn"] .font-title {
+        font-family: "Hind Siliguri", "Commissioner", sans-serif;
+        line-height: 1.7;
+      }
+      .azra-hero-wordmark {
+        font-size: clamp(4.5rem, 11vw, 9.5rem);
+        line-height: 0.92;
+        letter-spacing: -0.03em;
+      }
+      .azra-reveal {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 600ms cubic-bezier(0.2, 0, 0, 1),
+          transform 600ms cubic-bezier(0.2, 0, 0, 1);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .azra-reveal {
+          transition: none !important;
+          transform: none !important;
+        }
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+      .product-card-img-alt {
+        opacity: 0;
+        transition:
+          opacity 420ms cubic-bezier(0.25, 0.1, 0.25, 1),
+          transform 520ms cubic-bezier(0.2, 0, 0, 1);
+      }
+      .product-gallery-card:hover .product-card-img-alt,
+      .product-gallery-card:focus-within .product-card-img-alt {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      .product-gallery-card:hover .product-card-img-main,
+      .product-gallery-card:focus-within .product-card-img-main {
+        opacity: 0;
+      }
+      .product-card-img-main {
+        transition: opacity 420ms cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+    </style>
+</head>
+<body class="bg-env-ivory text-light-on-surface antialiased selection:bg-light-primary selection:text-light-on-primary">
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Sticky Navigation -->
+<header class="sticky top-0 z-40 bg-env-ivory border-b border-light-outline-variant">
+<div class="max-w-[1440px] mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+<a class="font-headline text-headline-sm tracking-widest text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" data-design-text-token="headline-sm" href="#top">AZRA</a>
+<nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+<a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_shop" href="#collection">Shop</a>
+<a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_combos" href="#combos">Combos</a>
+<a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_about" href="#about">About</a>
+<button aria-label="Switch language between English and Bangla" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" id="lang-toggle" type="button">
+<span data-design-text-token="label-md" id="lang-toggle-label">বাংলা</span>
+</button>
+</nav>
+</div>
+</header>
+<main class="flex-1" id="top">
+<!-- Asymmetric Split & Overlapping Five-Bottle Hero -->
+<section class="bg-env-ivory pt-gutter-xl pb-section-lg overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-gutter-xl">
+<div class="grid grid-cols-12 gap-gutter-xl items-center">
+<!-- Left Editorial Column -->
+<div class="col-span-4 flex flex-col gap-gutter-lg pb-gutter-xl z-10">
+<p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm" data-i18n="hero_eyebrow">
+                  Exhibition 01 — Five Fragrances
+                </p>
+<h1 class="font-display azra-hero-wordmark text-light-on-surface select-none" data-design-text-token="display-lg">
+                  AZRA
+                </h1>
+<p class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="hero_title">
+                  A quiet study in five distinct fragrances.
+                </p>
+<p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg" data-i18n="hero_sub">
+                  Presented as an intimate botanical gallery in 6ml and 10ml
+                  editions. Each bottle is offered individually at Tk 399 or as
+                  a curated set.
+                </p>
+<div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+<!-- COMPONENT: button-with-icon -->
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.99]" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="#collection">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_downward</span>
+<span data-design-text-token="label-lg" data-i18n="hero_cta">Explore Collection</span>
+</a>
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-transparent text-light-on-surface border border-light-outline rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="#combos">
+<span data-design-text-token="label-lg" data-i18n="hero_cta_combos">Curated Sets</span>
+</a>
+</div>
+</div>
+<!-- Right Dominant 10-Bottle Editorial Hero Composition -->
+<figure class="col-span-8 flex flex-col gap-gutter-sm">
+<div class="w-full aspect-[4/3] overflow-hidden bg-env-sand shadow-md">
+<img alt="Complete AZRA fragrance collection — all ten 6ml and 10ml bottles arranged on warm stone" class="w-full h-full object-cover" src="images/image_1.png"/>
+</div>
+<figcaption class="flex items-baseline justify-between gap-gutter-md px-gutter-xs">
+<span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">All ten editions · Oriental Oud, Oud Noor, Rose Milk, Hugo
+                    Boss &amp; Dolce Vita</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">6ml · 10ml</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<!-- Straight Into The Five-Product Artistic Gallery -->
+<section class="bg-light-surface-container-low py-section-lg border-t border-light-outline-variant" id="collection">
+<div class="max-w-[1440px] mx-auto px-gutter-xl">
+<div class="grid grid-cols-12 gap-gutter-lg items-end mb-section">
+<div class="col-span-7">
+<p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant mb-gutter-sm" data-design-text-token="mono-sm" data-i18n="col_eyebrow">
+                  The Collection
+                </p>
+<h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md" data-i18n="col_title">
+                  Five distinct editions, each in its own quiet environment.
+                </h2>
+</div>
+<div class="col-span-5">
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="col_note">
+                  Hover over any bottle to view its companion studio angle, or
+                  select a piece to open the full gallery. Delivery charges are
+                  extra.
+                </p>
+</div>
+</div>
+<!-- Asymmetric Gallery Grid: Row 1 (Oriental Oud wide + Oud Noor elevated) -->
+<div class="grid grid-cols-12 gap-gutter-xl items-start mb-section">
+<!-- 1. Oriental Oud — Muted Olive (7 cols) -->
+<article class="col-span-7 bg-env-olive p-gutter-xl product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="openQuickView(0)">
+<div class="grid grid-cols-12 gap-gutter-lg items-center">
+<div class="col-span-7 relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center overflow-hidden">
+<div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+<img alt="Oriental Oud 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-0" src="images/embedded-oriental-oud-6ml-and-10ml-studio-pair.png"/>
+<img alt="Oriental Oud 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-0" src="images/image_2.png"/>
+</div>
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-0">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
+</div>
+</div>
+<div class="col-span-5 flex flex-col gap-gutter-md">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">01 / 05</span>
+<h3 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                      Oriental Oud
+                    </h3>
+<p class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-0">
+                      Tk 399
+                    </p>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="p1_desc">
+                      A bold choice for evening plans, celebrations and
+                      thoughtful gifting.
+                    </p>
+<div aria-label="Oriental Oud bottle view" class="flex items-center gap-gutter-xs" role="group">
+<button class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-0-pair" onclick="event.stopPropagation(); setCardView(0, 'pair')" type="button">
+                        Pair
+                      </button>
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-0-6ml" onclick="event.stopPropagation(); setCardView(0, '6ml')" type="button">
+                        6ml
+                      </button>
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-0-10ml" onclick="event.stopPropagation(); setCardView(0, '10ml')" type="button">
+                        10ml
+                      </button>
+</div>
+<div class="pt-gutter-xs flex flex-col gap-gutter-sm">
+<button class="w-full px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" onclick="
+                          event.stopPropagation();
+                          openQuickView(0);
+                        " type="button">
+<span data-design-text-token="label-lg" data-i18n="btn_inspect">Inspect &amp; Order</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- 2. Oud Noor — Warm Stone (5 cols, offset down) -->
+<article class="col-span-5 mt-gutter-xl bg-env-stone p-gutter-xl product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="openQuickView(1)">
+<div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
+<div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+<img alt="Oud Noor 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-1" src="images/image_3.png"/>
+<img alt="Oud Noor 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-1" src="images/image_4.png"/>
+</div>
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-1">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+<h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                    Oud Noor
+                  </h3>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-1">Tk 399</span>
+</div>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p2_desc">
+                  An oud-style choice for gatherings, evening plans and
+                  memorable gifts.
+                </p>
+<div class="flex items-center justify-between gap-gutter-sm">
+<div aria-label="Oud Noor bottle view" class="flex items-center gap-gutter-xs" role="group">
+<button class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-1-pair" onclick="event.stopPropagation(); setCardView(1, 'pair')" type="button">
+                      Pair
+                    </button>
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-1-6ml" onclick="event.stopPropagation(); setCardView(1, '6ml')" type="button">
+                      6ml
+                    </button>
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-1-10ml" onclick="event.stopPropagation(); setCardView(1, '10ml')" type="button">
+                      10ml
+                    </button>
+</div>
+<button class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" onclick="
+                      event.stopPropagation();
+                      openQuickView(1);
+                    " type="button">
+<span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Asymmetric Gallery Grid: Row 2 (Rose Milk, Hugo Boss, Dolce Vita staggered) -->
+<div class="grid grid-cols-12 gap-gutter-xl items-start">
+<!-- 3. Rose Milk — Dusty Rose (4 cols) -->
+<article class="col-span-4 bg-env-rose p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="openQuickView(2)">
+<div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
+<div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+<img alt="Rose Milk 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-2" src="images/image_5.png"/>
+<img alt="Rose Milk 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-2" src="images/image_6.png"/>
+</div>
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-2">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+<h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                    Rose Milk
+                  </h3>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-2">Tk 399</span>
+</div>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p3_desc">
+                  A lovely pick for everyday moments, casual outings and small
+                  gifts.
+                </p>
+<div class="flex items-center justify-between gap-gutter-sm">
+<div aria-label="Rose Milk bottle view" class="flex items-center gap-gutter-xs" role="group">
+<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-2-pair" onclick="event.stopPropagation(); setCardView(2, 'pair')" type="button">
+                      Pair
+                    </button>
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-2-6ml" onclick="event.stopPropagation(); setCardView(2, '6ml')" type="button">
+                      6ml
+                    </button>
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-2-10ml" onclick="event.stopPropagation(); setCardView(2, '10ml')" type="button">
+                      10ml
+                    </button>
+</div>
+<button class="px-gutter-sm py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" onclick="
+                      event.stopPropagation();
+                      openQuickView(2);
+                    " type="button">
+<span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
+</button>
+</div>
+</article>
+<!-- 4. Hugo Boss — Muted Sage (4 cols, offset) -->
+<article class="col-span-4 mt-gutter-xl bg-env-sage p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="openQuickView(3)">
+<div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
+<div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+<img alt="Hugo Boss 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-3" src="images/image_7.png"/>
+<img alt="Hugo Boss 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-3" src="images/image_8.png"/>
+</div>
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-3">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+<h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                    Hugo Boss
+                  </h3>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-3">Tk 399</span>
+</div>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p4_desc">
+                  A simple choice for busy days, casual outings and thoughtful
+                  gifting.
+                </p>
+<div class="flex items-center justify-between gap-gutter-sm">
+<div aria-label="Hugo Boss bottle view" class="flex items-center gap-gutter-xs" role="group">
+<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-3-pair" onclick="event.stopPropagation(); setCardView(3, 'pair')" type="button">
+                      Pair
+                    </button>
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-3-6ml" onclick="event.stopPropagation(); setCardView(3, '6ml')" type="button">
+                      6ml
+                    </button>
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-3-10ml" onclick="event.stopPropagation(); setCardView(3, '10ml')" type="button">
+                      10ml
+                    </button>
+</div>
+<button class="px-gutter-sm py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" onclick="
+                      event.stopPropagation();
+                      openQuickView(3);
+                    " type="button">
+<span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
+</button>
+</div>
+</article>
+<!-- 5. Dolce Vita — Soft Sand (4 cols) -->
+<article class="col-span-4 bg-env-sand p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="openQuickView(4)">
+<div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
+<div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+<img alt="Dolce Vita 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-4" src="images/image_9.png"/>
+<img alt="Dolce Vita 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-4" src="images/image_10.png"/>
+</div>
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-4">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-gutter-sm mb-gutter-xs">
+<h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                    Dolce Vita
+                  </h3>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-4">Tk 399</span>
+</div>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p5_desc">
+                  A cheerful choice for outings, celebrations and thoughtful
+                  gifting.
+                </p>
+<div class="flex items-center justify-between gap-gutter-sm">
+<div aria-label="Dolce Vita bottle view" class="flex items-center gap-gutter-xs" role="group">
+<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-4-pair" onclick="event.stopPropagation(); setCardView(4, 'pair')" type="button">
+                      Pair
+                    </button>
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-4-6ml" onclick="event.stopPropagation(); setCardView(4, '6ml')" type="button">
+                      6ml
+                    </button>
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-4-10ml" onclick="event.stopPropagation(); setCardView(4, '10ml')" type="button">
+                      10ml
+                    </button>
+</div>
+<button class="px-gutter-sm py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" onclick="
+                      event.stopPropagation();
+                      openQuickView(4);
+                    " type="button">
+<span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Editorial Visual Interlude (Clean full-bleed photograph, no duplicate overlay text) -->
+<section class="bg-env-stone py-section border-t border-light-outline-variant">
+<div class="max-w-[1440px] mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-center">
+<div class="col-span-8">
+<img alt="Sculptural frosted and smoked-amber glass vessels on muted sage and warm travertine stone in directional sunlight" class="w-full h-auto object-cover" src="images/image_11.png"/>
+</div>
+<div class="col-span-4 flex flex-col gap-gutter-md">
+<p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm" data-i18n="interlude_eyebrow">
+                Chapter 02 — Curated Sets
+              </p>
+<h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="interlude_title">
+                Collected together for gifting and personal rotation.
+              </h2>
+<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="interlude_body">
+                Choose a pre-arranged pairing, assemble your own duo or trio, or
+                collect all five editions at once.
+              </p>
+</div>
+</div>
+</section>
+<!-- Curated Combos Chapter (Charcoal Environment) -->
+<section class="bg-env-charcoal text-on-env-charcoal py-section-lg" id="combos">
+<div class="max-w-[1440px] mx-auto px-gutter-xl">
+<!-- Combo Hero Split -->
+<div class="grid grid-cols-12 gap-gutter-xl items-center mb-section">
+<div class="col-span-5 flex flex-col gap-gutter-md">
+<p class="font-mono text-mono-sm uppercase tracking-widest text-dark-on-surface-variant" data-design-text-token="mono-sm" data-i18n="combos_eyebrow">
+                  Curated Sets
+                </p>
+<h2 class="font-display text-display-md text-on-env-charcoal text-balance" data-design-text-token="display-md" data-i18n="combos_title">
+                  Thoughtful pairings with quiet savings.
+                </h2>
+<p class="font-body text-body-lg text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg" data-i18n="combos_sub">
+                  Every set is prepared to order via WhatsApp. Delivery charges
+                  are extra.
+                </p>
+</div>
+<div class="col-span-7 flex justify-end">
+<div class="w-full max-w-xl aspect-[4/5] bg-dark-surface-container p-gutter-md flex items-center justify-center">
+<img alt="Three AZRA fragrance bottles arranged on stone pedestals" class="w-full h-full object-contain" src="images/image_12.png"/>
+</div>
+</div>
+</div>
+<!-- Pre-Curated Sets: Oud Duo, Rose & Oud, All 5 -->
+<div class="grid grid-cols-12 gap-gutter-lg items-stretch mb-section">
+<!-- Oud Duo -->
+<article class="col-span-4 bg-dark-surface-container border border-dark-outline-variant p-gutter-lg rounded-sm flex flex-col justify-between gap-gutter-md h-full" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-sm">
+<div class="w-full aspect-[16/10] bg-dark-surface-container-high p-gutter-sm flex items-end justify-center gap-gutter-md mb-gutter-xs overflow-hidden">
+<div class="w-1/2 h-full bg-env-olive p-gutter-xs flex items-center justify-center">
+<img alt="Oriental Oud 10ml bottle" class="w-full h-full object-contain" src="images/image_2.png"/>
+</div>
+<div class="w-1/2 h-[92%] bg-env-stone p-gutter-xs flex items-center justify-center">
+<img alt="Oud Noor 10ml bottle" class="w-full h-full object-contain" src="images/image_4.png"/>
+</div>
+</div>
+<span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Set 01</span>
+<h3 class="font-headline text-headline-sm text-on-env-charcoal" data-design-text-token="headline-sm">
+                    Oud Duo
+                  </h3>
+<p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md" data-i18n="combo_oud_duo_desc">
+                    Oriental Oud + Oud Noor
+                  </p>
+</div>
+<div class="flex items-baseline gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+<span class="font-body text-title-lg text-on-env-charcoal tabular-nums" data-design-text-token="title-lg">Tk 749</span>
+<span class="font-body text-label-md text-dark-on-surface-variant line-through tabular-nums" data-design-text-token="label-md">Tk 798</span>
+<span class="font-body text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md" data-i18n="save_49">Save Tk 49</span>
+</div>
+<footer>
+<button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="orderWhatsApp('Oud Duo (Oriental Oud + Oud Noor) — Tk 749')" type="button">
+<span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
+</button>
+</footer>
+</article>
+<!-- Rose & Oud -->
+<article class="col-span-4 bg-dark-surface-container border border-dark-outline-variant p-gutter-lg rounded-sm flex flex-col justify-between gap-gutter-md h-full" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-sm">
+<div class="w-full aspect-[16/10] bg-dark-surface-container-high p-gutter-sm flex items-end justify-center gap-gutter-md mb-gutter-xs overflow-hidden">
+<div class="w-1/2 h-full bg-env-rose p-gutter-xs flex items-center justify-center">
+<img alt="Rose Milk 10ml bottle" class="w-full h-full object-contain" src="images/image_6.png"/>
+</div>
+<div class="w-1/2 h-[92%] bg-env-olive p-gutter-xs flex items-center justify-center">
+<img alt="Oriental Oud 10ml bottle" class="w-full h-full object-contain" src="images/image_2.png"/>
+</div>
+</div>
+<span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Set 02</span>
+<h3 class="font-headline text-headline-sm text-on-env-charcoal" data-design-text-token="headline-sm">
+                    Rose &amp; Oud
+                  </h3>
+<p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md" data-i18n="combo_rose_oud_desc">
+                    Rose Milk + Oriental Oud
+                  </p>
+</div>
+<div class="flex items-baseline gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+<span class="font-body text-title-lg text-on-env-charcoal tabular-nums" data-design-text-token="title-lg">Tk 749</span>
+<span class="font-body text-label-md text-dark-on-surface-variant line-through tabular-nums" data-design-text-token="label-md">Tk 798</span>
+<span class="font-body text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md" data-i18n="save_49">Save Tk 49</span>
+</div>
+<footer>
+<button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="orderWhatsApp('Rose &amp; Oud (Rose Milk + Oriental Oud) — Tk 749')" type="button">
+<span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
+</button>
+</footer>
+</article>
+<!-- All 5 (Best Value) -->
+<article class="col-span-4 bg-dark-surface-container-high border border-dark-primary p-gutter-lg rounded-sm flex flex-col justify-between gap-gutter-md h-full" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-sm">
+<div class="w-full aspect-[16/10] bg-dark-surface-container p-gutter-xs grid grid-cols-5 gap-gutter-xs items-end mb-gutter-xs overflow-hidden">
+<div class="h-[88%] bg-env-olive p-1 flex items-center justify-center">
+<img alt="Oriental Oud" class="w-full h-full object-contain" src="images/image_2.png"/>
+</div>
+<div class="h-full bg-env-stone p-1 flex items-center justify-center">
+<img alt="Oud Noor" class="w-full h-full object-contain" src="images/image_4.png"/>
+</div>
+<div class="h-[84%] bg-env-rose p-1 flex items-center justify-center">
+<img alt="Rose Milk" class="w-full h-full object-contain" src="images/image_6.png"/>
+</div>
+<div class="h-[96%] bg-env-sage p-1 flex items-center justify-center">
+<img alt="Hugo Boss" class="w-full h-full object-contain" src="images/image_8.png"/>
+</div>
+<div class="h-[90%] bg-env-sand p-1 flex items-center justify-center">
+<img alt="Dolce Vita" class="w-full h-full object-contain" src="images/image_10.png"/>
+</div>
+</div>
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Set 03</span>
+<span class="px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label text-label-md" data-design-text-token="label-md" data-i18n="best_value">Best Value</span>
+</div>
+<h3 class="font-headline text-headline-sm text-on-env-charcoal" data-design-text-token="headline-sm">
+                    All 5
+                  </h3>
+<p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md" data-i18n="combo_all5_desc">
+                    All five fragrances
+                  </p>
+</div>
+<div class="flex items-baseline gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+<span class="font-body text-title-lg text-on-env-charcoal tabular-nums" data-design-text-token="title-lg">Tk 1,649</span>
+<span class="font-body text-label-md text-dark-on-surface-variant line-through tabular-nums" data-design-text-token="label-md">Tk 1,995</span>
+<span class="font-body text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md" data-i18n="save_346">Save Tk 346</span>
+</div>
+<footer>
+<button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="orderWhatsApp('All 5 Collection — Tk 1,649')" type="button">
+<span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
+</button>
+</footer>
+</article>
+</div>
+<!-- Interactive Pick Any 2 / Pick Any 3 Builder -->
+<div class="bg-dark-surface-container border border-dark-outline-variant p-gutter-xl rounded-sm">
+<div class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-lg mb-gutter-lg border-b border-dark-outline-variant">
+<div>
+<h3 class="font-headline text-headline-lg text-on-env-charcoal mb-gutter-xs" data-design-text-token="headline-lg" data-i18n="builder_title">
+                    Assemble Your Own Set
+                  </h3>
+<p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md" data-i18n="builder_sub">
+                    Select your preferred fragrances below. Delivery charges are
+                    extra.
+                  </p>
+</div>
+<div aria-label="Custom combo size" class="flex items-center gap-gutter-sm" role="tablist">
+<button aria-selected="true" class="px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change" id="tab-pick-2" onclick="setComboMode(2)" role="tab" type="button">
+<span data-design-text-token="label-lg" data-i18n="pick_any_2">Pick Any 2 — Tk 749</span>
+</button>
+<button aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg border border-dark-outline text-on-env-charcoal hover:bg-dark-surface-container-high transition-colors duration-state-change" id="tab-pick-3" onclick="setComboMode(3)" role="tab" type="button">
+<span data-design-text-token="label-lg" data-i18n="pick_any_3">Pick Any 3 — Tk 1,049</span>
+</button>
+</div>
+</div>
+<!-- Live Dynamic Composition Stage -->
+<div class="bg-dark-surface-container-high border border-dark-outline-variant rounded-sm p-gutter-lg mb-gutter-lg min-h-[180px] flex items-center justify-center" id="combo-live-stage">
+<!-- Populated dynamically via JS -->
+</div>
+<!-- 5 Clickable Product Selection Cards -->
+<div class="grid grid-cols-5 gap-gutter-md mb-gutter-xl" id="combo-grid">
+<!-- Populated & updated cleanly via JS -->
+</div>
+<!-- Selection Summary Bar -->
+<div class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-lg border-t border-dark-outline-variant">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex items-center gap-gutter-md">
+<span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm" id="combo-count-badge">0 / 2 selected</span>
+<span class="font-body text-title-lg text-on-env-charcoal tabular-nums" data-design-text-token="title-lg" id="combo-price-summary">Tk 749 (Normal Tk 798 · Save Tk 49)</span>
+</div>
+<p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md" id="combo-selected-names">
+                    Select 2 fragrances to continue.
+                  </p>
+</div>
+<button class="px-gutter-xl py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity duration-state-change" disabled="" id="combo-order-btn" onclick="orderCustomCombo()" type="button">
+<span data-design-text-token="label-lg" data-i18n="btn_order_custom">Order Custom Set via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- About / 3-Step Ordering Instructions & FAQ -->
+<section class="bg-env-ivory py-section-lg border-t border-light-outline-variant" id="about">
+<div class="max-w-[1440px] mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+<!-- 3-Step Ordering -->
+<div class="col-span-5 flex flex-col gap-gutter-lg">
+<p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="mono-sm" data-i18n="steps_eyebrow">
+                How Ordering Works
+              </p>
+<h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg" data-i18n="steps_title">
+                Three quiet steps from gallery to doorstep.
+              </h2>
+<ol class="flex flex-col gap-gutter-lg pt-gutter-sm">
+<li class="border-t border-light-outline-variant pt-gutter-md">
+<span class="font-mono text-mono-sm text-light-on-surface-variant block mb-gutter-xs" data-design-text-token="mono-sm">01</span>
+<p class="font-body text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md" data-i18n="step1_t">
+                    Choose a fragrance or curated set
+                  </p>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="step1_d">
+                    Inspect any bottle in the gallery or assemble a Pick Any 2 /
+                    Pick Any 3 set.
+                  </p>
+</li>
+<li class="border-t border-light-outline-variant pt-gutter-md">
+<span class="font-mono text-mono-sm text-light-on-surface-variant block mb-gutter-xs" data-design-text-token="mono-sm">02</span>
+<p class="font-body text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md" data-i18n="step2_t">
+                    Open WhatsApp with your selection
+                  </p>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="step2_d">
+                    Your chosen fragrances and total price are prepared into a
+                    ready-to-send message.
+                  </p>
+</li>
+<li class="border-t border-light-outline-variant pt-gutter-md">
+<span class="font-mono text-mono-sm text-light-on-surface-variant block mb-gutter-xs" data-design-text-token="mono-sm">03</span>
+<p class="font-body text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md" data-i18n="step3_t">
+                    Press Send in WhatsApp to confirm
+                  </p>
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="step3_d">
+                    Share your delivery address in the chat. Delivery charges
+                    are extra and confirmed there.
+                  </p>
+</li>
+</ol>
+</div>
+<!-- FAQ Accordion Group -->
+<div class="col-span-7">
+<p class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface-variant mb-gutter-sm" data-design-text-token="mono-sm" data-i18n="faq_eyebrow">
+                Questions
+              </p>
+<h2 class="font-headline text-headline-lg text-light-on-surface mb-gutter-lg" data-design-text-token="headline-lg" data-i18n="faq_title">
+                Details &amp; Ordering
+              </h2>
+<!-- COMPONENT: accordion-group -->
+<div class="w-full border-t border-light-outline-variant" data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group">
+<details class="border-b border-light-outline-variant py-gutter-md group" name="azra-faq" open="">
+<summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-light-on-surface">
+<span data-design-text-token="title-md" data-i18n="faq1_q">How do I complete my order?</span>
+<span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-gutter-md">
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="faq1_a">
+                      Clicking any WhatsApp order button opens WhatsApp with
+                      your selected items pre-filled. Simply press Send in
+                      WhatsApp to submit your order.
+                    </p>
+</div>
+</details>
+<details class="border-b border-light-outline-variant py-gutter-md group" name="azra-faq">
+<summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-light-on-surface">
+<span data-design-text-token="title-md" data-i18n="faq2_q">Are delivery charges included in the listed prices?</span>
+<span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-gutter-md">
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="faq2_a">
+                      No, delivery charges are extra and depend on your delivery
+                      location. They will be confirmed in your WhatsApp
+                      conversation.
+                    </p>
+</div>
+</details>
+<details class="border-b border-light-outline-variant py-gutter-md group" name="azra-faq">
+<summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-light-on-surface">
+<span data-design-text-token="title-md" data-i18n="faq3_q">Can I mix any fragrances in Pick Any 2 or Pick Any
+                      3?</span>
+<span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-gutter-md">
+<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="faq3_a">
+                      Yes. Pick Any 2 lets you choose any two different
+                      fragrances for Tk 749, and Pick Any 3 lets you choose any
+                      three different fragrances for Tk 1,049.
+                    </p>
+</div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<!-- Personal WhatsApp Invitation -->
+<section class="bg-env-sage py-section-lg border-t border-light-outline-variant">
+<div class="max-w-3xl mx-auto px-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+<h2 class="font-display text-display-md text-light-on-surface text-balance" data-design-text-token="display-md" data-i18n="invite_title">
+              Choose the scent that fits your quietest or brightest moments.
+            </h2>
+<p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg" data-i18n="invite_sub">
+              If you would like help choosing a single bottle or a gift set,
+              message us directly on WhatsApp.
+            </p>
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" onclick="orderWhatsApp('Hello AZRA, I would like assistance choosing a fragrance.')" type="button">
+<span data-design-text-token="label-lg" data-i18n="invite_cta">Message on WhatsApp</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Minimal Footer -->
+<footer class="bg-env-ivory border-t border-light-outline-variant py-gutter-xl">
+<div class="max-w-[1440px] mx-auto px-gutter-xl flex items-center justify-between gap-gutter-lg">
+<span class="font-headline text-headline-sm tracking-widest text-light-on-surface" data-design-text-token="headline-sm">AZRA</span>
+<p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="footer_note">
+            All individual fragrances Tk 399. Delivery charges are extra.
+          </p>
+<div class="flex items-center gap-gutter-lg">
+<a class="font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md" data-i18n="nav_shop" href="#collection">Shop</a>
+<a class="font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md" data-i18n="nav_combos" href="#combos">Combos</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- Immersive Quick View Dialog -->
+<dialog aria-describedby="qv-desc" aria-labelledby="qv-title" class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded-sm p-gutter-xl max-w-4xl w-full shadow-2xl backdrop:bg-light-inverse-surface/70" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" id="quick-view-dialog">
+<div class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+<div>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm" id="qv-index">01 / 05</span>
+<h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg" id="qv-title">
+            Oriental Oud
+          </h2>
+</div>
+<button aria-label="Close quick view" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" onclick="closeQuickView()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="grid grid-cols-12 gap-gutter-xl items-center">
+<div class="col-span-7 flex flex-col gap-gutter-md">
+<div class="w-full aspect-[4/5] bg-env-olive p-gutter-lg flex flex-col items-center justify-center" id="qv-stage">
+<div class="w-full flex-1 flex items-center justify-center overflow-hidden">
+<img alt="Fragrance bottle" class="w-full h-full object-contain" id="qv-main-img" src="images/image_13.png"/>
+</div>
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="qv-pair-labels">
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
+<span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-gutter-xs" id="qv-thumbs">
+<!-- Thumbnails populated via JS -->
+</div>
+</div>
+<div class="col-span-5 flex flex-col gap-gutter-lg">
+<p class="font-body text-display-md-mobile text-light-on-surface tabular-nums" data-design-text-token="display-md-mobile" id="qv-price">
+            Tk 399
+          </p>
+<div aria-label="Bottle size" class="flex items-center gap-gutter-xs" role="group">
+<button class="px-gutter-md py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="qv-size-6ml" onclick="setQvSize('6ml')" type="button">
+              6ml
+            </button>
+<button class="px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="qv-size-10ml" onclick="setQvSize('10ml')" type="button">
+              10ml
+            </button>
+</div>
+<p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg" id="qv-desc"></p>
+<p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="delivery_note">
+            Delivery charges are extra. Press Send in WhatsApp to place your
+            order.
+          </p>
+<button class="w-full px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" id="qv-order-btn" type="button">
+<span data-design-text-token="label-lg" data-i18n="btn_order_whatsapp">Order via WhatsApp</span>
+</button>
+<div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high" onclick="stepQuickView(-1)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_back</span>
+<span data-design-text-token="label-md" data-i18n="btn_prev">Previous</span>
+</button>
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high" onclick="stepQuickView(1)" type="button">
+<span data-design-text-token="label-md" data-i18n="btn_next">Next</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</dialog>
+<script>
+      const WHATSAPP_NUMBER = "8801325996717";
+      let currentLang = "en";
+      let currentQvIndex = 0;
+      let qvThumbIndex = 0;
+      let comboMode = 2;
+      let selectedComboIds = [];
+      const cardViews = ["pair", "pair", "pair", "pair", "pair"];
+      const productSizes = ["10ml", "10ml", "10ml", "10ml", "10ml"];
+      const comboSizes = {
+        "oriental-oud": "10ml",
+        "oud-noor": "10ml",
+        "rose-milk": "10ml",
+        "hugo-boss": "10ml",
+        "dolce-vita": "10ml",
+      };
+
+      const products = [
+        { id: "oriental-oud", env: "bg-env-olive" },
+        { id: "oud-noor", env: "bg-env-stone" },
+        { id: "rose-milk", env: "bg-env-rose" },
+        { id: "hugo-boss", env: "bg-env-sage" },
+        { id: "dolce-vita", env: "bg-env-sand" },
+      ];
+
+      const stitchImages = {
+        "oriental-oud": { pair:"images/embedded-oriental-oud-6ml-and-10ml-studio-pair.png", tenStudio:"images/image_2.png", sixOriginal:"/assets/stitch/gallery/oriental_oud_6ml_image_3_392834.png", tenOriginal:"/assets/stitch/gallery/oriental_oud_10_ml_image_4_f98842.png" },
+        "oud-noor": { pair:"images/image_3.png", tenStudio:"images/image_4.png", sixOriginal:"/assets/stitch/gallery/oud_noor_6ml_image_1_95f23a.png", tenOriginal:"/assets/stitch/gallery/oud_noor_10_ml_image_4_873069.png" },
+        "rose-milk": { pair:"images/image_5.png", tenStudio:"images/image_6.png", sixOriginal:"/assets/stitch/gallery/rose_milk_6ml_image_4_c4ef68.png", tenOriginal:"/assets/stitch/gallery/rose_milk_10_ml_image_4_c26b9b.png" },
+        "hugo-boss": { pair:"images/image_7.png", tenStudio:"images/image_8.png", sixOriginal:"/assets/stitch/gallery/hugo_boss_6ml_image_1_12f977.png", tenOriginal:"/assets/stitch/gallery/hugo_boss_10_ml_image_4_4545f1.png" },
+        "dolce-vita": { pair:"images/image_9.png", tenStudio:"images/image_10.png", sixOriginal:"/assets/stitch/gallery/dolce_vita_6ml_image_4_ee4b78.png", tenOriginal:"/assets/stitch/gallery/dolce_vita_10_ml_image_4_7827c0.png" },
+      };
+      function variantImage(id, size) { return size === "6" ? stitchImages[id].sixOriginal : stitchImages[id].tenStudio; }
+      function actualGallery(id) {
+        return [
+          {src:stitchImages[id].tenStudio,label:"10ml Studio",size:"10ml"},
+          {src:stitchImages[id].tenOriginal,label:"10ml Original",size:"10ml"},
+          {src:stitchImages[id].sixOriginal,label:"6ml Original",size:"6ml"},
+        ];
+      }
+      function setQuickViewGallery(index, size) {
+        const p=products[index];
+        p.images=[{src:stitchImages[p.id].pair,label:"6ml & 10ml Pair",isPair:true},...actualGallery(p.id)];
+      }
+      products.forEach((p,index)=>{
+        p.img6ml=variantImage(p.id,"6");p.img10ml=variantImage(p.id,"10");p.imgComparison=stitchImages[p.id].pair;
+        p.galleries={"6ml":[{src:stitchImages[p.id].sixOriginal,label:"6ml Original",size:"6ml"}],"10ml":[{src:stitchImages[p.id].tenStudio,label:"10ml Studio",size:"10ml"},{src:stitchImages[p.id].tenOriginal,label:"10ml Original",size:"10ml"}]};
+        setQuickViewGallery(index,productSizes[index].replace(/ml/i,""));
+      });
+
+      let canonicalCatalogue = null;
+      const validatedPrices = { products:new Map(), combos:new Map() };
+
+      const i18n = {
+        en: {
+          nav_shop: "Shop",
+          nav_combos: "Combos",
+          nav_about: "About",
+          hero_eyebrow: "Exhibition 01 — Five Fragrances",
+          hero_title: "A quiet study in five distinct fragrances.",
+          hero_sub:
+            "Presented as an intimate botanical gallery. Each bottle is offered individually at Tk 399 or as a curated set.",
+          hero_cta: "Explore Collection",
+          hero_cta_combos: "Curated Sets",
+          col_eyebrow: "The Collection",
+          col_title:
+            "Five distinct editions, each in its own quiet environment.",
+          col_note:
+            "Each edition opens with its 6ml & 10ml studio pair. Switch to 6ml or 10ml directly, or click to inspect all studio and original views. Delivery charges are extra.",
+          p1_desc: products[0].en,
+          p2_desc: products[1].en,
+          p3_desc: products[2].en,
+          p4_desc: products[3].en,
+          p5_desc: products[4].en,
+          btn_inspect: "Inspect & Order",
+          interlude_eyebrow: "Chapter 02 — Curated Sets",
+          interlude_title:
+            "Collected together for gifting and personal rotation.",
+          interlude_body:
+            "Choose a pre-arranged pairing, assemble your own duo or trio, or collect all five editions at once.",
+          combos_eyebrow: "Curated Sets",
+          combos_title: "Thoughtful pairings with quiet savings.",
+          combos_sub:
+            "Every set is prepared to order via WhatsApp. Delivery charges are extra.",
+          combo_oud_duo_desc: "Oriental Oud + Oud Noor",
+          combo_rose_oud_desc: "Rose Milk + Oriental Oud",
+          combo_all5_desc: "All five fragrances",
+          save_49: "Save Tk 49",
+          save_346: "Save Tk 346",
+          best_value: "Best Value",
+          btn_order_set: "Order Set via WhatsApp",
+          builder_title: "Assemble Your Own Set",
+          builder_sub:
+            "Select your preferred fragrances and bottle sizes below. Delivery charges are extra.",
+          pick_any_2: "Pick Any 2 — Tk 749",
+          pick_any_3: "Pick Any 3 — Tk 1,049",
+          btn_order_custom: "Order Custom Set via WhatsApp",
+          steps_eyebrow: "How Ordering Works",
+          steps_title: "Three quiet steps from gallery to doorstep.",
+          step1_t: "Choose a fragrance or curated set",
+          step1_d:
+            "Inspect any bottle in the gallery or assemble a Pick Any 2 / Pick Any 3 set.",
+          step2_t: "Open WhatsApp with your selection",
+          step2_d:
+            "Your chosen fragrances and total price are prepared into a ready-to-send message.",
+          step3_t: "Press Send in WhatsApp to confirm",
+          step3_d:
+            "Share your delivery address in the chat. Delivery charges are extra and confirmed there.",
+          faq_eyebrow: "Questions",
+          faq_title: "Details & Ordering",
+          faq1_q: "How do I complete my order?",
+          faq1_a:
+            "Clicking any WhatsApp order button opens WhatsApp with your selected items pre-filled. Simply press Send in WhatsApp to submit your order.",
+          faq2_q: "Are delivery charges included in the listed prices?",
+          faq2_a:
+            "No, delivery charges are extra and depend on your delivery location. They will be confirmed in your WhatsApp conversation.",
+          faq3_q: "Can I mix any fragrances in Pick Any 2 or Pick Any 3?",
+          faq3_a:
+            "Yes. Pick Any 2 lets you choose any two different fragrances for Tk 749, and Pick Any 3 lets you choose any three different fragrances for Tk 1,049.",
+          invite_title:
+            "Choose the scent that fits your quietest or brightest moments.",
+          invite_sub:
+            "If you would like help choosing a single bottle or a gift set, message us directly on WhatsApp.",
+          invite_cta: "Message on WhatsApp",
+          footer_note:
+            "All individual fragrances Tk 399. Delivery charges are extra.",
+          delivery_note:
+            "Delivery charges are extra. Press Send in WhatsApp to place your order.",
+          btn_order_whatsapp: "Order via WhatsApp",
+          btn_prev: "Previous",
+          btn_next: "Next",
+        },
+        bn: {
+          nav_shop: "কালেকশন",
+          nav_combos: "কম্বো সেট",
+          nav_about: "সম্পর্কে",
+          hero_eyebrow: "প্রদর্শনী ০১ — পাঁচটি সুগন্ধি",
+          hero_title: "পাঁচটি স্বতন্ত্র সুগন্ধির এক শান্ত প্রদর্শনী।",
+          hero_sub:
+            "প্রতিটি সুগন্ধি আলাদাভাবে ৩৯৯ টাকায় অথবা কিউরেটেড কম্বো সেটে পাওয়া যাচ্ছে।",
+          hero_cta: "কালেকশন দেখুন",
+          hero_cta_combos: "কম্বো সেট",
+          col_eyebrow: "মূল কালেকশন",
+          col_title: "পাঁচটি স্বতন্ত্র সংস্করণ, প্রতিটি তার নিজস্ব শান্ত আবহে।",
+          col_note:
+            "প্রতিটি সুগন্ধিতে ৬ মিলি ও ১০ মিলি একসাথে দেখুন, অথবা একক সাইজ ও সম্পূর্ণ গ্যালারি দেখতে ক্লিক করুন। ডেলিভারি চার্জ প্রযোজ্য।",
+          p1_desc: products[0].bn,
+          p2_desc: products[1].bn,
+          p3_desc: products[2].bn,
+          p4_desc: products[3].bn,
+          p5_desc: products[4].bn,
+          btn_inspect: "দেখুন ও অর্ডার করুন",
+          interlude_eyebrow: "অধ্যায় ০২ — কিউরেটেড সেট",
+          interlude_title: "উপহার ও প্রতিদিনের ব্যবহারের জন্য সাজানো সেট।",
+          interlude_body:
+            "তৈরি করা সেট বেছে নিন, নিজের পছন্দের ২টি বা ৩টি সাজান, অথবা পাঁচটি একসাথে সংগ্রহ করুন।",
+          combos_eyebrow: "কিউরেটেড সেট",
+          combos_title: "সাশ্রয়ী মূল্যে সাজানো সুগন্ধি সেট।",
+          combos_sub:
+            "প্রতিটি সেট হোয়াটসঅ্যাপের মাধ্যমে অর্ডার করা যায়। ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য।",
+          combo_oud_duo_desc: "Oriental Oud + Oud Noor",
+          combo_rose_oud_desc: "Rose Milk + Oriental Oud",
+          combo_all5_desc: "পাঁচটি সুগন্ধি একসাথে",
+          save_49: "সাশ্রয় ৪৯ টাকা",
+          save_346: "সাশ্রয় ৩৪৬ টাকা",
+          best_value: "সেরা সাশ্রয়",
+          btn_order_set: "হোয়াটসঅ্যাপে সেট অর্ডার করুন",
+          builder_title: "নিজের পছন্দমতো সেট সাজান",
+          builder_sub:
+            "নিচ থেকে আপনার পছন্দের সুগন্ধি ও বোতলের সাইজ নির্বাচন করুন। ডেলিভারি চার্জ প্রযোজ্য।",
+          pick_any_2: "যেকোনো ২টি — ৭৪৯ টাকা",
+          pick_any_3: "যেকোনো ৩টি — ১,০৪৯ টাকা",
+          btn_order_custom: "হোয়াটসঅ্যাপে কাস্টম সেট অর্ডার করুন",
+          steps_eyebrow: "অর্ডার করার নিয়ম",
+          steps_title: "তিনটি সহজ ধাপে অর্ডার সম্পন্ন করুন।",
+          step1_t: "সুগন্ধি বা কম্বো সেট বেছে নিন",
+          step1_d:
+            "গ্যালারি থেকে একক সুগন্ধি দেখুন অথবা নিজের পছন্দের ২টি বা ৩টির সেট সাজান।",
+          step2_t: "আপনার নির্বাচনসহ হোয়াটসঅ্যাপ খুলুন",
+          step2_d:
+            "আপনার নির্বাচিত সুগন্ধি এবং মোট মূল্য একটি তৈরি মেসেজে সাজানো থাকবে।",
+          step3_t: "অর্ডার নিশ্চিত করতে Send চাপুন",
+          step3_d:
+            "চ্যাটে আপনার ডেলিভারি ঠিকানা দিন। ডেলিভারি চার্জ সেখানেই জানিয়ে দেওয়া হবে।",
+          faq_eyebrow: "প্রশ্নোত্তর",
+          faq_title: "বিস্তারিত ও অর্ডার তথ্য",
+          faq1_q: "কীভাবে অর্ডার সম্পন্ন করবো?",
+          faq1_a:
+            "যেকোনো হোয়াটসঅ্যাপ অর্ডার বাটনে ক্লিক করলে আপনার নির্বাচিত আইটেমসহ হোয়াটসঅ্যাপ খুলবে। অর্ডার পাঠাতে কেবল Send চাপুন।",
+          faq2_q: "উল্লিখিত মূল্যে কি ডেলিভারি চার্জ অন্তর্ভুক্ত?",
+          faq2_a:
+            "না, ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য এবং আপনার অবস্থান অনুযায়ী হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।",
+          faq3_q: "Pick Any 2 বা Pick Any 3-এ কি যেকোনো সুগন্ধি মেশানো যাবে?",
+          faq3_a:
+            "হ্যাঁ। Pick Any 2-এ যেকোনো ২টি ভিন্ন সুগন্ধি ৭৪৯ টাকায় এবং Pick Any 3-এ যেকোনো ৩টি ভিন্ন সুগন্ধি ১,০৪৯ টাকায় নিতে পারবেন।",
+          invite_title: "আপনার প্রতিটি বিশেষ মুহূর্তের জন্য সঠিক সুগন্ধিটি বেছে নিন।",
+          invite_sub:
+            "একক বোতল বা উপহার সেট নির্বাচনে সহায়তার জন্য সরাসরি হোয়াটসঅ্যাপে মেসেজ করুন।",
+          invite_cta: "হোয়াটসঅ্যাপে মেসেজ করুন",
+          footer_note: "প্রতিটি একক সুগন্ধি ৩৯৯ টাকা। ডেলিভারি চার্জ প্রযোজ্য।",
+          delivery_note:
+            "ডেলিভারি চার্জ প্রযোজ্য। অর্ডার পাঠাতে হোয়াটসঅ্যাপে Send চাপুন।",
+          btn_order_whatsapp: "হোয়াটসঅ্যাপে অর্ডার করুন",
+          btn_prev: "পূর্ববর্তী",
+          btn_next: "পরবর্তী",
+        },
+      };
+
+      function setCardView(idx, view) {
+        cardViews[idx] = view;
+        if (view === "6ml" || view === "10ml") productSizes[idx] = view;
+        const cardPrice=document.getElementById(`card-price-${idx}`);
+        const selectedPrice=validatedPrices.products.get(`${products[idx].id}-${productSizes[idx]}`);
+        if(cardPrice&&selectedPrice!==undefined)cardPrice.textContent=priceLabel(selectedPrice);
+        const p = products[idx];
+        const mainImg = document.getElementById(`card-main-${idx}`);
+        const altImg = document.getElementById(`card-alt-${idx}`);
+        const pairLabels = document.getElementById(`card-pair-labels-${idx}`);
+
+        if (mainImg && altImg) {
+          if (view === "pair") {
+            mainImg.hidden = false;
+            altImg.hidden = false;
+            mainImg.src = p.imgComparison;
+            mainImg.alt = `${p.name} 6ml and 10ml studio pair`;
+            altImg.src = p.img10ml;
+            altImg.alt = `${p.name} 10ml bottle`;
+          } else if (view === "6ml") {
+            mainImg.hidden = false;
+            altImg.hidden = false;
+            mainImg.src = p.img6ml;
+            mainImg.alt = `${p.name} 6ml bottle`;
+            altImg.src = p.imgComparison;
+            altImg.alt = `${p.name} 6ml and 10ml studio pair`;
+          } else {
+            mainImg.hidden = false;
+            altImg.hidden = false;
+            mainImg.src = p.img10ml;
+            mainImg.alt = `${p.name} ${view} bottle`;
+            altImg.src = p.imgComparison;
+            altImg.alt = `${p.name} 6ml and 10ml studio pair`;
+          }
+        }
+        if (pairLabels) {
+          pairLabels.className =
+            view === "pair"
+              ? "w-full grid grid-cols-2 text-center pt-gutter-xs"
+              : "hidden";
+        }
+
+        const pad = idx <= 1 ? "px-gutter-sm" : "px-gutter-xs";
+        ["pair", "6ml", "10ml"].forEach((key) => {
+          const btn = document.getElementById(`size-btn-${idx}-${key}`);
+          if (btn) {
+            btn.className = `${pad} py-gutter-xs rounded-sm font-label text-label-md border transition-colors duration-state-change ${view === key ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface hover:bg-light-surface-container-high"}`;
+          }
+        });
+
+        if (
+          document.getElementById("quick-view-dialog").open &&
+          currentQvIndex === idx
+        ) {
+          if(view==="pair")qvThumbIndex=0;else{setQuickViewGallery(idx,view.replace(/ml/i,""));qvThumbIndex=view==="6ml"?3:1;}
+          renderQuickView();
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        if (canonicalCatalogue) {
+          products.forEach((p) => { p.name = p.backend.name[lang]; });
+          document.querySelectorAll("#collection h3").forEach((heading,index)=>{if(products[index])heading.textContent=products[index].name;});
+        }
+        document.documentElement.lang = lang;
+        document.getElementById("lang-toggle-label").textContent =
+          lang === "en" ? "বাংলা" : "English";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        });
+        renderComboBuilder();
+        if (document.getElementById("quick-view-dialog").open) {
+          renderQuickView();
+        }
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "bn" : "en");
+      });
+
+      function inferOrderPayload(itemText) {
+        if (!canonicalCatalogue) return null;
+        const p = products.find((item) => itemText.includes(item.name));
+        if (/\bProduct:/i.test(itemText) && p) {
+          const sizeText = (itemText.match(/(?:Size\s*:\s*)?(6|10)\s*ml/i) || [])[1];
+          const index = products.indexOf(p);
+          return { kind: "product", productId: p.id, sizeMl: Number(sizeText || productSizes[index].replace(/ml/i, "")), quantity: Number((itemText.match(/Quantity\s*:\s*(\d+)/i) || [])[1] || 1) };
+        }
+        const combo = canonicalCatalogue.combos.find((item) =>
+          item.pickCount ? new RegExp(`Pick Any ${item.pickCount}`, "i").test(itemText) : itemText.includes(item.name.en) || itemText.includes(item.name.bn)
+        );
+        if (!combo) return null;
+        const ids = combo.pickCount ? [...selectedComboIds] : combo.productIds;
+        return { kind: "combo", comboId: combo.id, productIds: ids, sizes: Object.fromEntries(ids.map((id) => [id, comboSizes[id] || "10ml"])) };
+      }
+
+      function orderWhatsApp(itemText) {
+        const payload = inferOrderPayload(itemText);
+        const lines = [currentLang === "en" ? "Hello AZRA, I would like to order:" : "হ্যালো AZRA, আমি অর্ডার করতে চাই:"];
+        if (payload?.kind === "product") {
+          const p = canonicalCatalogue.products.find((item) => item.id === payload.productId);
+          const variant = p?.variants.find((item) => item.sizeMl === payload.sizeMl);
+          if (p && variant) {
+            lines.push(`${currentLang === "en" ? "Product" : "পণ্য"}: ${p.name[currentLang]}`);
+            lines.push(`${currentLang === "en" ? "Size" : "সাইজ"}: ${variant.sizeMl}ml`);
+            lines.push(`${currentLang === "en" ? "Quantity" : "পরিমাণ"}: ${payload.quantity}`);
+            lines.push(`${currentLang === "en" ? "Total" : "মোট"}: ${priceLabel(variant.priceBdt * payload.quantity)}`);
+          }
+        } else if (payload?.kind === "combo") {
+          const combo = canonicalCatalogue.combos.find((item) => item.id === payload.comboId);
+          if (combo) {
+            const items = payload.productIds.map((id) => {
+              const p = canonicalCatalogue.products.find((item) => item.id === id);
+              return `${p.name[currentLang]} (${payload.sizes[id]})`;
+            });
+            lines.push(`${currentLang === "en" ? "Set" : "সেট"}: ${combo.name[currentLang]}`);
+            lines.push(`${currentLang === "en" ? "Selected fragrances" : "বাছাই করা সুগন্ধি"}: ${items.join(", ")}`);
+            lines.push(`${currentLang === "en" ? "Total" : "মোট"}: ${priceLabel(combo.priceBdt)}`);
+          }
+        } else {
+          lines.push(itemText);
+        }
+        lines.push(currentLang === "en" ? "Delivery is charged separately. Please review this message and press Send. AZRA will confirm availability and delivery details." : "ডেলিভারি চার্জ আলাদা। বার্তাটি দেখে Send চাপুন। প্রাপ্যতা ও ডেলিভারির তথ্য AZRA নিশ্চিত করবে।");
+        const url = `https://wa.me/${canonicalCatalogue?.whatsappNumber || WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function openQuickView(index) {
+        currentQvIndex = index;
+        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index,productSizes[index].replace(/ml/i,""));qvThumbIndex=productSizes[index]==="6ml"?3:1;}
+        renderQuickView();
+        const dlg = document.getElementById("quick-view-dialog");
+        if (!dlg.open) dlg.showModal();
+      }
+
+      function closeQuickView() {
+        document.getElementById("quick-view-dialog").close();
+      }
+
+      function stepQuickView(delta) {
+        currentQvIndex =
+          (currentQvIndex + delta + products.length) % products.length;
+        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex,productSizes[currentQvIndex].replace(/ml/i,""));qvThumbIndex=productSizes[currentQvIndex]==="6ml"?3:1;}
+        renderQuickView();
+      }
+
+      function setQvSize(size) {
+        productSizes[currentQvIndex] = size;
+        setQuickViewGallery(currentQvIndex,size.replace(/ml/i,""));
+        qvThumbIndex = size === "6ml" ? 3 : 1;
+        setCardView(currentQvIndex, size);
+        renderQuickView();
+      }
+
+      function renderQuickView() {
+        const p = products[currentQvIndex];
+        const activeSize = productSizes[currentQvIndex];
+        const activeImg = p.images[qvThumbIndex] || p.images[0];
+
+        document.getElementById("qv-index").textContent =
+          `0${currentQvIndex + 1} / 05`;
+        document.getElementById("qv-title").textContent = p.name;
+        document.getElementById("qv-desc").textContent = p[currentLang];
+        const priceNode=document.getElementById("qv-price");
+        const qvAmount=validatedPrices.products.get(`${p.id}-${activeSize}`) ?? p.backend?.variants.find((v)=>v.sizeMl===Number(activeSize.replace(/ml/i,"")))?.priceBdt;
+        if(priceNode&&qvAmount!==undefined)priceNode.textContent=priceLabel(qvAmount);
+        const stage = document.getElementById("qv-stage");
+        stage.className = `w-full aspect-[4/5] ${p.env} p-gutter-lg flex flex-col items-center justify-center`;
+        const mainImg = document.getElementById("qv-main-img");
+        mainImg.hidden = !activeImg;
+        if (activeImg) {
+          mainImg.src = activeImg.src;
+          mainImg.alt = `${p.name} — ${activeImg.label}`;
+        } else {
+          mainImg.removeAttribute("src");
+          mainImg.alt = `${p.name} 6ml image unavailable in supplied Stitch export`;
+        }
+
+        const pairLabels = document.getElementById("qv-pair-labels");
+        if (pairLabels) {
+          pairLabels.className = activeImg?.isPair
+            ? "w-full grid grid-cols-2 text-center pt-gutter-xs"
+            : "hidden";
+        }
+
+        const b6 = document.getElementById("qv-size-6ml");
+        const b10 = document.getElementById("qv-size-10ml");
+        b6.className = `px-gutter-md py-gutter-xs rounded-sm font-label text-label-md border transition-colors duration-state-change ${activeSize === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface hover:bg-light-surface-container-high"}`;
+        b10.className = `px-gutter-md py-gutter-xs rounded-sm font-label text-label-md border transition-colors duration-state-change ${activeSize === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface hover:bg-light-surface-container-high"}`;
+
+        const thumbs = document.getElementById("qv-thumbs");
+        thumbs.innerHTML = "";
+        p.images.forEach((imgObj, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.title = imgObj.label;
+          btn.className = `aspect-square bg-light-surface-container-low p-gutter-xs border ${idx === qvThumbIndex ? "border-light-primary" : "border-light-outline-variant"} hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary`;
+          btn.innerHTML = `<img src="${imgObj.src}" alt="${p.name} ${imgObj.label}" class="w-full h-full object-contain" />`;
+          btn.onclick = () => {
+            qvThumbIndex = idx;
+            if (imgObj.size) productSizes[currentQvIndex] = imgObj.size;
+            renderQuickView();
+          };
+          thumbs.appendChild(btn);
+        });
+
+        document.getElementById("qv-order-btn").onclick = () =>
+          orderWhatsApp(
+            `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
+          );
+      }
+
+      function setComboMode(mode) {
+        comboMode = mode;
+        selectedComboIds = selectedComboIds.slice(0, mode);
+        const t2 = document.getElementById("tab-pick-2");
+        const t3 = document.getElementById("tab-pick-3");
+        if (mode === 2) {
+          t2.className =
+            "px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change";
+          t3.className =
+            "px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg border border-dark-outline text-on-env-charcoal hover:bg-dark-surface-container-high transition-colors duration-state-change";
+        } else {
+          t3.className =
+            "px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change";
+          t2.className =
+            "px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg border border-dark-outline text-on-env-charcoal hover:bg-dark-surface-container-high transition-colors duration-state-change";
+        }
+        renderComboBuilder();
+      }
+
+      function setComboItemSize(id, size) {
+        comboSizes[id] = size;
+        renderComboBuilder();
+      }
+
+      function toggleComboProduct(id) {
+        const idx = selectedComboIds.indexOf(id);
+        if (idx > -1) {
+          selectedComboIds.splice(idx, 1);
+        } else if (selectedComboIds.length < comboMode) {
+          selectedComboIds.push(id);
+        }
+        renderComboBuilder();
+      }
+
+      function renderComboStage() {
+        const stage = document.getElementById("combo-live-stage");
+        if (!stage) return;
+        if (selectedComboIds.length === 0) {
+          stage.innerHTML = `<p class="font-body text-body-md text-dark-on-surface-variant text-center">${
+            currentLang === "en"
+              ? `Select ${comboMode} fragrances below to preview your custom set together.`
+              : `একসাথে প্রিভিউ দেখতে নিচ থেকে ${comboMode}টি সুগন্ধি নির্বাচন করুন।`
+          }</p>`;
+          return;
+        }
+        const itemsHtml = selectedComboIds
+          .map((id, idx) => {
+            const p = products.find((x) => x.id === id);
+            const size = comboSizes[id] || "10ml";
+            const src = size === "6ml" ? p.img6ml : p.img10ml;
+            const offsetClass = idx % 2 === 1 ? "mt-gutter-md" : "";
+            return `
+          <div class="flex flex-col items-center gap-gutter-xs ${offsetClass}">
+            <div class="w-24 sm:w-28 aspect-[4/5] ${p.env} p-gutter-xs flex items-center justify-center rounded-sm">
+              ${src ? `<img src="${src}" alt="${p.name} ${size}" class="w-full h-full object-contain" />` : ""}
+            </div>
+            <span class="font-body text-label-md text-on-env-charcoal">${p.name}</span>
+            <span class="font-mono text-mono-sm text-dark-primary">${size}</span>
+          </div>
+        `;
+          })
+          .join("");
+        stage.innerHTML = `<div class="flex flex-wrap items-end justify-center gap-gutter-lg">${itemsHtml}</div>`;
+      }
+
+      function renderComboBuilder() {
+        renderComboStage();
+        const grid = document.getElementById("combo-grid");
+        grid.innerHTML = "";
+        products.forEach((p) => {
+          const isSelected = selectedComboIds.includes(p.id);
+          const isFull = selectedComboIds.length >= comboMode && !isSelected;
+          const size = comboSizes[p.id] || "10ml";
+          const imgSrc = size === "6ml" ? p.img6ml : p.img10ml;
+          const card = document.createElement("div");
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", isFull ? "-1" : "0");
+          card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          card.setAttribute("data-component-id", "card-interactive-2");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "interactive");
+          card.className = `p-gutter-md rounded-sm border flex flex-col gap-gutter-sm transition-colors duration-state-change ${
+            isSelected
+              ? "bg-dark-surface-container-high border-dark-primary cursor-pointer"
+              : isFull
+                ? "bg-dark-surface-container border-dark-outline-variant opacity-50 cursor-not-allowed"
+                : "bg-dark-surface-container border-dark-outline-variant hover:border-dark-primary cursor-pointer"
+          }`;
+          card.onclick = () => {
+            if (!isFull) toggleComboProduct(p.id);
+          };
+          card.onkeydown = (e) => {
+            if ((e.key === "Enter" || e.key === " ") && !isFull) {
+              e.preventDefault();
+              toggleComboProduct(p.id);
+            }
+          };
+          card.innerHTML = `
+          <div class="w-full aspect-[4/5] ${p.env} p-gutter-xs flex items-center justify-center">
+            ${imgSrc ? `<img src="${imgSrc}" alt="${p.name} ${size}" class="w-full h-full object-contain" />` : ""}
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-title-md text-on-env-charcoal">${p.name}</span>
+            <span class="font-mono text-mono-sm ${isSelected ? "text-dark-primary" : "text-dark-on-surface-variant"}">${isSelected ? (currentLang === "en" ? "Selected" : "নির্বাচিত") : currentLang === "en" ? "Select" : "বাছাই"}</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+            <button type="button" onclick="event.stopPropagation(); setComboItemSize('${p.id}', '6ml')" class="px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm border ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant hover:border-dark-primary"}">6ml</button>
+            <button type="button" onclick="event.stopPropagation(); setComboItemSize('${p.id}', '10ml')" class="px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm border ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant hover:border-dark-primary"}">10ml</button>
+          </div>
+        `;
+          grid.appendChild(card);
+        });
+
+        const countEl = document.getElementById("combo-count-badge");
+        const priceEl = document.getElementById("combo-price-summary");
+        const namesEl = document.getElementById("combo-selected-names");
+        const orderBtn = document.getElementById("combo-order-btn");
+
+        countEl.textContent =
+          currentLang === "en"
+            ? `${selectedComboIds.length} / ${comboMode} selected`
+            : `${selectedComboIds.length} / ${comboMode}টি নির্বাচিত`;
+
+        const activeCombo=canonicalCatalogue?.combos.find((c)=>c.id===(comboMode===2?"pick-2":"pick-3"));
+        const activePrice=activeCombo?(validatedPrices.combos.get(activeCombo.id)??activeCombo.priceBdt):0;
+        const normalPrice=comboMode*(canonicalCatalogue?.products[0].variants[0].priceBdt||0);
+        const savePrice=normalPrice-activePrice;
+        document.getElementById("combo-price-summary").textContent=currentLang==="en"?`${priceLabel(activePrice)} (Normal ${priceLabel(normalPrice)} · Save ${priceLabel(savePrice)})`:`${priceLabel(activePrice)} (নিয়মিত ${priceLabel(normalPrice)} · সাশ্রয় ${priceLabel(savePrice)})`;
+
+        if (selectedComboIds.length === 0) {
+          namesEl.textContent =
+            currentLang === "en"
+              ? `Select ${comboMode} fragrances to continue.`
+              : `চালিয়ে যেতে ${comboMode}টি সুগন্ধি নির্বাচন করুন।`;
+        } else {
+          const names = selectedComboIds
+            .map(
+              (id) =>
+                `${products.find((x) => x.id === id).name} (${comboSizes[id]})`,
+            )
+            .join(", ");
+          namesEl.textContent = names;
+        }
+
+        orderBtn.disabled = selectedComboIds.length !== comboMode;
+      }
+
+      function orderCustomCombo() {
+        if (selectedComboIds.length !== comboMode) return;
+        const names = selectedComboIds
+          .map(
+            (id) =>
+              `${products.find((x) => x.id === id).name} [${comboSizes[id]}]`,
+          )
+          .join(" + ");
+        const price = comboMode === 2 ? "Tk 749" : "Tk 1,049";
+        orderWhatsApp(`Pick Any ${comboMode} (${names}) — ${price}`);
+      }
+
+      function priceLabel(amount) {
+        if(currentLang==="en")return `Tk ${Number(amount||0).toLocaleString("en-US")}`;
+        return `৳ ${String(amount||0).replace(/\d/g,(digit)=>"০১২৩৪৫৬৭৮৯"[digit])}`;
+      }
+      function priceFor(amount, language) {
+        const number=Number(amount||0).toLocaleString("en-US");
+        if(language==="en")return `Tk ${number}`;
+        return `${number.replace(/\d/g,(digit)=>"০১২৩৪৫৬৭৮৯"[digit])} টাকা`;
+      }
+      function priceLabel(amount) { return priceFor(amount,currentLang); }
+      function canonicalizePriceCopy(value, language="en") {
+        if(typeof value!=="string"||!canonicalCatalogue)return value;
+        const firstId=canonicalCatalogue.products[0].id;
+        const unit=validatedPrices.products.get(`${firstId}-10ml`)??canonicalCatalogue.products[0].variants[0].priceBdt;
+        const combo=(id)=>validatedPrices.combos.get(id)??canonicalCatalogue.combos.find((c)=>c.id===id)?.priceBdt??0;
+        const pairs=[["Tk 1,995",priceFor(unit*5,language)],["Tk 1,197",priceFor(unit*3,language)],["Tk 1,049",priceFor(combo("pick-3"),language)],["Tk 1,649",priceFor(combo("all-5"),language)],["Tk 798",priceFor(unit*2,language)],["Tk 749",priceFor(combo("pick-2"),language)],["Tk 399",priceFor(unit,language)],["Tk 346",priceFor(unit*5-combo("all-5"),language)],["Tk 148",priceFor(unit*3-combo("pick-3"),language)],["Tk 49",priceFor(unit*2-combo("pick-2"),language)],["১,৯৯৫ টাকা",priceFor(unit*5,language)],["১,১৯৭ টাকা",priceFor(unit*3,language)],["১,০৪৯ টাকা",priceFor(combo("pick-3"),language)],["১,৬৪৯ টাকা",priceFor(combo("all-5"),language)],["৭৯৮ টাকা",priceFor(unit*2,language)],["৭৪৯ টাকা",priceFor(combo("pick-2"),language)],["৩৯৯ টাকা",priceFor(unit,language)],["৩৪৬ টাকা",priceFor(unit*5-combo("all-5"),language)],["১৪৮ টাকা",priceFor(unit*3-combo("pick-3"),language)],["৪৯ টাকা",priceFor(unit*2-combo("pick-2"),language)]];
+        return pairs.reduce((text,[from,to])=>text.replaceAll(from,to),value);
+      }
+      async function initializeAzraCatalogue() {
+        const response = await fetch("../../data/catalog.json", { headers: { accept: "application/json" } });
+        if (!response.ok) throw new Error("catalog_unavailable");
+        canonicalCatalogue = await response.json();
+
+        for (const item of canonicalCatalogue.products) {
+          const p = products.find((product) => product.id === item.id);
+          if (!p) continue;
+          p.backend = item;
+          p.name = item.name[currentLang];
+          p.en = item.description.en;
+          p.bn = item.description.bn;
+          p.img6ml = variantImage(p.id, "6");
+          p.img10ml = variantImage(p.id, "10");
+          p.imgComparison = stitchImages[p.id].pair;
+          for (const variant of item.variants) validatedPrices.products.set(`${p.id}-${variant.sizeMl}ml`, variant.priceBdt);
+        }
+        for (const combo of canonicalCatalogue.combos) validatedPrices.combos.set(combo.id, combo.priceBdt);
+
+        products.forEach((p, index) => {
+          const heading = document.querySelectorAll("#collection h3")[index];
+          if (heading) heading.textContent = p.name;
+          const main = document.getElementById(`card-main-${index}`);
+          const alternate = document.getElementById(`card-alt-${index}`);
+          if (main) { main.src = p.imgComparison; main.alt = `${p.name} 6ml and 10ml studio pair`; }
+          if (alternate) { alternate.src = p.img10ml; alternate.alt = `${p.name} 10ml bottle`; }
+          i18n.en[`p${index + 1}_desc`] = p.en;
+          i18n.bn[`p${index + 1}_desc`] = p.bn;
+          const price = document.getElementById(`card-price-${index}`);
+          if (price) price.textContent = priceLabel(validatedPrices.products.get(`${p.id}-${productSizes[index]}`));
+        });
+
+        for (const language of Object.keys(i18n)) {
+          for (const key of Object.keys(i18n[language])) i18n[language][key] = canonicalizePriceCopy(i18n[language][key], language);
+        }
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) walker.currentNode.nodeValue = canonicalizePriceCopy(walker.currentNode.nodeValue);
+        if (typeof renderMobileProducts === "function") renderMobileProducts();
+        renderComboBuilder();
+        applyLanguage(currentLang);
+      }
+      initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
+    </script>
+</body>
+</html>

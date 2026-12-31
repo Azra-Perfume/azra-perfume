@@ -1,4 +1,12 @@
+.DS_Store
 *.pdf
-
-# Original product photographs stay local; only optimized web assets are published.
+/*.jpeg
+node_modules/
+*.zip
+*.tar.gz
 product-images/
+.env
+.env.*
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal

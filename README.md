@@ -1,21 +1,23 @@
 # AZRA Perfume
 
-A bilingual (English and Bangla) static perfume shopping website built with HTML, CSS and vanilla JavaScript. Customers can browse five fragrances, open four-image product galleries, choose fixed or custom combo offers, and prepare an order message for WhatsApp. Customers submit an order by pressing Send in WhatsApp; the site has no backend.
+The approved AZRA fragrance storefront is a static website with separate Stitch desktop and mobile experiences. Product data and prices live in one JSON catalogue. Orders open WhatsApp with the selected fragrance, size, quantity, and calculated total; the customer reviews and sends the message, and AZRA confirms availability and delivery details in the chat.
 
 ## Run locally
 
-Open `index.html` in a browser or serve this folder with any static file server. Product details and prices are maintained in the `products` and `combos` structures in `js/site.js`.
-
-## Product image sources
-
-The 20 original JPEGs are kept locally in `product-images/` and ignored by Git. Published image files are generated as WebP at 420, 640 and 860 pixel widths. To regenerate them, install Pillow locally and run:
+Serve this folder with any static file server. For example:
 
 ```sh
-python3 scripts/optimize-images.py
+python3 -m http.server 8000
 ```
 
-## Brand name note
+Then open <http://127.0.0.1:8000>. The catalogue is loaded from `data/catalog.json`, so the website should be served over HTTP rather than opened directly as a `file://` page.
 
-The trial catalogue includes the supplied name Hugo Boss. The business should verify its rights to use third-party brand names before wider marketing. This site does not imply an official brand affiliation.
+## Project layout
 
-The canonical URL, sitemap and robots file use `https://azraperfume.com/`; hosting and DNS are configured separately.
+- `index.html` — desktop/mobile experience selector.
+- `stitch/desktop/` — approved desktop design, its interactions, and local screen images.
+- `stitch/mobile/` — approved mobile design, its interactions, and local screen images.
+- `assets/stitch/gallery/` — recovered original individual product photographs used by the quick-view galleries and set builder.
+- `data/catalog.json` — authoritative product variants, prices, combinations, and WhatsApp number.
+
+No Node.js server, database, or custom API is required. Static hosting can serve the site.

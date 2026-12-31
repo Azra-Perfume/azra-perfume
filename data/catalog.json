@@ -1,0 +1,18 @@
+{
+  "currency": "BDT",
+  "whatsappNumber": "8801325996717",
+  "products": [
+    {"id":"oriental-oud","name":{"en":"Oriental Oud","bn":"ওরিয়েন্টাল উড"},"description":{"en":"A bold choice for evening plans, celebrations and thoughtful gifting.","bn":"সন্ধ্যার আয়োজন, উদযাপন ও প্রিয়জনকে উপহার দেওয়ার জন্য একটি আকর্ষণীয় পছন্দ।"},"variants":[{"id":"oriental-oud-6ml","sizeMl":6,"priceBdt":399},{"id":"oriental-oud-10ml","sizeMl":10,"priceBdt":399}]},
+    {"id":"oud-noor","name":{"en":"Oud Noor","bn":"উদ নূর"},"description":{"en":"An oud-style choice for gatherings, evening plans and memorable gifts.","bn":"আয়োজন, বিশেষ সন্ধ্যা ও স্মরণীয় উপহারের জন্য উদ ধাঁচের একটি পছন্দ।"},"variants":[{"id":"oud-noor-6ml","sizeMl":6,"priceBdt":399},{"id":"oud-noor-10ml","sizeMl":10,"priceBdt":399}]},
+    {"id":"rose-milk","name":{"en":"Rose Milk","bn":"রোজ মিল্ক"},"description":{"en":"A lovely pick for everyday moments, casual outings and small gifts.","bn":"প্রতিদিনের মুহূর্ত, ঘোরাঘুরি ও ছোট্ট উপহারের জন্য সুন্দর একটি পছন্দ।"},"variants":[{"id":"rose-milk-6ml","sizeMl":6,"priceBdt":399},{"id":"rose-milk-10ml","sizeMl":10,"priceBdt":399}]},
+    {"id":"hugo-boss","name":{"en":"Hugo Boss","bn":"হুগো বস"},"description":{"en":"A simple choice for busy days, casual outings and thoughtful gifting.","bn":"ব্যস্ত দিন, বাইরে যাওয়া ও প্রিয়জনকে উপহার দেওয়ার জন্য সহজ একটি পছন্দ।"},"variants":[{"id":"hugo-boss-6ml","sizeMl":6,"priceBdt":399},{"id":"hugo-boss-10ml","sizeMl":10,"priceBdt":399}]},
+    {"id":"dolce-vita","name":{"en":"Dolce Vita","bn":"ডলচে ভিটা"},"description":{"en":"A cheerful choice for outings, celebrations and thoughtful gifting.","bn":"ঘোরাঘুরি, উদযাপন ও প্রিয়জনকে উপহার দেওয়ার জন্য আনন্দময় একটি পছন্দ।"},"variants":[{"id":"dolce-vita-6ml","sizeMl":6,"priceBdt":399},{"id":"dolce-vita-10ml","sizeMl":10,"priceBdt":399}]}
+  ],
+  "combos": [
+    {"id":"oud-duo","name":{"en":"Oud Duo","bn":"উদ জুটি"},"productIds":["oriental-oud","oud-noor"],"priceBdt":749},
+    {"id":"rose-oud","name":{"en":"Rose & Oud","bn":"রোজ ও উদ"},"productIds":["rose-milk","oriental-oud"],"priceBdt":749},
+    {"id":"pick-2","name":{"en":"Pick Any 2","bn":"পছন্দের যেকোনো ২টি"},"pickCount":2,"priceBdt":749},
+    {"id":"pick-3","name":{"en":"Pick Any 3","bn":"পছন্দের যেকোনো ৩টি"},"pickCount":3,"priceBdt":1049},
+    {"id":"all-5","name":{"en":"All 5","bn":"সব ৫টি"},"productIds":["oriental-oud","oud-noor","rose-milk","hugo-boss","dolce-vita"],"priceBdt":1649}
+  ]
+}
