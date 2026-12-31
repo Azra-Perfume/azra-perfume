@@ -1,1 +1,4 @@
 *.pdf
+
+# Original product photographs stay local; only optimized web assets are published.
+product-images/

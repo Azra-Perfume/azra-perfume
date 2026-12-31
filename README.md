@@ -1,13 +1,21 @@
 # AZRA Perfume
 
-A premium, bilingual (English and Bangla) static fragrance website built with HTML, CSS and vanilla JavaScript. The site includes an editorial hero, product showcase, collection filters, product quick view, fragrance constellation, gift sets, WhatsApp ordering, delivery information and FAQs.
+A bilingual (English and Bangla) static perfume shopping website built with HTML, CSS and vanilla JavaScript. Customers can browse five fragrances, open four-image product galleries, choose fixed or custom combo offers, and prepare an order message for WhatsApp. Customers submit an order by pressing Send in WhatsApp; the site has no backend.
 
 ## Run locally
 
-Open `index.html` in a browser or use any static file server. There is no build step, backend or customer data storage. Product enquiries open WhatsApp at **+880 1325-996717** with the selected product and a request for price and availability.
+Open `index.html` in a browser or serve this folder with any static file server. Product details and prices are maintained in the `products` and `combos` structures in `js/site.js`.
 
-The source photographs are concepts; real products may differ. Prices, fragrance notes and delivery details are not confirmed on the site. See [TODO.md](TODO.md) for the details that still need confirmation.
+## Product image sources
 
-## Public site metadata
+The 20 original JPEGs are kept locally in `product-images/` and ignored by Git. Published image files are generated as WebP at 420, 640 and 860 pixel widths. To regenerate them, install Pillow locally and run:
 
-The canonical URL, sitemap and robots file use `https://azraperfume.com/`. Hosting and DNS are configured separately.
+```sh
+python3 scripts/optimize-images.py
+```
+
+## Brand name note
+
+The trial catalogue includes the supplied name Hugo Boss. The business should verify its rights to use third-party brand names before wider marketing. This site does not imply an official brand affiliation.
+
+The canonical URL, sitemap and robots file use `https://azraperfume.com/`; hosting and DNS are configured separately.
