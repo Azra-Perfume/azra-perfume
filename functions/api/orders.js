@@ -90,9 +90,13 @@ export async function onRequestPost({ request, env }) {
 
   const result = await priceLines(env.DB, body.lines);
   if (!result) return Response.json({ error: "items_unavailable" }, { status: 400 });
-  const setting = await env.DB.prepare("SELECT value FROM settings WHERE key='delivery_charge'").first();
-  let delivery = null;
-  try { delivery = JSON.parse(setting?.value ?? "null"); } catch { delivery = null; }
+  const setting = await env.DB.prepare("SELECT value FROM settings WHERE key='delivery_charges'").first();
+  let deliveryCharges = {};
+  try { deliveryCharges = JSON.parse(setting?.value ?? "{}"); } catch { deliveryCharges = {}; }
+  if (deliveryCharges && typeof deliveryCharges === "object" && Object.keys(deliveryCharges).length && !Object.hasOwn(deliveryCharges, area)) {
+    return Response.json({ error: "invalid_area" }, { status: 400 });
+  }
+  let delivery = deliveryCharges && typeof deliveryCharges === "object" ? deliveryCharges[area] : null;
   if (!Number.isInteger(delivery) || delivery < 0) delivery = null;
   const order = { id: orderId(), number: orderNumber(), createdAt: new Date().toISOString(), customerName, phone,
     address, area, note, subtotal: result.subtotal, delivery, total: delivery === null ? null : result.subtotal + delivery };

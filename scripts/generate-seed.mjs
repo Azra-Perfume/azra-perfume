@@ -35,6 +35,7 @@ for (const [key, value] of Object.entries({
   whatsapp_number: catalog.whatsappNumber,
   show_whatsapp_button: true,
   delivery_charge: null,
+  delivery_charges: {},
   delivery_areas: [],
 })) {
   statements.push(`INSERT INTO settings (key,value) VALUES (${quote(key)},${quote(JSON.stringify(value))});`);

@@ -19,7 +19,7 @@
 - `data/catalog.json` — initial product and combo seed.
 - `functions/` — Pages Functions and API routes.
 - `migrations/` — D1 schema and seed migrations.
-- `apps/checkout`, `apps/admin` — Vite React applications.
+- `checkout/`, `admin/` — Vite React applications.
 - `workers/backup` — scheduled D1 and R2 backup worker.
 
 ## Rules

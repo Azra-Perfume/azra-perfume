@@ -7,9 +7,9 @@
 - Stage 1: one canonical page, scoped desktop/mobile Stitch layouts, compiled Tailwind CSS.
 - Stage 2: D1 catalogue schema and seed, public `/api/catalog`, dynamic catalogue cards (up to 100).
 - Stage 3: device cart, bilingual React COD checkout, server pricing, atomic idempotent orders.
+- Stage 4: responsive React owner dashboard, protected order/product/combo/settings APIs, private R2 photo upload/read route.
 
 ## Next
-- Stage 4: responsive owner dashboard and order/product management.
 - Stage 5: Access verification, validation, rate limits, private photo handling.
 - Stage 6: scheduled backups, restore verification, bilingual owner guide.
 

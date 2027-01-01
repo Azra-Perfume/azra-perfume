@@ -50,5 +50,5 @@ test("the storefront renders catalogue items into the original desktop card temp
   assert.match(generatedScript, /products\.forEach\(\(product, index\)/);
   assert.match(generatedScript, /renderMobileProducts\(\)/);
   assert.match(generatedScript, /fetch\("\/api\/catalog"/);
-  assert.deepEqual(routes, { version: 1, include: ["/api/*"], exclude: [] });
+  assert.deepEqual(routes, { version: 1, include: ["/api/*", "/images/*"], exclude: [] });
 });

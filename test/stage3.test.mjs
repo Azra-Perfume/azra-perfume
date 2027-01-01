@@ -10,7 +10,7 @@ class MemoryD1 {
     statement.first = async () => {
       const values = statement.values;
       if (query.includes("FROM orders")) return this.orders.get(values[0]) ?? null;
-      if (query.includes("FROM settings")) return { value: "60" };
+      if (query.includes("FROM settings")) return { value: '{"Dhaka":60}' };
       if (query.includes("FROM combos")) return values[0] === "oud-duo" ? { id: "oud-duo", name_en: "Oud Duo", price_bdt: 749, pick_count: null } : null;
       if (query.includes("FROM products")) {
         const [productId, sizeMl] = values;

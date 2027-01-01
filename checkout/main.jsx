@@ -44,6 +44,7 @@ function Checkout() {
     });
   }, [catalogue, items, lang]);
   const subtotal = priced.reduce((sum, item) => sum + item.amount * item.quantity, 0);
+  const deliveryCharge = Number.isInteger(catalogue?.settings?.deliveryCharges?.[customer.area]) ? catalogue.settings.deliveryCharges[customer.area] : null;
   const money = (amount) => lang === "en" ? `Tk ${Number(amount).toLocaleString("en-US")}` : `৳ ${String(amount).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[digit])}`;
 
   function update(field, value) { setCustomer((current) => ({ ...current, [field]: value })); }
@@ -76,7 +77,7 @@ function Checkout() {
     {order ? <section className="checkout-success"><p className="order-number">{t.order} {order.orderNumber}</p><p>{t.status}</p>
       <p>{t.subtotal}: {money(order.subtotal)}</p><p>{t.delivery}: {order.delivery === null ? t.deliveryUnknown : money(order.delivery)}</p>
       {order.total !== null && <strong>{t.total}: {money(order.total)}</strong>}
-      <a className="checkout-primary" href={`https://wa.me/${catalogue?.settings?.whatsappNumber || "8801325996717"}?text=${encodeURIComponent(`${t.order} ${order.orderNumber}`)}`}>{t.whatsapp}</a>
+      {catalogue?.settings?.showWhatsAppButton !== false && <a className="checkout-primary" href={`https://wa.me/${catalogue?.settings?.whatsappNumber || "8801325996717"}?text=${encodeURIComponent(`${t.order} ${order.orderNumber}`)}`}>{t.whatsapp}</a>}
     </section> : <div className="checkout-grid">
       <section className="checkout-panel"><h2>{t.title}</h2>
         {!items.length ? <p>{t.empty}</p> : priced.map((item, index) => <article className="cart-line" key={`${item.type}-${item.productId || item.comboId}-${index}`}>
@@ -84,11 +85,12 @@ function Checkout() {
             <span>{money(item.amount)} · {t.qty} {item.quantity}</span></div>
           <div className="cart-line-controls"><input aria-label={t.qty} type="number" min="1" max="20" value={item.quantity} onChange={(event) => cart.updateQuantity(index, Number(event.target.value))} /><button type="button" onClick={() => cart.remove(index)}>{t.remove}</button></div>
         </article>)}
-        <dl className="checkout-total"><div><dt>{t.subtotal}</dt><dd>{money(subtotal)}</dd></div><div><dt>{t.delivery}</dt><dd>{catalogue?.settings?.deliveryCharge == null ? t.deliveryUnknown : money(catalogue.settings.deliveryCharge)}</dd></div>
-          {catalogue?.settings?.deliveryCharge != null && <div><dt>{t.total}</dt><dd>{money(subtotal + catalogue.settings.deliveryCharge)}</dd></div>}</dl>
+        <dl className="checkout-total"><div><dt>{t.subtotal}</dt><dd>{money(subtotal)}</dd></div><div><dt>{t.delivery}</dt><dd>{deliveryCharge == null ? t.deliveryUnknown : money(deliveryCharge)}</dd></div>
+          {deliveryCharge != null && <div><dt>{t.total}</dt><dd>{money(subtotal + deliveryCharge)}</dd></div>}</dl>
       </section>
       <form className="checkout-panel checkout-form" onSubmit={submit}><h2>{t.details}</h2>
-        {[['name','name',120],['phone','phone',11],['address','address',500],['area','area',80]].map(([field, key, maxLength]) => <label key={field}>{t[key]}<input required maxLength={maxLength} value={customer[field]} onChange={(event) => update(field, event.target.value)} inputMode={field === "phone" ? "tel" : undefined} /></label>)}
+        {[['name','name',120],['phone','phone',11],['address','address',500]].map(([field, key, maxLength]) => <label key={field}>{t[key]}<input required maxLength={maxLength} value={customer[field]} onChange={(event) => update(field, event.target.value)} inputMode={field === "phone" ? "tel" : undefined} /></label>)}
+        <label>{t.area}{catalogue?.settings?.deliveryAreas?.length ? <select required value={customer.area} onChange={(event) => update("area", event.target.value)}><option value=""></option>{catalogue.settings.deliveryAreas.map((area) => <option key={area} value={area}>{area}</option>)}</select> : <input required maxLength="80" value={customer.area} onChange={(event) => update("area", event.target.value)} />}</label>
         <label>{t.note}<textarea maxLength="500" value={customer.note} onChange={(event) => update("note", event.target.value)} /></label>
         <p className="privacy-note">{t.privacy}</p>
         <button className="checkout-primary" disabled={busy || !items.length || !catalogue}>{busy ? t.placing : t.place}</button>

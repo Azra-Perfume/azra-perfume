@@ -11,8 +11,8 @@ export async function onRequestGet({ env }) {
     env.DB.prepare("SELECT id,product_id,size_ml,price_bdt,in_stock FROM variants ORDER BY product_id,size_ml").all(),
     env.DB.prepare("SELECT id,product_id,variant_id,r2_key,local_path,label_en,label_bn,sort_order FROM product_images ORDER BY product_id,sort_order,id").all(),
     env.DB.prepare("SELECT id,name_en,name_bn,price_bdt,pick_count,sort_order FROM combos WHERE active=1 ORDER BY sort_order,id").all(),
-    env.DB.prepare("SELECT cp.combo_id,cp.product_id FROM combo_products cp JOIN combos c ON c.id=cp.combo_id WHERE c.active=1 ORDER BY cp.combo_id,cp.sort_order").all(),
-    env.DB.prepare("SELECT key,value FROM settings WHERE key IN ('whatsapp_number','show_whatsapp_button','delivery_charge','delivery_areas')").all(),
+    env.DB.prepare("SELECT cp.combo_id,cp.product_id FROM combo_products cp JOIN combos c ON c.id=cp.combo_id WHERE c.active=1 AND cp.active=1 ORDER BY cp.combo_id,cp.sort_order").all(),
+    env.DB.prepare("SELECT key,value FROM settings WHERE key IN ('whatsapp_number','show_whatsapp_button','delivery_charge','delivery_charges','delivery_areas')").all(),
   ]);
   const rows = (result) => result.results ?? [];
   const variantsByProduct = new Map();
@@ -44,6 +44,7 @@ export async function onRequestGet({ env }) {
     combos: rows(comboResult).map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
       priceBdt: row.price_bdt, ...(row.pick_count ? { pickCount: row.pick_count } : { productIds: comboProducts.get(row.id) ?? [] }) })),
     settings: { whatsappNumber: settings.whatsapp_number ?? "8801325996717", showWhatsAppButton: settings.show_whatsapp_button ?? true,
-      deliveryCharge: settings.delivery_charge, deliveryAreas: settings.delivery_areas ?? [] },
+      deliveryCharge: settings.delivery_charge, deliveryCharges: settings.delivery_charges ?? {},
+      deliveryAreas: Object.keys(settings.delivery_charges ?? {}).length ? Object.keys(settings.delivery_charges) : settings.delivery_areas ?? [] },
   }, { headers: { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Content-Type-Options": "nosniff" } });
 }

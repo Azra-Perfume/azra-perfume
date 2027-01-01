@@ -36,6 +36,7 @@ export default defineConfig({
       input: {
         storefront: resolve("index.html"),
         checkout: resolve("checkout/index.html"),
+        admin: resolve("admin/index.html"),
       },
     },
   },
