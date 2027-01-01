@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { cart } from "../scripts/cart-store.js";
+import { cart, committedQuantity } from "../scripts/cart-store.js";
 import { catalogueView, loadCatalogue, submitOrderRequest } from "./order-request.js";
 import "./checkout.css";
 
@@ -12,6 +12,8 @@ const copy = {
 export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "loading" } = {}) {
   const [lang, setLang] = useState("en");
   const [items, setItems] = useState(cart.getItems());
+  const [quantityDrafts, setQuantityDrafts] = useState({});
+  const [comboSelections, setComboSelections] = useState({});
   const [catalogue, setCatalogue] = useState(initialCatalogue);
   const [catalogueStatus, setCatalogueStatus] = useState(initialCatalogueStatus);
   const [catalogueAttempt, setCatalogueAttempt] = useState(0);
@@ -68,7 +70,7 @@ export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "lo
       }
       const combo = catalogue.combos.find((row) => row.id === item.comboId);
       return { ...item, label: combo?.name?.[lang] ?? combo?.name?.en ?? item.comboId,
-        amount: combo?.priceBdt ?? 0, unavailable: !combo };
+        amount: combo?.priceBdt ?? 0, unavailable: !combo || item.items.some((entry) => !catalogue.products.find((product) => product.id === entry.productId)?.variants.some((variant) => variant.sizeMl === entry.sizeMl && variant.inStock)) };
     });
   }, [catalogue, items, lang]);
   const subtotal = priced.reduce((sum, item) => sum + item.amount * item.quantity, 0);
@@ -77,8 +79,30 @@ export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "lo
 
   function addProduct(productId, sizeMl) { cart.addProduct(productId, sizeMl, 1); }
   function addCombo(combo, sizeMl) {
-    const ids = combo.productIds?.length ? combo.productIds : catalogue.products.slice(0, combo.pickCount).map((product) => product.id);
-    cart.addCombo(combo.id, ids.map((productId) => ({ productId, sizeMl })));
+    const selected = comboSelections[combo.id] || (combo.productIds || []).map((productId) => {
+      const product = catalogue.products.find((row) => row.id === productId);
+      return { productId, sizeMl: product?.variants.find((variant) => variant.sizeMl === Number(sizeMl) && variant.inStock)?.sizeMl || product?.variants.find((variant) => variant.inStock)?.sizeMl };
+    });
+    if (selected.length !== (combo.productIds?.length || combo.pickCount) || selected.some((entry) => !entry.sizeMl)) return;
+    cart.addCombo(combo.id, selected);
+  }
+  function toggleComboProduct(combo, productId, checked) {
+    const current = comboSelections[combo.id] || [];
+    const next = checked
+      ? [...current, { productId, sizeMl: catalogue.products.find((product) => product.id === productId)?.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl || catalogue.products.find((product) => product.id === productId)?.variants.find((variant) => variant.inStock)?.sizeMl }]
+      : current.filter((entry) => entry.productId !== productId);
+    setComboSelections((state) => ({ ...state, [combo.id]: next }));
+  }
+  function setComboProductSize(comboId, productId, sizeMl) {
+    setComboSelections((state) => ({ ...state, [comboId]: (state[comboId] || []).map((entry) => entry.productId === productId ? { ...entry, sizeMl } : entry) }));
+  }
+
+  function editQuantity(index, draft) {
+    setQuantityDrafts((current) => ({ ...current, [index]: draft }));
+  }
+  function commitQuantity(index, previous) {
+    setQuantityDrafts((current) => { const next = { ...current }; delete next[index]; return next; });
+    cart.updateQuantity(index, committedQuantity(quantityDrafts[index] ?? String(previous), previous));
   }
 
   function update(field, value) { setCustomer((current) => ({ ...current, [field]: value })); }
@@ -121,15 +145,15 @@ export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "lo
     </section> : <div className="checkout-grid">
       <section className="checkout-panel"><p className="checkout-kicker">AZRA · FRAGRANCE EDITIONS</p><h2>{t.title}</h2>
         {!items.length ? <p>{t.empty}</p> : priced.map((item, index) => <article className="cart-line" key={`${item.type}-${item.productId || item.comboId}-${index}`}>
-          <div><strong>{item.label}</strong>{item.type === "product" ? <p>{t.size}: {item.sizeMl}ml</p> : <div className="combo-size-list">{item.items.map((entry, itemIndex) => <label key={entry.productId}>{catalogue?.products.find((product) => product.id === entry.productId)?.name?.[lang] || entry.productId}<select value={entry.sizeMl} onChange={(event) => cart.updateComboSize(index, itemIndex, Number(event.target.value))}><option value="6">6ml</option><option value="10">10ml</option></select></label>)}</div>}
+          <div><strong>{item.label}</strong>{item.type === "product" ? <p>{t.size}: {item.sizeMl}ml</p> : <div className="combo-size-list">{item.items.map((entry, itemIndex) => { const product = catalogue?.products.find((row) => row.id === entry.productId); const eligible = product?.variants.filter((variant) => variant.inStock) || []; return <label key={entry.productId}>{product?.name?.[lang] || entry.productId}<select value={entry.sizeMl} onChange={(event) => cart.updateComboSize(index, itemIndex, Number(event.target.value))}>{eligible.map((variant) => <option key={variant.sizeMl} value={variant.sizeMl}>{variant.sizeMl}ml</option>)}</select></label>; })}</div>}
             <span>{money(item.amount)} · {t.qty} {item.quantity}</span></div>
-          <div className="cart-line-controls"><input aria-label={t.qty} type="number" min="1" max="20" value={item.quantity} onChange={(event) => cart.updateQuantity(index, Number(event.target.value))} /><button type="button" onClick={() => cart.remove(index)}>{t.remove}</button></div>
+          <div className="cart-line-controls"><input aria-label={t.qty} type="text" inputMode="numeric" pattern="[1-9][0-9]?" minLength="1" maxLength="2" value={quantityDrafts[index] ?? String(item.quantity)} onChange={(event) => editQuantity(index, event.target.value)} onBlur={() => commitQuantity(index, item.quantity)} /><button type="button" onClick={() => cart.remove(index)}>{t.remove}</button></div>
         </article>)}
-        {catalogue && <section className="checkout-add-more"><h3>{t.addMore}</h3><div className="checkout-fragrance-list">{catalogue.products.map((product) => <article className="checkout-fragrance" key={product.id}>
+        {catalogue && <section className="checkout-add-more"><h3>{t.addMore}</h3><div className="checkout-fragrance-list">{catalogue.products.filter((product) => product.variants.some((variant) => variant.inStock)).map((product) => { const eligible = product.variants.filter((variant) => variant.inStock); const defaultSize = eligible.some((variant) => variant.sizeMl === 10) ? 10 : eligible[0].sizeMl; return <article className="checkout-fragrance" key={product.id}>
           <img src={product.images.find((image) => !image.variantSizeMl)?.src || product.images[0]?.src} alt="" loading="lazy" />
-          <div><strong>{product.name[lang] || product.name.en}</strong><label>{t.chooseSize}<select aria-label={`${t.chooseSize}: ${product.name[lang] || product.name.en}`} defaultValue="10" onChange={(event) => { event.currentTarget.dataset.size = event.target.value; }}><option value="6">6ml</option><option value="10">10ml</option></select></label></div>
-          <button type="button" className="checkout-outline" onClick={(event) => addProduct(product.id, Number(event.currentTarget.previousSibling.querySelector("select").value))}>{t.add}</button></article>)}</div>
-          {!!catalogue.combos.length && <><h4>{t.combos}</h4><div className="checkout-combos">{catalogue.combos.map((combo) => <article key={combo.id}><strong>{combo.name[lang] || combo.name.en}</strong><span>{money(combo.priceBdt)}</span><label>{t.chooseSize}<select defaultValue="10" aria-label={`${t.chooseSize}: ${combo.name[lang] || combo.name.en}`}><option value="6">6ml</option><option value="10">10ml</option></select></label><button type="button" className="checkout-outline" onClick={(event) => addCombo(combo, Number(event.currentTarget.previousSibling.querySelector("select").value))}>{t.add}</button></article>)}</div></>}
+          <div><strong>{product.name[lang] || product.name.en}</strong><label>{t.chooseSize}<select aria-label={`${t.chooseSize}: ${product.name[lang] || product.name.en}`} defaultValue={defaultSize}>{eligible.map((variant) => <option key={variant.sizeMl} value={variant.sizeMl}>{variant.sizeMl}ml</option>)}</select></label></div>
+          <button type="button" className="checkout-outline" onClick={(event) => addProduct(product.id, Number(event.currentTarget.previousSibling.querySelector("select").value))}>{t.add}</button></article>; })}</div>
+          {!!catalogue.combos.length && <><h4>{t.combos}</h4><div className="checkout-combos">{catalogue.combos.map((combo) => { const selected = comboSelections[combo.id] || []; const ids = combo.productIds || []; return <article key={combo.id}><strong>{combo.name[lang] || combo.name.en}</strong><span>{money(combo.priceBdt)}</span>{combo.pickCount && <div className="checkout-pick-list">{catalogue.products.filter((product) => product.variants.some((variant) => variant.inStock)).map((product) => { const chosen = selected.find((entry) => entry.productId === product.id); const eligible = product.variants.filter((variant) => variant.inStock); return <label key={product.id}><input type="checkbox" checked={Boolean(chosen)} disabled={!chosen && selected.length >= combo.pickCount} onChange={(event) => toggleComboProduct(combo, product.id, event.target.checked)} />{product.name[lang] || product.name.en}{chosen && <select value={chosen.sizeMl} onChange={(event) => setComboProductSize(combo.id, product.id, Number(event.target.value))}>{eligible.map((variant) => <option key={variant.sizeMl} value={variant.sizeMl}>{variant.sizeMl}ml</option>)}</select>}</label>; })}</div>}{!combo.pickCount && <div>{ids.map((productId) => { const product = catalogue.products.find((row) => row.id === productId); return <label key={productId}>{product?.name[lang] || productId}<select value={comboSelections[combo.id]?.find((entry) => entry.productId === productId)?.sizeMl || (product?.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl || product?.variants.find((variant) => variant.inStock)?.sizeMl)} onChange={(event) => { const current = comboSelections[combo.id] || ids.map((id) => { const row = catalogue.products.find((entry) => entry.id === id); return { productId: id, sizeMl: row?.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl || row?.variants.find((variant) => variant.inStock)?.sizeMl }; }); setComboSelections((state) => ({ ...state, [combo.id]: current.map((entry) => entry.productId === productId ? { ...entry, sizeMl: Number(event.target.value) } : entry) })); }}>{product?.variants.filter((variant) => variant.inStock).map((variant) => <option key={variant.sizeMl} value={variant.sizeMl}>{variant.sizeMl}ml</option>)}</select></label>; })}</div>}<button type="button" className="checkout-outline" disabled={combo.pickCount ? selected.length !== combo.pickCount : false} onClick={() => addCombo(combo, 10)}>{t.add}</button></article>; })}</div></>}
         </section>}
         <dl className="checkout-total"><div><dt>{t.subtotal}</dt><dd>{money(subtotal)}</dd></div><div><dt>{t.delivery}</dt><dd>{deliveryCharge == null ? t.deliveryUnknown : money(deliveryCharge)}</dd></div>
           {deliveryCharge != null && <div><dt>{t.total}</dt><dd>{money(subtotal + deliveryCharge)}</dd></div>}</dl>

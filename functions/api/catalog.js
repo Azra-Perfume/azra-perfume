@@ -38,12 +38,18 @@ export async function onRequestGet({ env }) {
     ids.push(row.product_id);
     comboProducts.set(row.combo_id, ids);
   }
+  const eligibleProductIds = new Set(rows(productResult).filter((product) => (variantsByProduct.get(product.id) ?? []).some((variant) => variant.inStock)).map((product) => product.id));
+  const availableCombos = rows(comboResult).filter((combo) => {
+    if (combo.pick_count) return eligibleProductIds.size >= combo.pick_count;
+    const required = comboProducts.get(combo.id) ?? [];
+    return required.length > 0 && required.every((id) => eligibleProductIds.has(id));
+  });
   return Response.json({
     currency: "BDT",
     products: rows(productResult).map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
       description: { en: row.description_en, bn: row.description_bn }, colour: row.colour,
       variants: variantsByProduct.get(row.id) ?? [], images: imagesByProduct.get(row.id) ?? [] })),
-    combos: rows(comboResult).map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
+    combos: availableCombos.map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
       priceBdt: row.price_bdt, ...(row.pick_count ? { pickCount: row.pick_count } : { productIds: comboProducts.get(row.id) ?? [] }) })),
     settings: { whatsappNumber: normalizeBangladeshWhatsAppNumber(settings.whatsapp_number) ?? "8801325996717", showWhatsAppButton: settings.show_whatsapp_button ?? true,
       deliveryCharge: settings.delivery_charge, deliveryCharges: settings.delivery_charges ?? {},

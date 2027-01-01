@@ -34,7 +34,7 @@ async function priceLines(db, lines) {
   let subtotal = 0;
   for (const line of lines) {
     if (!line || typeof line !== "object" || Array.isArray(line)) return null;
-    const quantity = Number(line.quantity);
+    const quantity = line.quantity;
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) return null;
     if (line.type === "product") {
       const productId = text(line.productId, 80);
@@ -59,6 +59,7 @@ async function priceLines(db, lines) {
       if (!combo.pick_count) {
         const fixed = await db.prepare("SELECT product_id FROM combo_products WHERE combo_id=? ORDER BY sort_order,product_id").bind(combo.id).all();
         const required = (fixed.results ?? []).map((item) => item.product_id).sort();
+        if (!required.length) return null;
         if (ids.length !== required.length || [...ids].sort().some((id, index) => id !== required[index])) return null;
       }
       for (const [index, productId] of ids.entries()) {

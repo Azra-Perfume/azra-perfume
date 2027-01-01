@@ -308,12 +308,12 @@
 <img alt="Complete AZRA fragrance collection — all ten 6ml and 10ml bottles arranged on warm stone" class="w-full h-full object-cover" src="images/image_1.png"/>
 </div>
 <figcaption class="flex items-baseline justify-between gap-gutter-xs px-gutter-xs">
-<span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">All ten editions</span>
+<span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Five fragrances in two sizes</span>
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml · 10ml</span>
 </figcaption>
 </figure>
 <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="hero_sub">
-              Each bottle is offered individually at Tk 399 or as a curated set.
+              Each fragrance comes in 6ml and 10ml sizes, offered at Tk 399 each or as a curated set.
             </p>
 <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
 <a class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg" href="#collection">
@@ -332,7 +332,7 @@
               The Collection
             </p>
 <h2 class="font-display text-display-md-mobile text-light-on-surface text-balance mb-gutter-sm" data-design-text-token="display-md-mobile" data-i18n="col_title">
-              Five distinct editions, each in its own quiet environment.
+              Five distinct fragrances, each in its own quiet environment.
             </h2>
 <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" data-i18n="col_note_mobile">
               Tap any bottle to switch studio view or open full details.
@@ -641,6 +641,7 @@
 <span data-design-text-token="label-lg" data-i18n="btn_order_whatsapp">Order via WhatsApp</span>
 </button>
 <button class="w-full px-gutter-lg py-gutter-md border border-light-outline rounded-sm font-label text-label-lg mb-gutter-md" id="qv-cart-btn" type="button"><span data-i18n="btn_add_cart">Add to cart</span></button>
+<button class="w-full px-gutter-lg py-gutter-md border border-light-outline rounded-sm font-label text-label-md mb-gutter-md" id="qv-whatsapp-btn" type="button">Order via WhatsApp</button>
 <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
 <button class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md" onclick="stepQuickView(-1)" type="button">
 <span data-design-text-token="label-md" data-i18n="btn_prev">Previous</span>
@@ -654,6 +655,7 @@
       let currentLang = "en";
       let currentQvIndex = 0;
       let qvThumbIndex = 0;
+      let quickViewAdding = false;
       let comboMode = 2;
       let selectedComboIds = [];
       const cardViews = [];
@@ -696,9 +698,9 @@
           hero_cta_combos: "Curated Sets",
           col_eyebrow: "The Collection",
           col_title:
-            "Five distinct editions, each in its own quiet environment.",
+            "Five distinct fragrances, each in its own quiet environment.",
           col_note_mobile:
-            "Each edition opens with its 6ml & 10ml pair. Switch to 6ml or 10ml, or tap for Quick View. Delivery charges are extra.",
+            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or tap for Quick View. Delivery charges are extra.",
           interlude_eyebrow: "Chapter 02 — Curated Sets",
           interlude_title:
             "Collected together for gifting and personal rotation.",
@@ -756,7 +758,7 @@
           hero_cta: "কালেকশন দেখুন",
           hero_cta_combos: "কম্বো সেট",
           col_eyebrow: "মূল কালেকশন",
-          col_title: "পাঁচটি স্বতন্ত্র সংস্করণ, প্রতিটি তার নিজস্ব শান্ত আবহে।",
+          col_title: "পাঁচটি স্বতন্ত্র সুগন্ধি, প্রতিটি তার নিজস্ব শান্ত আবহে।",
           col_note_mobile:
             "প্রতিটি সুগন্ধিতে ৬ মিলি ও ১০ মিলি একসাথে দেখুন, অথবা বিস্তারিত দেখতে Quick View খুলুন। ডেলিভারি চার্জ প্রযোজ্য।",
           interlude_eyebrow: "অধ্যায় ০২ — কিউরেটেড সেট",
@@ -801,6 +803,7 @@
       };
 
       function setMobileCardView(idx, view) {
+        if ((view === "6ml" || view === "10ml") && !products[idx]?.backend?.variants.some((variant) => variant.sizeMl === Number(view.replace(/ml/i, "")) && variant.inStock)) return;
         cardViews[idx] = view;
         if (view === "6ml" || view === "10ml") productSizes[idx] = view;
         const cardPrice=document.getElementById(`card-price-${idx}`);
@@ -809,10 +812,17 @@
         renderMobileProducts();
       }
 
+      function orderProductNow(index) {
+        const p = products[index]; const size = Number(productSizes[index].replace(/ml/i, ""));
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
+        window.azraCart.addProduct(p.id, size, 1); window.location.assign("/checkout/");
+      }
+
       function renderMobileProducts() {
         const container = document.getElementById("mobile-product-list");
         container.innerHTML = "";
         products.forEach((p, idx) => {
+          if (!p.variants.some((variant) => variant.inStock)) return;
           const view = cardViews[idx];
           const size = productSizes[idx];
           const imgSrc =
@@ -846,16 +856,17 @@
           <p class="font-body text-body-md text-light-on-surface-variant">${p[currentLang]}</p>
           <div class="flex items-center gap-gutter-xs" role="group" aria-label="${p.name} bottle view">
             <button type="button" onclick="setMobileCardView(${idx}, 'pair')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${view === "pair" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">Pair</button>
-            <button type="button" onclick="setMobileCardView(${idx}, '6ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${view === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">6ml</button>
-            <button type="button" onclick="setMobileCardView(${idx}, '10ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${view === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">10ml</button>
+            <button type="button" ${p.variants.some((variant) => variant.sizeMl === 6 && variant.inStock) ? "" : "disabled"} onclick="setMobileCardView(${idx}, '6ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border disabled:opacity-40 ${view === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">6ml</button>
+            <button type="button" ${p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "" : "disabled"} onclick="setMobileCardView(${idx}, '10ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border disabled:opacity-40 ${view === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">10ml</button>
           </div>
           <div class="grid grid-cols-2 gap-gutter-sm">
             <button type="button" onclick="openQuickView(${idx})" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface">
               ${currentLang === "en" ? "Quick View" : "বিস্তারিত"}
             </button>
-            <button type="button" onclick="orderWhatsApp('Product: ${p.name} | Size: ${size} | Quantity: 1')" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
-              ${currentLang === "en" ? "Order" : "অর্ডার"}
+            <button type="button" onclick="orderProductNow(${idx})" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
+              ${currentLang === "en" ? "Order Now" : "এখনই অর্ডার"}
             </button>
+            <button type="button" onclick="orderWhatsApp('Product: ${p.name} | Size: ${size} | Quantity: 1')" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md" ${canonicalCatalogue?.settings?.showWhatsAppButton === false ? "hidden" : ""}>WhatsApp</button>
           </div>
         `;
           container.appendChild(card);
@@ -940,24 +951,41 @@
       }
 
       function openQuickView(index) {
+        quickViewAdding = false;
         currentQvIndex = index;
-        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index,productSizes[index].replace(/ml/i,""));qvThumbIndex=productSizes[index]==="6ml"?3:1;}
+        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index);qvThumbIndex=products[index].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[index].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[index].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
         renderQuickView();
         const dlg = document.getElementById("quick-view-dialog");
         if (!dlg.open) dlg.showModal();
       }
 
+      function closeQuickView() { document.getElementById("quick-view-dialog").close(); }
+
+      function addQuickViewToCart(goCheckout) {
+        if (quickViewAdding) return;
+        const p = products[currentQvIndex];
+        const size = Number(productSizes[currentQvIndex].replace(/ml/i, ""));
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
+        quickViewAdding = true;
+        window.azraCart.addProduct(p.id, size, 1);
+        closeQuickView();
+        if (goCheckout) window.location.assign("/checkout/");
+      }
+
       function stepQuickView(delta) {
         currentQvIndex =
           (currentQvIndex + delta + products.length) % products.length;
-        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex,productSizes[currentQvIndex].replace(/ml/i,""));qvThumbIndex=productSizes[currentQvIndex]==="6ml"?3:1;}
+        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex);qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[currentQvIndex].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
         renderQuickView();
       }
 
       function setQvSize(size) {
+        const sizeMl = Number(size.replace(/ml/i, ""));
+        if (!products[currentQvIndex]?.backend?.variants.some((variant) => variant.sizeMl === sizeMl && variant.inStock)) return;
         productSizes[currentQvIndex] = size;
-        setQuickViewGallery(currentQvIndex,size.replace(/ml/i,""));
-          qvThumbIndex = size === "6ml" ? 3 : 1;
+        setQuickViewGallery(currentQvIndex);
+        qvThumbIndex = products[currentQvIndex].images.findIndex((image)=>Number(image.variantSizeMl)===Number(size.replace(/ml/i,"")));
+        if(qvThumbIndex<0)qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;
         setMobileCardView(currentQvIndex, size);
         renderQuickView();
       }
@@ -995,6 +1023,8 @@
 
         const b6 = document.getElementById("qv-size-6ml");
         const b10 = document.getElementById("qv-size-10ml");
+        b6.disabled = !p.backend?.variants.some((variant) => variant.sizeMl === 6 && variant.inStock);
+        b10.disabled = !p.backend?.variants.some((variant) => variant.sizeMl === 10 && variant.inStock);
         b6.className = `px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${activeSize === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}`;
         b10.className = `px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${activeSize === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}`;
 
@@ -1013,14 +1043,10 @@
           };
           thumbs.appendChild(btn);
         });
-        document.getElementById("qv-order-btn").onclick = () =>
-          orderWhatsApp(
-            `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
-          );
-        document.getElementById("qv-cart-btn").onclick = () => {
-          window.azraCart.addProduct(p.id, Number(productSizes[currentQvIndex].replace(/ml/i, "")), 1);
-          closeQuickView();
-        };
+        document.getElementById("qv-order-btn").onclick = () => addQuickViewToCart(true);
+        document.getElementById("qv-cart-btn").onclick = () => addQuickViewToCart(false);
+        const whatsapp = document.getElementById("qv-whatsapp-btn");
+        if (whatsapp) { whatsapp.hidden = canonicalCatalogue?.settings?.showWhatsAppButton === false; whatsapp.onclick = () => orderWhatsApp(`Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`); }
       }
 
       function setComboMode(mode) {
@@ -1043,6 +1069,8 @@
       }
 
       function setComboItemSize(id, size) {
+        const p = products.find((item) => item.id === id);
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === Number(size.replace(/ml/i, "")) && variant.inStock)) return;
         comboSizes[id] = size;
         renderComboBuilder();
       }
@@ -1092,7 +1120,7 @@
         products.forEach((p) => {
           const isSelected = selectedComboIds.includes(p.id);
           const isFull = selectedComboIds.length >= comboMode && !isSelected;
-          const size = comboSizes[p.id] || "10ml";
+          const size = comboSizes[p.id] || (p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml");
           const imgSrc = size === "6ml" ? p.img6ml : p.img10ml;
           const card = document.createElement("div");
           card.setAttribute("role", "button");
@@ -1108,8 +1136,8 @@
           <span class="font-body text-label-md text-on-env-charcoal">${p.name}</span>
           <div class="flex items-center justify-between gap-gutter-xs">
             <div class="flex items-center gap-gutter-xs">
-              <button type="button" onclick="event.stopPropagation(); setComboItemSize('${p.id}', '6ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">6ml</button>
-              <button type="button" onclick="event.stopPropagation(); setComboItemSize('${p.id}', '10ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">10ml</button>
+              <button type="button" ${p.variants.some((variant) => variant.sizeMl === 6 && variant.inStock) ? "" : "disabled"} onclick="event.stopPropagation(); setComboItemSize('${p.id}', '6ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border disabled:opacity-40 ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">6ml</button>
+              <button type="button" ${p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "" : "disabled"} onclick="event.stopPropagation(); setComboItemSize('${p.id}', '10ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border disabled:opacity-40 ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">10ml</button>
             </div>
             <span class="font-mono text-mono-sm ${isSelected ? "text-dark-primary" : "text-dark-on-surface-variant"}">${isSelected ? (currentLang === "en" ? "✓" : "✓") : "+"}</span>
           </div>
@@ -1204,9 +1232,9 @@
         }));
 
         cardViews.splice(0, cardViews.length, ...products.map(() => "pair"));
-        productSizes.splice(0, productSizes.length, ...products.map(() => "10ml"));
+        productSizes.splice(0, productSizes.length, ...products.map((p) => p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml"));
         for (const p of products) {
-          comboSizes[p.id] = comboSizes[p.id] || "10ml";
+          comboSizes[p.id] = comboSizes[p.id] || (p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml");
           setQuickViewGallery(products.indexOf(p));
           for (const variant of p.variants) validatedPrices.products.set(`${p.id}-${variant.sizeMl}ml`, variant.priceBdt);
         }
