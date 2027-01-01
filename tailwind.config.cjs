@@ -10,6 +10,6 @@ vm.runInNewContext(configScript, context, { timeout: 1000 });
 
 module.exports = {
   ...context.module.exports,
-  content: ["./index.html", "./stitch/**/*.html", "./scripts/**/*.js", "./apps/**/*.{html,js,jsx,ts,tsx}"],
+  content: ["./index.html", "./products/**/*.html", "./checkout/**/*.{html,js,jsx}", "./admin/**/*.{html,js,jsx}", "./stitch/**/*.html", "./scripts/**/*.js"],
   plugins: [require("@tailwindcss/forms"), require("@tailwindcss/container-queries")],
 };

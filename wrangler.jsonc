@@ -11,7 +11,7 @@
       "d1_databases": [{ "binding": "DB", "database_name": "azra-premium-preview", "database_id": "d06ef219-8a0f-401c-b7b6-70833d41887f", "migrations_dir": "migrations" }]
     },
     "production": {
-      "d1_databases": [{ "binding": "DB", "database_name": "SET_PRODUCTION_DATABASE_NAME", "database_id": "00000000-0000-0000-0000-000000000002", "migrations_dir": "migrations" }]
+      "d1_databases": [{ "binding": "DB", "database_name": "azra-premium-production", "database_id": "7b360863-83c1-416b-923b-c06892890e8c", "migrations_dir": "migrations" }]
     }
   }
 }

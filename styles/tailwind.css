@@ -12,3 +12,13 @@
   #azra-mobile-layout { display: block; }
   body { overflow-x: hidden; }
 }
+
+@media (min-width: 768px) {
+  #product-mobile-layout { display: none !important; }
+  #product-desktop-layout { display: block; }
+}
+
+@media (max-width: 767px) {
+  #product-desktop-layout { display: none !important; }
+  #product-mobile-layout { display: block; }
+}
