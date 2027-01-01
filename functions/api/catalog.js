@@ -30,6 +30,11 @@ export async function onRequestGet({ env }) {
     imagesByProduct.set(row.product_id, list);
   }
   const settings = Object.fromEntries(rows(settingResult).map((row) => [row.key, parseSetting(row.value, null)]));
+  if (env.PRODUCT_PHOTOS) {
+    await Promise.all([...imagesByProduct.values()].flatMap((images) => images.map(async (image) => {
+      if (await env.PRODUCT_PHOTOS.head(image.r2Key)) image.src = `/images/${image.r2Key}`;
+    })));
+  }
   const comboProducts = new Map();
   for (const row of rows(comboProductResult)) {
     const ids = comboProducts.get(row.combo_id) ?? [];

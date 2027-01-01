@@ -10,11 +10,11 @@
   "env": {
     "preview": {
       "d1_databases": [{ "binding": "DB", "database_name": "SET_PREVIEW_DATABASE_NAME", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "migrations" }],
-      "r2_buckets": [{ "binding": "PRODUCT_PHOTOS", "bucket_name": "SET_PREVIEW_PHOTO_BUCKET" }]
+      "r2_buckets": [{ "binding": "PRODUCT_PHOTOS", "bucket_name": "azra-set-preview-photo-bucket" }]
     },
     "production": {
       "d1_databases": [{ "binding": "DB", "database_name": "SET_PRODUCTION_DATABASE_NAME", "database_id": "00000000-0000-0000-0000-000000000002", "migrations_dir": "migrations" }],
-      "r2_buckets": [{ "binding": "PRODUCT_PHOTOS", "bucket_name": "SET_PRODUCTION_PHOTO_BUCKET" }]
+      "r2_buckets": [{ "binding": "PRODUCT_PHOTOS", "bucket_name": "azra-set-production-photo-bucket" }]
     }
   }
 }

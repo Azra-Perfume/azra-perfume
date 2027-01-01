@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "azra-nightly-backups",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "workflows": [
+    {
+      "name": "azra-d1-photo-backup",
+      "binding": "BACKUP_WORKFLOW",
+      "class_name": "AzraBackupWorkflow",
+      "schedules": ["0 20 * * *"]
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "PRODUCT_PHOTOS", "bucket_name": "azra-set-production-photo-bucket" },
+    { "binding": "BACKUP_BUCKET", "bucket_name": "azra-set-private-backup-bucket" }
+  ],
+  "vars": {
+    "ACCOUNT_ID": "SET_CLOUDFLARE_ACCOUNT_ID",
+    "DATABASE_ID": "SET_PRODUCTION_D1_DATABASE_ID"
+  }
+}
