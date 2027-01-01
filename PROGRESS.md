@@ -8,7 +8,7 @@
 - Checkpoint 1 failures: none. Browser interaction testing is not available in this environment; render state is covered with React server rendering and mocked requests.
 
 ## External setup still needed
-- Cloudflare Access, Turnstile/rate secrets, and remote migration verification; no production access was made in these checkpoints.
+- Cloudflare Access and Turnstile/rate secret configuration and remote migration state were not inspected. Production verification used read-only public HTTP requests; no production D1 commands or data changes were made.
 - Customer order retention/deletion policy remains to be chosen.
 
 ## Decisions
@@ -23,5 +23,6 @@
 - Checkpoint 3 regression coverage: ordering availability filtering, fixed combo eligibility, invalid/duplicate combo selections, string-size normalization, quantity bounds/draft handling, checkout retry/settings, delivery, WhatsApp, Turnstile, and five-valid-order rate limit.
 - Responsive gallery/navigation/SEO work: product gallery thumbnail, Enlarge, hero image tap, viewer navigation and close are wired; size controls hide unavailable variants; sitemap now includes homepage and all five canonical product URLs; homepage copy describes five fragrances in 6ml and 10ml sizes.
 - Current local verification: all 8 test files pass (including the new catalogue availability, route/metadata, gallery wiring, mobile section-link, cart, order API, and checkout regressions); `npm run build` passes; `git diff --check` passes.
-- Browser interaction verification: unavailable; no existing browser or Playwright/Puppeteer installation was found. Production and Cloudflare status are not yet verified.
-- Release is pending full local verification and GitHub access. The terminal currently reports the cached `MashhudFarah` GitHub token as invalid, and `gh auth setup-git` cannot write `/home/mashhud/.gitconfig` in this sandbox. The owner reported a successful reauthentication; recheck before release.
+- Browser interaction verification: unavailable; no browser, Playwright, or Puppeteer installation was present, and the local preview server could not bind in the sandbox (`listen EPERM`). No desktop or mobile interaction results are claimed.
+- Release: repair branch `azra-checkout-fixes` is pushed; its repairs were merged into `main` with history-preserving merge commits and pushed. Cloudflare Pages project `azra-perfume` detected the production `main` release commit `e346a38` as Active. The homepage, five product routes, sitemap, public catalogue, product WebP, and built CSS/JS were checked using read-only HTTPS requests. The public catalogue returns five products and all five configured combo IDs.
+- No migrations were added or applied. Prices, inventory values, delivery settings, customer records, and order records were not changed.
