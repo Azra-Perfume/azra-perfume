@@ -32,6 +32,22 @@ function prefixMobileMarkup(markup, script) {
   return { markup, script };
 }
 
+function makeDesktopProductTemplates(markup) {
+  const start = markup.indexOf("<!-- Asymmetric Gallery Grid:");
+  const end = markup.indexOf("</section>", start);
+  if (start < 0 || end < 0) throw new Error("The approved desktop product gallery could not be located.");
+  const gallery = markup.slice(start, end);
+  const articles = [...gallery.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
+  if (articles.length !== 5) throw new Error(`Expected five approved desktop product card templates, found ${articles.length}.`);
+
+  const templates = articles.map((article, index) => {
+    const template = article.replace(/(\sid=")([^"]+)"/g, (_, before, id) => `${before.replace("id", "data-stitch-id")}${id}"`);
+    return `<template data-stitch-product-template="${index}">${template}</template>`;
+  }).join("\n");
+  const dynamicGallery = `<div id="desktop-product-list" class="grid grid-cols-12 gap-gutter-xl items-start mb-section"></div>\n${templates}`;
+  return markup.slice(0, start) + dynamicGallery + markup.slice(end);
+}
+
 function readLayout(source, name, namespace) {
   const bodyMatch = source.match(/<body\b([^>]*)>([\s\S]*?)<\/body>/i);
   if (!bodyMatch) throw new Error(`Could not find ${name} body in the approved Stitch source.`);
@@ -46,11 +62,15 @@ function readLayout(source, name, namespace) {
 
   if (name === "mobile") {
     ({ markup: adjustedMarkup, script: adjustedScript } = prefixMobileMarkup(adjustedMarkup, adjustedScript));
+  } else {
+    adjustedMarkup = makeDesktopProductTemplates(adjustedMarkup);
   }
 
   adjustedMarkup = adjustedMarkup.replace(/(["'])images\//g, `$1/stitch/${name}/images/`).replace(/^[\t ]+$/gm, "");
   adjustedScript = adjustedScript.replaceAll('fetch("../../data/catalog.json"', 'fetch("/data/catalog.json"');
   adjustedScript = adjustedScript.replace(/(["'`])images\//g, `$1/stitch/${name}/images/`);
+  adjustedMarkup = adjustedMarkup.replace(/(["'])\.\.\/desktop\/images\//g, "$1/stitch/desktop/images/");
+  adjustedScript = adjustedScript.replace(/(["'`])\.\.\/desktop\/images\//g, "$1/stitch/desktop/images/");
   adjustedScript = adjustedScript.replace("function applyLanguage(lang) {\n        currentLang = lang;", "function applyLanguage(lang) {\n        window.azraLanguage = lang;\n        currentLang = lang;");
   adjustedScript = adjustedScript.replace("        applyLanguage(currentLang);\n      }\n      initializeAzraCatalogue().catch", "        applyLanguage(window.azraLanguage || currentLang);\n      }\n      initializeAzraCatalogue().catch");
 

@@ -191,17 +191,15 @@
                 </p>
 </div>
 </div>
-<!-- Asymmetric Gallery Grid: Row 1 (Oriental Oud wide + Oud Noor elevated) -->
-<div class="grid grid-cols-12 gap-gutter-xl items-start mb-section">
-<!-- 1. Oriental Oud — Muted Olive (7 cols) -->
-<article class="col-span-7 bg-env-olive p-gutter-xl product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(0)">
+<div id="desktop-product-list" class="grid grid-cols-12 gap-gutter-xl items-start mb-section"></div>
+<template data-stitch-product-template="0"><article class="col-span-7 bg-env-olive p-gutter-xl product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(0)">
 <div class="grid grid-cols-12 gap-gutter-lg items-center">
 <div class="col-span-7 relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center overflow-hidden">
 <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
-<img alt="Oriental Oud 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-0" src="/stitch/desktop/images/embedded-oriental-oud-6ml-and-10ml-studio-pair.png"/>
-<img alt="Oriental Oud 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-0" src="/stitch/desktop/images/image_2.png"/>
+<img alt="Oriental Oud 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" data-stitch-id="card-main-0" src="/stitch/desktop/images/embedded-oriental-oud-6ml-and-10ml-studio-pair.png"/>
+<img alt="Oriental Oud 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" data-stitch-id="card-alt-0" src="/stitch/desktop/images/image_2.png"/>
 </div>
-<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-0">
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" data-stitch-id="card-pair-labels-0">
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
 </div>
@@ -211,7 +209,7 @@
 <h3 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
                       Oriental Oud
                     </h3>
-<p class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-0">
+<p class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" data-stitch-id="card-price-0">
                       Tk 399
                     </p>
 <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="p1_desc">
@@ -219,13 +217,13 @@
                       thoughtful gifting.
                     </p>
 <div aria-label="Oriental Oud bottle view" class="flex items-center gap-gutter-xs" role="group">
-<button class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-0-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(0, 'pair')" type="button">
+<button class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" data-stitch-id="size-btn-0-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(0, 'pair')" type="button">
                         Pair
                       </button>
-<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-0-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(0, '6ml')" type="button">
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-0-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(0, '6ml')" type="button">
                         6ml
                       </button>
-<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-0-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(0, '10ml')" type="button">
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-0-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(0, '10ml')" type="button">
                         10ml
                       </button>
 </div>
@@ -239,15 +237,14 @@
 </div>
 </div>
 </div>
-</article>
-<!-- 2. Oud Noor — Warm Stone (5 cols, offset down) -->
-<article class="col-span-5 mt-gutter-xl bg-env-stone p-gutter-xl product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(1)">
+</article></template>
+<template data-stitch-product-template="1"><article class="col-span-5 mt-gutter-xl bg-env-stone p-gutter-xl product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(1)">
 <div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
 <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
-<img alt="Oud Noor 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-1" src="/stitch/desktop/images/image_3.png"/>
-<img alt="Oud Noor 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-1" src="/stitch/desktop/images/image_4.png"/>
+<img alt="Oud Noor 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" data-stitch-id="card-main-1" src="/stitch/desktop/images/image_3.png"/>
+<img alt="Oud Noor 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" data-stitch-id="card-alt-1" src="/stitch/desktop/images/image_4.png"/>
 </div>
-<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-1">
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" data-stitch-id="card-pair-labels-1">
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
 </div>
@@ -256,7 +253,7 @@
 <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
                     Oud Noor
                   </h3>
-<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-1">Tk 399</span>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" data-stitch-id="card-price-1">Tk 399</span>
 </div>
 <p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p2_desc">
                   An oud-style choice for gatherings, evening plans and
@@ -264,13 +261,13 @@
                 </p>
 <div class="flex items-center justify-between gap-gutter-sm">
 <div aria-label="Oud Noor bottle view" class="flex items-center gap-gutter-xs" role="group">
-<button class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-1-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(1, 'pair')" type="button">
+<button class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" data-stitch-id="size-btn-1-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(1, 'pair')" type="button">
                       Pair
                     </button>
-<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-1-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(1, '6ml')" type="button">
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-1-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(1, '6ml')" type="button">
                       6ml
                     </button>
-<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-1-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(1, '10ml')" type="button">
+<button class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-1-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(1, '10ml')" type="button">
                       10ml
                     </button>
 </div>
@@ -281,18 +278,14 @@
 <span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
 </button>
 </div>
-</article>
-</div>
-<!-- Asymmetric Gallery Grid: Row 2 (Rose Milk, Hugo Boss, Dolce Vita staggered) -->
-<div class="grid grid-cols-12 gap-gutter-xl items-start">
-<!-- 3. Rose Milk — Dusty Rose (4 cols) -->
-<article class="col-span-4 bg-env-rose p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(2)">
+</article></template>
+<template data-stitch-product-template="2"><article class="col-span-4 bg-env-rose p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(2)">
 <div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
 <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
-<img alt="Rose Milk 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-2" src="/stitch/desktop/images/image_5.png"/>
-<img alt="Rose Milk 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-2" src="/stitch/desktop/images/image_6.png"/>
+<img alt="Rose Milk 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" data-stitch-id="card-main-2" src="/stitch/desktop/images/image_5.png"/>
+<img alt="Rose Milk 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" data-stitch-id="card-alt-2" src="/stitch/desktop/images/image_6.png"/>
 </div>
-<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-2">
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" data-stitch-id="card-pair-labels-2">
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
 </div>
@@ -301,7 +294,7 @@
 <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
                     Rose Milk
                   </h3>
-<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-2">Tk 399</span>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" data-stitch-id="card-price-2">Tk 399</span>
 </div>
 <p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p3_desc">
                   A lovely pick for everyday moments, casual outings and small
@@ -309,13 +302,13 @@
                 </p>
 <div class="flex items-center justify-between gap-gutter-sm">
 <div aria-label="Rose Milk bottle view" class="flex items-center gap-gutter-xs" role="group">
-<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-2-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(2, 'pair')" type="button">
+<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" data-stitch-id="size-btn-2-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(2, 'pair')" type="button">
                       Pair
                     </button>
-<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-2-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(2, '6ml')" type="button">
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-2-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(2, '6ml')" type="button">
                       6ml
                     </button>
-<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-2-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(2, '10ml')" type="button">
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-2-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(2, '10ml')" type="button">
                       10ml
                     </button>
 </div>
@@ -326,15 +319,14 @@
 <span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
 </button>
 </div>
-</article>
-<!-- 4. Hugo Boss — Muted Sage (4 cols, offset) -->
-<article class="col-span-4 mt-gutter-xl bg-env-sage p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(3)">
+</article></template>
+<template data-stitch-product-template="3"><article class="col-span-4 mt-gutter-xl bg-env-sage p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(3)">
 <div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
 <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
-<img alt="Hugo Boss 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-3" src="/stitch/desktop/images/image_7.png"/>
-<img alt="Hugo Boss 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-3" src="/stitch/desktop/images/image_8.png"/>
+<img alt="Hugo Boss 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" data-stitch-id="card-main-3" src="/stitch/desktop/images/image_7.png"/>
+<img alt="Hugo Boss 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" data-stitch-id="card-alt-3" src="/stitch/desktop/images/image_8.png"/>
 </div>
-<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-3">
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" data-stitch-id="card-pair-labels-3">
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
 </div>
@@ -343,7 +335,7 @@
 <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
                     Hugo Boss
                   </h3>
-<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-3">Tk 399</span>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" data-stitch-id="card-price-3">Tk 399</span>
 </div>
 <p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p4_desc">
                   A simple choice for busy days, casual outings and thoughtful
@@ -351,13 +343,13 @@
                 </p>
 <div class="flex items-center justify-between gap-gutter-sm">
 <div aria-label="Hugo Boss bottle view" class="flex items-center gap-gutter-xs" role="group">
-<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-3-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(3, 'pair')" type="button">
+<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" data-stitch-id="size-btn-3-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(3, 'pair')" type="button">
                       Pair
                     </button>
-<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-3-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(3, '6ml')" type="button">
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-3-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(3, '6ml')" type="button">
                       6ml
                     </button>
-<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-3-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(3, '10ml')" type="button">
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-3-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(3, '10ml')" type="button">
                       10ml
                     </button>
 </div>
@@ -368,15 +360,14 @@
 <span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
 </button>
 </div>
-</article>
-<!-- 5. Dolce Vita — Soft Sand (4 cols) -->
-<article class="col-span-4 bg-env-sand p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(4)">
+</article></template>
+<template data-stitch-product-template="4"><article class="col-span-4 bg-env-sand p-gutter-lg product-gallery-card azra-reveal cursor-pointer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" onclick="window.azraDesktop.openQuickView(4)">
 <div class="relative aspect-[4/5] bg-light-surface-container-lowest p-gutter-md flex flex-col items-center justify-center mb-gutter-lg overflow-hidden">
 <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
-<img alt="Dolce Vita 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" id="card-main-4" src="/stitch/desktop/images/image_9.png"/>
-<img alt="Dolce Vita 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" id="card-alt-4" src="/stitch/desktop/images/image_10.png"/>
+<img alt="Dolce Vita 6ml and 10ml studio pair" class="product-card-img-main w-full h-full object-contain" data-stitch-id="card-main-4" src="/stitch/desktop/images/image_9.png"/>
+<img alt="Dolce Vita 10ml bottle" class="product-card-img-alt absolute inset-0 w-full h-full object-contain" data-stitch-id="card-alt-4" src="/stitch/desktop/images/image_10.png"/>
 </div>
-<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" id="card-pair-labels-4">
+<div class="w-full grid grid-cols-2 text-center pt-gutter-xs" data-stitch-id="card-pair-labels-4">
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6ml</span>
 <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">10ml</span>
 </div>
@@ -385,7 +376,7 @@
 <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
                     Dolce Vita
                   </h3>
-<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" id="card-price-4">Tk 399</span>
+<span class="font-body text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg" data-stitch-id="card-price-4">Tk 399</span>
 </div>
 <p class="font-body text-body-md text-light-on-surface-variant text-pretty mb-gutter-md" data-design-text-token="body-md" data-i18n="p5_desc">
                   A cheerful choice for outings, celebrations and thoughtful
@@ -393,13 +384,13 @@
                 </p>
 <div class="flex items-center justify-between gap-gutter-sm">
 <div aria-label="Dolce Vita bottle view" class="flex items-center gap-gutter-xs" role="group">
-<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" id="size-btn-4-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(4, 'pair')" type="button">
+<button class="px-gutter-xs py-gutter-xs bg-light-primary text-light-on-primary border border-light-primary rounded-sm font-label text-label-md transition-colors duration-state-change" data-stitch-id="size-btn-4-pair" onclick="event.stopPropagation(); window.azraDesktop.setCardView(4, 'pair')" type="button">
                       Pair
                     </button>
-<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-4-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(4, '6ml')" type="button">
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-4-6ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(4, '6ml')" type="button">
                       6ml
                     </button>
-<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" id="size-btn-4-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(4, '10ml')" type="button">
+<button class="px-gutter-xs py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change" data-stitch-id="size-btn-4-10ml" onclick="event.stopPropagation(); window.azraDesktop.setCardView(4, '10ml')" type="button">
                       10ml
                     </button>
 </div>
@@ -410,10 +401,7 @@
 <span data-design-text-token="label-md" data-i18n="btn_inspect">Inspect &amp; Order</span>
 </button>
 </div>
-</article>
-</div>
-</div>
-</section>
+</article></template></section>
 <!-- Editorial Visual Interlude (Clean full-bleed photograph, no duplicate overlay text) -->
 <section class="bg-env-stone py-section border-t border-light-outline-variant">
 <div class="max-w-[1440px] mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-center">

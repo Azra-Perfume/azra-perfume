@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { onRequestGet } from "../functions/api/catalog.js";
+
+const catalogue = JSON.parse(await readFile("data/catalog.json", "utf8"));
+const generatedScript = await readFile("scripts/storefront.js", "utf8");
+const generatedPage = await readFile("index.html", "utf8");
+const routes = JSON.parse(await readFile("dist/_routes.json", "utf8"));
+
+test("seed preserves approved products, ten variants, prices, and named combos", () => {
+  assert.deepEqual(catalogue.products.map((product) => product.name.en), ["Oriental Oud", "Oud Noor", "Rose Milk", "Hugo Boss", "Dolce Vita"]);
+  assert.equal(catalogue.products.reduce((sum, product) => sum + product.variants.length, 0), 10);
+  assert.ok(catalogue.products.every((product) => product.variants.every((variant) => variant.priceBdt === 399)));
+  assert.deepEqual(catalogue.combos.map((combo) => [combo.id, combo.priceBdt]), [["oud-duo", 749], ["rose-oud", 749], ["pick-2", 749], ["pick-3", 1049], ["all-5", 1649]]);
+});
+
+test("Pages catalogue API returns up to 100 active products and related data", async () => {
+  const manyProducts = Array.from({ length: 105 }, (_, index) => ({ id: `product-${index}`, name_en: `Product ${index}`,
+    name_bn: `পণ্য ${index}`, description_en: "Description", description_bn: "বর্ণনা", colour: "olive", sort_order: index }));
+  const variants = manyProducts.map((product) => ({ id: `${product.id}-6`, product_id: product.id, size_ml: 6, price_bdt: 399, in_stock: 1 }));
+  const queries = {
+    "FROM products": manyProducts.slice(0, 100),
+    "FROM variants": variants,
+    "FROM product_images": [{ id: "photo", product_id: "product-0", variant_id: "product-0-6", r2_key: "photo.webp", local_path: "/photo.webp", label_en: "Photo", label_bn: "ছবি" }],
+    "FROM combos WHERE": [{ id: "pick-2", name_en: "Pick Any 2", name_bn: "যেকোনো ২টি", price_bdt: 749, pick_count: 2 }],
+    "FROM combo_products": [],
+    "FROM settings": [{ key: "whatsapp_number", value: '"8801325996717"' }, { key: "delivery_charge", value: "null" }],
+  };
+  const db = { prepare(query) { return { async all() {
+    const key = Object.keys(queries).find((candidate) => query.includes(candidate));
+    return { results: queries[key] ?? [] };
+  } }; } };
+  const response = await onRequestGet({ env: { DB: db } });
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.products.length, 100);
+  assert.equal(body.products[0].variants[0].sizeMl, 6);
+  assert.equal(body.products[0].images[0].variantSizeMl, 6);
+  assert.equal(body.combos[0].pickCount, 2);
+  assert.equal(body.settings.deliveryCharge, null);
+  assert.equal(body.settings.whatsappNumber, "8801325996717");
+  assert.match(response.headers.get("cache-control"), /s-maxage=300/);
+});
+
+test("the storefront renders catalogue items into the original desktop card templates", () => {
+  assert.match(generatedPage, /template data-stitch-product-template="0"/);
+  assert.match(generatedPage, /id="desktop-product-list"/);
+  assert.match(generatedScript, /function renderDesktopProducts\(\)/);
+  assert.match(generatedScript, /products\.forEach\(\(product, index\)/);
+  assert.match(generatedScript, /renderMobileProducts\(\)/);
+  assert.match(generatedScript, /fetch\("\/api\/catalog"/);
+  assert.deepEqual(routes, { version: 1, include: ["/api/*"], exclude: [] });
+});

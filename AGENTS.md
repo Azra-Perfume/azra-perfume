@@ -7,7 +7,8 @@
 - Cloudflare free plans only; no deploy or DNS changes without owner approval.
 
 ## Commands
-- `npm run dev` — local Pages/Vite development.
+- `npm run dev` — static Vite preview.
+- `npm run dev:pages` — Pages Functions emulator after `npm run build`.
 - `npm test` — full project tests.
 - `npm run build` — production build.
 - Run the smallest related test while working, then all tests once per stage.

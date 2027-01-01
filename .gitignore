@@ -3,6 +3,7 @@
 /*.jpeg
 node_modules/
 dist/
+.wrangler/
 assets/site.css
 *.zip
 *.tar.gz

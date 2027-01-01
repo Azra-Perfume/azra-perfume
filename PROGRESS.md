@@ -5,9 +5,9 @@
 - Static bilingual storefront published on `main`; local worktree clean.
 - Created `premium` work branch for all new work.
 - Stage 1: one canonical page, scoped desktop/mobile Stitch layouts, compiled Tailwind CSS.
+- Stage 2: D1 catalogue schema and seed, public `/api/catalog`, dynamic catalogue cards (up to 100).
 
 ## Next
-- Stage 2: D1 schema/migrations, seed catalogue, dynamic product rendering.
 - Stage 3: cart, COD checkout, server pricing, idempotent order creation.
 - Stage 4: responsive owner dashboard and order/product management.
 - Stage 5: Access verification, validation, rate limits, private photo handling.

@@ -652,48 +652,27 @@
       let qvThumbIndex = 0;
       let comboMode = 2;
       let selectedComboIds = [];
-      const cardViews = ["pair", "pair", "pair", "pair", "pair"];
-      const productSizes = ["10ml", "10ml", "10ml", "10ml", "10ml"];
-      const comboSizes = {
-        "oriental-oud": "10ml",
-        "oud-noor": "10ml",
-        "rose-milk": "10ml",
-        "hugo-boss": "10ml",
-        "dolce-vita": "10ml",
-      };
+      const cardViews = [];
+      const productSizes = [];
+      const comboSizes = Object.create(null);
 
-      const products = [
-        { id: "oriental-oud", env: "bg-env-olive" },
-        { id: "oud-noor", env: "bg-env-stone" },
-        { id: "rose-milk", env: "bg-env-rose" },
-        { id: "hugo-boss", env: "bg-env-sage" },
-        { id: "dolce-vita", env: "bg-env-sand" },
-      ];
+      const products = [];
+      const environments = ["bg-env-olive", "bg-env-stone", "bg-env-rose", "bg-env-sage", "bg-env-sand"];
 
-      const stitchImages = {
-        "oriental-oud": { pair:"../desktop/images/embedded-oriental-oud-6ml-and-10ml-studio-pair.png", tenStudio:"../desktop/images/image_2.png", sixOriginal:"/assets/stitch/gallery/oriental_oud_6ml_image_3_392834.png", tenOriginal:"/assets/stitch/gallery/oriental_oud_10_ml_image_4_f98842.png" },
-        "oud-noor": { pair:"../desktop/images/image_3.png", tenStudio:"../desktop/images/image_4.png", sixOriginal:"/assets/stitch/gallery/oud_noor_6ml_image_1_95f23a.png", tenOriginal:"/assets/stitch/gallery/oud_noor_10_ml_image_4_873069.png" },
-        "rose-milk": { pair:"../desktop/images/image_5.png", tenStudio:"../desktop/images/image_6.png", sixOriginal:"/assets/stitch/gallery/rose_milk_6ml_image_4_c4ef68.png", tenOriginal:"/assets/stitch/gallery/rose_milk_10_ml_image_4_c26b9b.png" },
-        "hugo-boss": { pair:"../desktop/images/image_7.png", tenStudio:"../desktop/images/image_8.png", sixOriginal:"/assets/stitch/gallery/hugo_boss_6ml_image_1_12f977.png", tenOriginal:"/assets/stitch/gallery/hugo_boss_10_ml_image_4_4545f1.png" },
-        "dolce-vita": { pair:"../desktop/images/image_9.png", tenStudio:"../desktop/images/image_10.png", sixOriginal:"/assets/stitch/gallery/dolce_vita_6ml_image_4_ee4b78.png", tenOriginal:"/assets/stitch/gallery/dolce_vita_10_ml_image_4_7827c0.png" },
-      };
-      function variantImage(id, size) { return size === "6" ? stitchImages[id].sixOriginal : stitchImages[id].tenStudio; }
-      function actualGallery(id) {
-        return [
-          {src:stitchImages[id].tenStudio,label:"10ml Studio",size:"10ml"},
-          {src:stitchImages[id].tenOriginal,label:"10ml Original",size:"10ml"},
-          {src:stitchImages[id].sixOriginal,label:"6ml Original",size:"6ml"},
-        ];
+      function variantImage(p, sizeMl) {
+        return p.gallery.find((image) => image.variantSizeMl === Number(sizeMl))?.src || p.imgComparison || "";
       }
-      function setQuickViewGallery(index, size) {
-        const p=products[index];
-        p.images=[{src:stitchImages[p.id].pair,label:"6ml & 10ml Pair",isPair:true},...actualGallery(p.id)];
+
+      function setQuickViewGallery(index) {
+        const p = products[index];
+        if (!p) return;
+        p.images = p.gallery.map((image) => ({
+          ...image,
+          label: image.label[currentLang] || image.label.en,
+          size: image.variantSizeMl ? `${image.variantSizeMl}ml` : undefined,
+          isPair: !image.variantSizeMl,
+        }));
       }
-      products.forEach((p,index)=>{
-        p.img6ml=variantImage(p.id,"6");p.img10ml=variantImage(p.id,"10");p.imgComparison=stitchImages[p.id].pair;
-        p.galleries={"6ml":[{src:stitchImages[p.id].sixOriginal,label:"6ml Original",size:"6ml"}],"10ml":[{src:stitchImages[p.id].tenStudio,label:"10ml Studio",size:"10ml"},{src:stitchImages[p.id].tenOriginal,label:"10ml Original",size:"10ml"}]};
-        setQuickViewGallery(index,productSizes[index].replace(/ml/i,""));
-      });
 
       let canonicalCatalogue = null;
       const validatedPrices = { products:new Map(), combos:new Map() };
@@ -1124,7 +1103,7 @@
             : `${selectedComboIds.length} / ${comboMode}টি নির্বাচিত`;
         const activeCombo=canonicalCatalogue?.combos.find((c)=>c.id===(comboMode===2?"pick-2":"pick-3"));
         const activePrice=activeCombo?(validatedPrices.combos.get(activeCombo.id)??activeCombo.priceBdt):0;
-        const normalPrice=comboMode*(canonicalCatalogue?.products[0].variants[0].priceBdt||0);
+        const normalPrice=comboMode*(canonicalCatalogue?.products[0]?.variants[0]?.priceBdt||0);
         const savePrice=normalPrice-activePrice;
         document.getElementById("combo-price-summary").textContent=currentLang==="en"?`${priceLabel(activePrice)} (Normal ${priceLabel(normalPrice)} · Save ${priceLabel(savePrice)})`:`${priceLabel(activePrice)} (নিয়মিত ${priceLabel(normalPrice)} · সাশ্রয় ${priceLabel(savePrice)})`;
         document.getElementById("combo-selected-names").textContent =
@@ -1167,52 +1146,50 @@
       function priceLabel(amount) { return priceFor(amount,currentLang); }
       function canonicalizePriceCopy(value, language="en") {
         if(typeof value!=="string"||!canonicalCatalogue)return value;
-        const firstId=canonicalCatalogue.products[0].id;
-        const unit=validatedPrices.products.get(`${firstId}-10ml`)??canonicalCatalogue.products[0].variants[0].priceBdt;
+        const firstProduct=canonicalCatalogue.products[0];
+        const unit=firstProduct ? (validatedPrices.products.get(`${firstProduct.id}-10ml`) ?? firstProduct.variants[0]?.priceBdt ?? 0) : 0;
         const combo=(id)=>validatedPrices.combos.get(id)??canonicalCatalogue.combos.find((c)=>c.id===id)?.priceBdt??0;
         const pairs=[["Tk 1,995",priceFor(unit*5,language)],["Tk 1,197",priceFor(unit*3,language)],["Tk 1,049",priceFor(combo("pick-3"),language)],["Tk 1,649",priceFor(combo("all-5"),language)],["Tk 798",priceFor(unit*2,language)],["Tk 749",priceFor(combo("pick-2"),language)],["Tk 399",priceFor(unit,language)],["Tk 346",priceFor(unit*5-combo("all-5"),language)],["Tk 148",priceFor(unit*3-combo("pick-3"),language)],["Tk 49",priceFor(unit*2-combo("pick-2"),language)],["১,৯৯৫ টাকা",priceFor(unit*5,language)],["১,১৯৭ টাকা",priceFor(unit*3,language)],["১,০৪৯ টাকা",priceFor(combo("pick-3"),language)],["১,৬৪৯ টাকা",priceFor(combo("all-5"),language)],["৭৯৮ টাকা",priceFor(unit*2,language)],["৭৪৯ টাকা",priceFor(combo("pick-2"),language)],["৩৯৯ টাকা",priceFor(unit,language)],["৩৪৬ টাকা",priceFor(unit*5-combo("all-5"),language)],["১৪৮ টাকা",priceFor(unit*3-combo("pick-3"),language)],["৪৯ টাকা",priceFor(unit*2-combo("pick-2"),language)]];
         return pairs.reduce((text,[from,to])=>text.replaceAll(from,to),value);
       }
       async function initializeAzraCatalogue() {
-        const response = await fetch("../../data/catalog.json", { headers: { accept: "application/json" } });
+        const response = await fetch("/api/catalog", { headers: { accept: "application/json" } });
         if (!response.ok) throw new Error("catalog_unavailable");
         canonicalCatalogue = await response.json();
 
-        for (const item of canonicalCatalogue.products) {
-          const p = products.find((product) => product.id === item.id);
-          if (!p) continue;
-          p.backend = item;
-          p.name = item.name[currentLang];
-          p.en = item.description.en;
-          p.bn = item.description.bn;
-          p.img6ml = variantImage(p.id, "6");
-          p.img10ml = variantImage(p.id, "10");
-          p.imgComparison = stitchImages[p.id].pair;
-          for (const variant of item.variants) validatedPrices.products.set(`${p.id}-${variant.sizeMl}ml`, variant.priceBdt);
+        const catalogueProducts = Array.isArray(canonicalCatalogue.products) ? canonicalCatalogue.products.slice(0, 100) : [];
+        products.splice(0, products.length, ...catalogueProducts.map((item, index) => {
+          const gallery = (item.images || []).map((image) => ({ ...image, src: image.src || image.localPath || "" }));
+          const environment = environments.includes(`bg-env-${item.colour}`) ? `bg-env-${item.colour}` : environments[index % environments.length];
+          const product = { ...item, backend: item, env: environment, gallery, images: [], name: item.name[currentLang], en: item.description.en, bn: item.description.bn };
+          product.imgComparison = gallery.find((image) => !image.variantSizeMl)?.src || gallery[0]?.src || "";
+          product.img6ml = gallery.find((image) => image.variantSizeMl === 6)?.src || product.imgComparison;
+          product.img10ml = gallery.find((image) => image.variantSizeMl === 10)?.src || product.imgComparison;
+          return product;
+        }));
+
+        cardViews.splice(0, cardViews.length, ...products.map(() => "pair"));
+        productSizes.splice(0, productSizes.length, ...products.map(() => "10ml"));
+        for (const p of products) {
+          comboSizes[p.id] = comboSizes[p.id] || "10ml";
+          setQuickViewGallery(products.indexOf(p));
+          for (const variant of p.variants) validatedPrices.products.set(`${p.id}-${variant.sizeMl}ml`, variant.priceBdt);
         }
-        for (const combo of canonicalCatalogue.combos) validatedPrices.combos.set(combo.id, combo.priceBdt);
+        for (const combo of canonicalCatalogue.combos || []) validatedPrices.combos.set(combo.id, combo.priceBdt);
 
-        products.forEach((p, index) => {
-          const heading = document.querySelectorAll("#collection h3")[index];
-          if (heading) heading.textContent = p.name;
-          const main = document.getElementById(`card-main-${index}`);
-          const alternate = document.getElementById(`card-alt-${index}`);
-          if (main) { main.src = p.imgComparison; main.alt = `${p.name} 6ml and 10ml studio pair`; }
-          if (alternate) { alternate.src = p.img10ml; alternate.alt = `${p.name} 10ml bottle`; }
-          i18n.en[`p${index + 1}_desc`] = p.en;
-          i18n.bn[`p${index + 1}_desc`] = p.bn;
-          const price = document.getElementById(`card-price-${index}`);
-          if (price) price.textContent = priceLabel(validatedPrices.products.get(`${p.id}-${productSizes[index]}`));
-        });
-
+        for (const [index, p] of products.entries()) {
+          i18n.en[`p${index + 1}_desc`] = p.description.en;
+          i18n.bn[`p${index + 1}_desc`] = p.description.bn;
+        }
         for (const language of Object.keys(i18n)) {
           for (const key of Object.keys(i18n[language])) i18n[language][key] = canonicalizePriceCopy(i18n[language][key], language);
         }
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) walker.currentNode.nodeValue = canonicalizePriceCopy(walker.currentNode.nodeValue);
+        if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
-        applyLanguage(currentLang);
+        applyLanguage(window.azraLanguage || currentLang);
       }
       initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
     </script>

@@ -8,6 +8,7 @@ const staticResources = [
   "stitch/mobile/images",
   "assets/favicon.svg",
   "data/catalog.json",
+  "_routes.json",
 ];
 
 function copyRuntimeAssets() {
