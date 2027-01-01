@@ -4,12 +4,13 @@ import { onRequestPost } from "../functions/api/orders.js";
 import { createCartStore } from "../scripts/cart-store.js";
 
 class MemoryD1 {
-  constructor() { this.orders = new Map(); this.items = []; this.history = []; }
+  constructor() { this.orders = new Map(); this.items = []; this.history = []; this.rateLimits = new Map(); }
   prepare(query) {
     const statement = { query, values: [], bind(...values) { statement.values = values; return statement; } };
     statement.first = async () => {
       const values = statement.values;
       if (query.includes("FROM orders")) return this.orders.get(values[0]) ?? null;
+      if (query.includes("FROM order_rate_limits")) return { requests: this.rateLimits.get(`${values[0]}:${values[1]}`) ?? 0 };
       if (query.includes("FROM settings")) return { value: '{"Dhaka":60}' };
       if (query.includes("FROM combos")) return values[0] === "oud-duo" ? { id: "oud-duo", name_en: "Oud Duo", price_bdt: 749, pick_count: null } : null;
       if (query.includes("FROM products")) {
@@ -20,6 +21,13 @@ class MemoryD1 {
       return null;
     };
     statement.all = async () => ({ results: [{ product_id: "oriental-oud" }, { product_id: "oud-noor" }] });
+    statement.run = async () => {
+      if (query.includes("INSERT INTO order_rate_limits")) {
+        const key = `${statement.values[0]}:${statement.values[1]}`;
+        this.rateLimits.set(key, (this.rateLimits.get(key) ?? 0) + 1);
+      }
+      return {};
+    };
     return statement;
   }
   async batch(statements) {
@@ -34,8 +42,13 @@ class MemoryD1 {
 }
 
 function makeRequest(key, body) {
-  return new Request("https://azra.test/api/orders", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": key }, body: JSON.stringify(body) });
+  return new Request("https://azra.test/api/orders", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": key, "cf-connecting-ip": "198.51.100.8" }, body: JSON.stringify({ ...body, turnstileToken: body.turnstileToken || "test-token" }) });
 }
+
+const previousFetch = globalThis.fetch;
+globalThis.fetch = async () => Response.json({ success: true });
+const testEnv = (DB) => ({ DB, RATE_LIMIT_SECRET: "stage-three-test-rate-secret-32-bytes", TURNSTILE_SECRET: "stage-three-test-turnstile-secret" });
+test.after(() => { globalThis.fetch = previousFetch; });
 
 test("order API recalculates prices and saves order, items, and initial status", async () => {
   const db = new MemoryD1();
@@ -43,7 +56,7 @@ test("order API recalculates prices and saves order, items, and initial status",
   const response = await onRequestPost({ request: makeRequest(key, {
     customer: { name: "Customer", phone: "01712345678", address: "Road 1, Dhaka", area: "Dhaka", note: "Call first" },
     lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 2 }],
-  }), env: { DB: db } });
+  }), env: testEnv(db) });
   const result = await response.json();
   assert.equal(response.status, 201);
   assert.equal(result.subtotal, 798);
@@ -59,9 +72,9 @@ test("idempotent retry returns the original order without inserting another", as
   const key = "790f9291-ef73-41a1-9b01-c942711f5109";
   const original = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
     lines: [{ type: "product", productId: "oriental-oud", sizeMl: 10, quantity: 1 }] };
-  const first = await onRequestPost({ request: makeRequest(key, original), env: { DB: db } });
+  const first = await onRequestPost({ request: makeRequest(key, original), env: testEnv(db) });
   const firstBody = await first.json();
-  const changedRetry = await onRequestPost({ request: makeRequest(key, { ...original, lines: [{ ...original.lines[0], quantity: 10 }] }), env: { DB: db } });
+  const changedRetry = await onRequestPost({ request: makeRequest(key, { ...original, lines: [{ ...original.lines[0], quantity: 10 }] }), env: testEnv(db) });
   const retryBody = await changedRetry.json();
   assert.equal(retryBody.duplicate, true);
   assert.equal(retryBody.orderNumber, firstBody.orderNumber);
@@ -74,9 +87,9 @@ test("invalid mobile numbers and unavailable products are rejected", async () =>
   const db = new MemoryD1();
   const validBody = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
     lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 1 }] };
-  const invalidPhone = await onRequestPost({ request: makeRequest("790f9291-ef73-41a1-9b01-c942711f5110", { ...validBody, customer: { ...validBody.customer, phone: "02123456789" } }), env: { DB: db } });
+  const invalidPhone = await onRequestPost({ request: makeRequest("790f9291-ef73-41a1-9b01-c942711f5110", { ...validBody, customer: { ...validBody.customer, phone: "02123456789" } }), env: testEnv(db) });
   assert.equal(invalidPhone.status, 400);
-  const unavailable = await onRequestPost({ request: makeRequest("790f9291-ef73-41a1-9b01-c942711f5111", { ...validBody, lines: [{ ...validBody.lines[0], productId: "inactive-product" }] }), env: { DB: db } });
+  const unavailable = await onRequestPost({ request: makeRequest("790f9291-ef73-41a1-9b01-c942711f5111", { ...validBody, lines: [{ ...validBody.lines[0], productId: "inactive-product" }] }), env: testEnv(db) });
   assert.equal(unavailable.status, 400);
   assert.equal(db.orders.size, 0);
 });

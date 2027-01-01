@@ -1,12 +1,12 @@
 import { requireAdmin } from "../../lib/access.js";
+import { readLimitedJson } from "../../lib/request.js";
 
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
 export async function onRequestPost({ request, env }) {
   const denied = await requireAdmin(request, env);
   if (denied) return denied;
-  let body;
-  try { body = await request.json(); } catch { return Response.json({ error: "invalid_request" }, { status: 400, headers }); }
+  const body = await readLimitedJson(request, 16384);
   if (!body || typeof body !== "object" || Array.isArray(body) || !/^(?:\+?[0-9]{8,15})$/.test(body.whatsappNumber ?? "")
     || typeof body.showWhatsAppButton !== "boolean" || !Array.isArray(body.deliveryAreas) || body.deliveryAreas.length > 40) {
     return Response.json({ error: "invalid_settings" }, { status: 400, headers });

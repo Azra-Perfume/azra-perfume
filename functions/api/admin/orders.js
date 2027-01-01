@@ -1,4 +1,5 @@
 import { requireAdmin } from "../../lib/access.js";
+import { readLimitedJson } from "../../lib/request.js";
 
 const statuses = new Set(["new", "confirmed", "shipped", "delivered", "cancelled"]);
 const privateHeaders = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -43,8 +44,7 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPatch({ request, env }) {
   const denied = await requireAdmin(request, env);
   if (denied) return denied;
-  let body;
-  try { body = await request.json(); } catch { return Response.json({ error: "invalid_request" }, { status: 400, headers: privateHeaders }); }
+  const body = await readLimitedJson(request, 16384);
   if (!body || typeof body.id !== "string" || body.id.length > 80) return Response.json({ error: "invalid_request" }, { status: 400, headers: privateHeaders });
   const current = await env.DB.prepare("SELECT id,status FROM orders WHERE id=?").bind(body.id).first();
   if (!current) return Response.json({ error: "not_found" }, { status: 404, headers: privateHeaders });

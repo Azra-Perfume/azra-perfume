@@ -51,7 +51,10 @@ export function createCartStore(storage = globalThis.localStorage, notify = () =
   return { getItems, addProduct, addCombo, updateQuantity, updateComboSize, remove, clear };
 }
 
-export const cart = createCartStore(globalThis.localStorage, (items) => {
+const memoryStorage = { getItem: () => null, setItem: () => {} };
+const browserStorage = globalThis.document ? globalThis.localStorage : memoryStorage;
+
+export const cart = createCartStore(browserStorage, (items) => {
   globalThis.document?.querySelectorAll("[data-cart-count]").forEach((node) => {
     node.textContent = String(items.reduce((sum, item) => sum + Number(item.quantity || 0), 0));
   });

@@ -1,4 +1,5 @@
 import { requireAdmin } from "../../lib/access.js";
+import { readLimitedJson } from "../../lib/request.js";
 
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const colours = new Set(["olive", "stone", "rose", "sage", "sand"]);
@@ -46,8 +47,7 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const denied = await requireAdmin(request, env);
   if (denied) return denied;
-  let product;
-  try { product = await request.json(); } catch { return Response.json({ error: "invalid_request" }, { status: 400, headers }); }
+  const product = await readLimitedJson(request, 32768);
   if (!product || typeof product !== "object" || Array.isArray(product)) return Response.json({ error: "invalid_request" }, { status: 400, headers });
   const id = typeof product.id === "string" ? product.id : "";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 80 || !validText(product.name?.en, 120) || !validText(product.name?.bn, 120)

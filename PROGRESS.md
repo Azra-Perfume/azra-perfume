@@ -8,9 +8,9 @@
 - Stage 2: D1 catalogue schema and seed, public `/api/catalog`, dynamic catalogue cards (up to 100).
 - Stage 3: device cart, bilingual React COD checkout, server pricing, atomic idempotent orders.
 - Stage 4: responsive React owner dashboard, protected order/product/combo/settings APIs, private R2 photo upload/read route.
+- Stage 5: Access JWT signature/audience/issuer/expiry checks, bounded input, Turnstile, HMAC rate limits, private photo delivery.
 
 ## Next
-- Stage 5: Access verification, validation, rate limits, private photo handling.
 - Stage 6: scheduled backups, restore verification, bilingual owner guide.
 
 ## Decisions

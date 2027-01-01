@@ -1,4 +1,5 @@
 import { requireAdmin } from "../../lib/access.js";
+import { readLimitedJson } from "../../lib/request.js";
 
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const validText = (value) => typeof value === "string" && value.trim().length > 0 && value.length <= 120;
@@ -6,8 +7,7 @@ const validText = (value) => typeof value === "string" && value.trim().length > 
 export async function onRequestPost({ request, env }) {
   const denied = await requireAdmin(request, env);
   if (denied) return denied;
-  let combo;
-  try { combo = await request.json(); } catch { return Response.json({ error: "invalid_request" }, { status: 400, headers }); }
+  const combo = await readLimitedJson(request, 32768);
   if (!combo || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(combo.id ?? "") || !validText(combo.name?.en) || !validText(combo.name?.bn)
     || !Number.isInteger(combo.priceBdt) || combo.priceBdt < 0 || typeof combo.active !== "boolean" || !Number.isInteger(combo.sortOrder)) {
     return Response.json({ error: "invalid_combo" }, { status: 400, headers });

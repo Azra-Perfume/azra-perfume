@@ -1,3 +1,6 @@
+import { consumeOrderLimit, verifyTurnstile } from "../lib/rate-limit.js";
+import { readLimitedJson } from "../lib/request.js";
+
 const phonePattern = /^01[3-9]\d{8}$/;
 
 function text(value, maximum, required = true) {
@@ -75,9 +78,13 @@ export async function onRequestPost({ request, env }) {
   const previous = await existingOrder(env.DB, idempotencyKey);
   if (previous) return Response.json(publicOrder(previous));
 
-  let body;
-  try { body = await request.json(); } catch { return Response.json({ error: "invalid_request" }, { status: 400 }); }
+  const body = await readLimitedJson(request, 32768);
   if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ error: "invalid_request" }, { status: 400 });
+  const rate = await consumeOrderLimit(request, env);
+  if (rate.unavailable) return Response.json({ error: "order_protection_unavailable" }, { status: 503 });
+  if (!rate.allowed) return Response.json({ error: "rate_limited" }, { status: 429, headers: { "Retry-After": String(rate.retryAfter), "Cache-Control": "no-store" } });
+  if (!env.TURNSTILE_SECRET) return Response.json({ error: "checkout_protection_unavailable" }, { status: 503 });
+  if (!await verifyTurnstile(body.turnstileToken, env.TURNSTILE_SECRET)) return Response.json({ error: "challenge_failed" }, { status: 403 });
   const customerName = text(body.customer?.name, 120);
   const phone = text(body.customer?.phone, 11);
   const address = text(body.customer?.address, 500);

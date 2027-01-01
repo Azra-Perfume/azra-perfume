@@ -23,7 +23,7 @@ async function accessKeys(teamDomain) {
 }
 
 export async function verifyAccessToken(token, env) {
-  if (typeof token !== "string" || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return false;
+  if (typeof token !== "string" || token.length > 8192 || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return false;
   let domain;
   try { domain = new URL(env.ACCESS_TEAM_DOMAIN); } catch { return false; }
   if (domain.protocol !== "https:" || domain.pathname !== "/" || domain.search || domain.hash) return false;
