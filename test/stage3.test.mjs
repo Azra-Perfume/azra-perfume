@@ -94,6 +94,26 @@ test("invalid mobile numbers and unavailable products are rejected", async () =>
   assert.equal(db.orders.size, 0);
 });
 
+test("optional order note accepts omitted, empty, and normal strings but rejects invalid type and length", async () => {
+  const base = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 1 }] };
+  const cases = [
+    [{}, 201],
+    [{ note: "" }, 201],
+    [{ note: "Please call first." }, 201],
+    [{ note: { text: "not a string" } }, 400],
+    [{ note: "x".repeat(501) }, 400],
+  ];
+  for (const [notePatch, expectedStatus] of cases) {
+    const db = new MemoryD1();
+    const customer = { ...base.customer, ...notePatch };
+    const response = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...base, customer }), env: testEnv(db) });
+    assert.equal(response.status, expectedStatus);
+    if (expectedStatus === 201) assert.equal(db.orders.size, 1);
+    else assert.equal(db.orders.size, 0);
+  }
+});
+
 test("device cart stores single products and combos, updates sizes, and removes lines", () => {
   const values = new Map();
   const storage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };

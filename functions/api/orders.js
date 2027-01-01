@@ -4,7 +4,8 @@ import { readLimitedJson } from "../lib/request.js";
 const phonePattern = /^01[3-9]\d{8}$/;
 
 function text(value, maximum, required = true) {
-  if (typeof value !== "string") return required ? null : "";
+  if (value === undefined && !required) return "";
+  if (typeof value !== "string") return null;
   const clean = value.trim();
   if ((required && !clean) || clean.length > maximum) return null;
   return clean;
@@ -89,7 +90,7 @@ export async function onRequestPost({ request, env }) {
   const phone = text(body.customer?.phone, 11);
   const address = text(body.customer?.address, 500);
   const area = text(body.customer?.area, 80);
-  const note = body.customer?.note === undefined ? "" : text(body.customer.note, 500);
+  const note = text(body.customer?.note, 500, false);
   if (!customerName || !phone || !phonePattern.test(phone) || !address || !area || note === null) {
     return Response.json({ error: "invalid_customer_details" }, { status: 400 });
   }
