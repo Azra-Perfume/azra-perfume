@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { formatDeliveryDraft, normalizeBangladeshWhatsAppNumber, parseDeliveryDraft } from "./settings-utils.js";
 import "./admin.css";
 
 const labels = {
-  en: { title: "AZRA owner", orders: "Orders", products: "Products", combos: "Combos", settings: "Settings", search: "Order number, name, or phone", filter: "Status", all: "All", new: "New", confirmed: "Confirmed", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled", export: "Export CSV", detail: "Order details", save: "Save", ownerNote: "Owner note", items: "Items", area: "Area", subtotal: "Subtotal", delivery: "Delivery", total: "Total", customer: "Customer", phone: "Phone", address: "Address", created: "Created", add: "Add product", name: "Name", description: "Description", colour: "Colour", active: "Active", size: "Size", price: "Price (Tk)", stock: "In stock", addCombo: "Add combo", pick: "Pick count", fixed: "Fixed products", whatsapp: "WhatsApp number", areas: "Delivery area | charge (one per line)", showButton: "Show WhatsApp button", saved: "Saved", denied: "Admin access is required. Open this page through the protected AZRA admin address.", failed: "Could not load or save this information.", select: "Select an order", language: "বাংলা", dashboard: "Dashboard" },
-  bn: { title: "AZRA মালিক", orders: "অর্ডার", products: "পণ্য", combos: "কম্বো", settings: "সেটিংস", search: "অর্ডার নম্বর, নাম বা ফোন", filter: "অবস্থা", all: "সব", new: "নতুন", confirmed: "নিশ্চিত", shipped: "পাঠানো হয়েছে", delivered: "পৌঁছেছে", cancelled: "বাতিল", export: "CSV ডাউনলোড", detail: "অর্ডারের তথ্য", save: "সংরক্ষণ", ownerNote: "মালিকের নোট", items: "পণ্যসমূহ", area: "এলাকা", subtotal: "উপমোট", delivery: "ডেলিভারি", total: "মোট", customer: "গ্রাহক", phone: "ফোন", address: "ঠিকানা", created: "তারিখ", add: "পণ্য যোগ করুন", name: "নাম", description: "বর্ণনা", colour: "রং", active: "সক্রিয়", size: "সাইজ", price: "দাম (টাকা)", stock: "স্টকে আছে", addCombo: "কম্বো যোগ করুন", pick: "পছন্দের সংখ্যা", fixed: "নির্দিষ্ট পণ্য", whatsapp: "WhatsApp নম্বর", areas: "ডেলিভারি এলাকা | চার্জ (প্রতি লাইনে একটি)", showButton: "WhatsApp বোতাম দেখান", saved: "সংরক্ষিত হয়েছে", denied: "অ্যাডমিন প্রবেশাধিকার প্রয়োজন। সুরক্ষিত AZRA অ্যাডমিন ঠিকানা দিয়ে খুলুন।", failed: "তথ্য লোড বা সংরক্ষণ করা যায়নি।", select: "একটি অর্ডার বেছে নিন", language: "English", dashboard: "ড্যাশবোর্ড" },
+  en: { title: "AZRA owner", orders: "Orders", products: "Products", combos: "Combos", settings: "Settings", search: "Order number, name, or phone", filter: "Status", all: "All", new: "New", confirmed: "Confirmed", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled", export: "Export CSV", detail: "Order details", save: "Save", ownerNote: "Owner note", items: "Items", area: "Area", subtotal: "Subtotal", delivery: "Delivery", total: "Total", customer: "Customer", phone: "Phone", address: "Address", created: "Created", add: "Add product", name: "Name", description: "Description", colour: "Colour", active: "Active", size: "Size", price: "Price (Tk)", stock: "In stock", addCombo: "Add combo", pick: "Pick count", fixed: "Fixed products", whatsapp: "WhatsApp number", areas: "Delivery area | charge (one per line)", showButton: "Show WhatsApp button", saved: "Saved", denied: "Admin access is required. Open this page through the protected AZRA admin address.", failed: "Could not load or save this information.", invalidDelivery: "Invalid delivery entry on line", select: "Select an order", language: "বাংলা", dashboard: "Dashboard" },
+  bn: { title: "AZRA মালিক", orders: "অর্ডার", products: "পণ্য", combos: "কম্বো", settings: "সেটিংস", search: "অর্ডার নম্বর, নাম বা ফোন", filter: "অবস্থা", all: "সব", new: "নতুন", confirmed: "নিশ্চিত", shipped: "পাঠানো হয়েছে", delivered: "পৌঁছেছে", cancelled: "বাতিল", export: "CSV ডাউনলোড", detail: "অর্ডারের তথ্য", save: "সংরক্ষণ", ownerNote: "মালিকের নোট", items: "পণ্যসমূহ", area: "এলাকা", subtotal: "উপমোট", delivery: "ডেলিভারি", total: "মোট", customer: "গ্রাহক", phone: "ফোন", address: "ঠিকানা", created: "তারিখ", add: "পণ্য যোগ করুন", name: "নাম", description: "বর্ণনা", colour: "রং", active: "সক্রিয়", size: "সাইজ", price: "দাম (টাকা)", stock: "স্টকে আছে", addCombo: "কম্বো যোগ করুন", pick: "পছন্দের সংখ্যা", fixed: "নির্দিষ্ট পণ্য", whatsapp: "WhatsApp নম্বর", areas: "ডেলিভারি এলাকা | চার্জ (প্রতি লাইনে একটি)", showButton: "WhatsApp বোতাম দেখান", saved: "সংরক্ষিত হয়েছে", denied: "অ্যাডমিন প্রবেশাধিকার প্রয়োজন। সুরক্ষিত AZRA অ্যাডমিন ঠিকানা দিয়ে খুলুন।", failed: "তথ্য লোড বা সংরক্ষণ করা যায়নি।", invalidDelivery: "ডেলিভারির ভুল তথ্য, লাইন", select: "একটি অর্ডার বেছে নিন", language: "English", dashboard: "ড্যাশবোর্ড" },
 };
 const emptyProduct = () => ({ id: "", name: { en: "", bn: "" }, description: { en: "", bn: "" }, colour: "olive", active: true, sortOrder: 100, variants: [{ sizeMl: 6, priceBdt: 0, inStock: true }, { sizeMl: 10, priceBdt: 0, inStock: true }] });
 
@@ -23,7 +24,8 @@ function Admin() {
   const [order, setOrder] = useState(null);
   const [products, setProducts] = useState([]);
   const [combos, setCombos] = useState([]);
-  const [settings, setSettings] = useState({ whatsappNumber: "8801325996717", showWhatsAppButton: true, deliveryAreas: [] });
+  const [settings, setSettings] = useState({ whatsappNumber: "", showWhatsAppButton: true, deliveryAreas: [] });
+  const [deliveryDraft, setDeliveryDraft] = useState("");
   const [product, setProduct] = useState(emptyProduct());
   const [combo, setCombo] = useState({ id: "", name: { en: "", bn: "" }, priceBdt: 0, active: true, sortOrder: 100, productIds: [] });
   const [status, setStatus] = useState("");
@@ -41,8 +43,9 @@ function Admin() {
   async function loadCatalogue() {
     try {
       const result = await api("catalog"); setProducts(result.products); setCombos(result.combos);
-      setSettings({ whatsappNumber: result.settings.whatsapp_number || "8801325996717", showWhatsAppButton: result.settings.show_whatsapp_button !== false,
-        deliveryAreas: Object.entries(result.settings.delivery_charges || {}).map(([name, chargeBdt]) => ({ name, chargeBdt })) }); setError("");
+      const deliveryAreas = Object.entries(result.settings.deliveryCharges || {}).map(([name, chargeBdt]) => ({ name, chargeBdt }));
+      setSettings({ whatsappNumber: result.settings.whatsappNumber, showWhatsAppButton: result.settings.showWhatsAppButton, deliveryAreas });
+      setDeliveryDraft(formatDeliveryDraft(result.settings.deliveryCharges)); setError("");
     } catch (cause) { setError(cause.message); }
   }
   useEffect(() => { loadOrders(); loadCatalogue(); }, []);
@@ -69,7 +72,10 @@ function Admin() {
   }
   async function saveSettings(event) {
     event.preventDefault();
-    try { await api("settings", { method: "POST", body: JSON.stringify(settings) }); await loadCatalogue(); setNotice(t.saved); }
+    const parsed = parseDeliveryDraft(deliveryDraft);
+    if (!parsed.ok) { setError(`${t.invalidDelivery} ${parsed.line}: “${parsed.lineText}”`); return; }
+    const nextSettings = { ...settings, deliveryAreas: parsed.deliveryAreas };
+    try { await api("settings", { method: "POST", body: JSON.stringify(nextSettings) }); await loadCatalogue(); setNotice(t.saved); }
     catch (cause) { setError(cause.message); }
   }
   function updateProduct(field, value) { setProduct((current) => ({ ...current, [field]: value })); }
@@ -77,11 +83,11 @@ function Admin() {
 
   return <main className="admin-shell">
     <header className="admin-head"><h1>{t.title}</h1><button onClick={() => setLang(lang === "en" ? "bn" : "en")}>{t.language}</button></header>
-    {error && <p className="admin-alert" role="alert">{error === "denied" ? t.denied : t.failed}</p>}{notice && <p className="admin-notice">{notice}</p>}
+    {error && <p className="admin-alert" role="alert">{error === "denied" ? t.denied : error.startsWith(`${t.invalidDelivery} `) ? error : t.failed}</p>}{notice && <p className="admin-notice">{notice}</p>}
     <nav className="admin-tabs">{["orders", "products", "combos", "settings"].map((item) => <button className={tab === item ? "selected" : ""} key={item} onClick={() => setTab(item)}>{t[item]}{item === "orders" && newCount > 0 ? ` · ${newCount}` : ""}</button>)}</nav>
     {tab === "orders" && <section className="orders-layout"><aside className="admin-panel order-list"><div className="admin-list-tools"><input aria-label={t.search} placeholder={t.search} value={search} onChange={(event) => setSearch(event.target.value)} /><select aria-label={t.filter} value={filter} onChange={(event) => setFilter(event.target.value)}><option value="">{t.all}</option>{["new", "confirmed", "shipped", "delivered", "cancelled"].map((value) => <option key={value}>{value}</option>)}</select><a href="/api/admin/orders?format=csv">{t.export}</a></div>
       {orders.map((item) => <button key={item.id} className={`order-row ${order?.id === item.id ? "selected" : ""}`} onClick={() => openOrder(item.id)}><strong>{item.order_number}</strong><span>{item.customer_name} · {item.phone}</span><span>{item.status} · Tk {item.total_bdt ?? `${item.subtotal_bdt}+delivery`}</span><small>{new Date(item.created_at).toLocaleString()}</small></button>)}</aside>
-      <section className="admin-panel order-detail"><h2>{t.detail}</h2>{order ? <><div className="order-customer"><strong>{order.customer_name}</strong><a href={`tel:${order.phone}`}>{order.phone}</a><a href={`https://wa.me/${order.phone.replace(/^0/, "88")}`}>WhatsApp</a><p>{order.address}</p><p>{order.area}</p><small>{order.created_at}</small></div>
+      <section className="admin-panel order-detail"><h2>{t.detail}</h2>{order ? <><div className="order-customer"><strong>{order.customer_name}</strong><a href={`tel:${order.phone}`}>{order.phone}</a>{normalizeBangladeshWhatsAppNumber(order.phone) && <a href={`https://wa.me/${normalizeBangladeshWhatsAppNumber(order.phone)}`}>WhatsApp</a>}<p>{order.address}</p><p>{order.area}</p><small>{order.created_at}</small></div>
         <h3>{t.items}</h3>{order.items.map((item, index) => <p key={index}>{item.name_snapshot} {item.size_ml ? `· ${item.size_ml}ml` : ""} · {item.quantity} × Tk {item.unit_price_bdt}{item.selection_snapshot ? ` · ${item.selection_snapshot}` : ""}</p>)}
         <p>{t.subtotal}: Tk {order.subtotal_bdt}</p><p>{t.delivery}: {order.delivery_bdt == null ? "confirmed by phone" : `Tk ${order.delivery_bdt}`}</p><strong>{t.total}: {order.total_bdt == null ? "confirmed by phone" : `Tk ${order.total_bdt}`}</strong>
         <label>{t.filter}<select value={order.status} onChange={(event) => setOrder({ ...order, status: event.target.value })}>{["new", "confirmed", "shipped", "delivered", "cancelled"].map((value) => <option key={value}>{value}</option>)}</select></label>
@@ -102,7 +108,7 @@ function Admin() {
         <label className="check"><input type="checkbox" checked={combo.active} onChange={(event) => setCombo({ ...combo, active: event.target.checked })} />{t.active}</label><button className="primary">{t.save}</button>
       </form></section>}
     {tab === "settings" && <form className="admin-panel admin-form settings-form" onSubmit={saveSettings}><h2>{t.settings}</h2><label>{t.whatsapp}<input value={settings.whatsappNumber} onChange={(event) => setSettings({ ...settings, whatsappNumber: event.target.value })} /></label><label className="check"><input type="checkbox" checked={settings.showWhatsAppButton} onChange={(event) => setSettings({ ...settings, showWhatsAppButton: event.target.checked })} />{t.showButton}</label>
-      <label>{t.areas}<textarea value={settings.deliveryAreas.map((area) => `${area.name} | ${area.chargeBdt}`).join("\n")} onChange={(event) => setSettings({ ...settings, deliveryAreas: event.target.value.split("\n").filter(Boolean).map((row) => { const [name, charge] = row.split("|"); return { name: name?.trim() || "", chargeBdt: Number(charge?.trim()) }; }) })} placeholder="Dhaka | 80" /></label><button className="primary">{t.save}</button>
+      <label>{t.areas}<textarea value={deliveryDraft} onChange={(event) => { setDeliveryDraft(event.target.value); setError(""); }} placeholder="Area | charge" /></label><button className="primary">{t.save}</button>
     </form>}
   </main>;
 }

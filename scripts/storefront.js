@@ -20,10 +20,10 @@ window.azraLanguage = document.documentElement.lang || "en";
 function mountDesktop(root) {
   const document = createScopedDocument(root, "");
 
-      const WHATSAPP_NUMBER = "8801325996717";
       let currentLang = "en";
       let currentQvIndex = 0;
       let qvThumbIndex = 0;
+      let quickViewAdding = false;
       let comboMode = 2;
       let selectedComboIds = [];
       const cardViews = [];
@@ -66,9 +66,9 @@ function mountDesktop(root) {
           hero_cta_combos: "Curated Sets",
           col_eyebrow: "The Collection",
           col_title:
-            "Five distinct editions, each in its own quiet environment.",
+            "Five distinct fragrances, each in its own quiet environment.",
           col_note:
-            "Each edition opens with its 6ml & 10ml studio pair. Switch to 6ml or 10ml directly, or click to inspect all studio and original views. Delivery charges are extra.",
+            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or inspect all studio and original views. Delivery charges are extra.",
           p1_desc: "",
           p2_desc: "",
           p3_desc: "",
@@ -79,7 +79,7 @@ function mountDesktop(root) {
           interlude_title:
             "Collected together for gifting and personal rotation.",
           interlude_body:
-            "Choose a pre-arranged pairing, assemble your own duo or trio, or collect all five editions at once.",
+            "Choose a pre-arranged pairing, assemble your own duo or trio, or collect all five fragrances at once.",
           combos_eyebrow: "Curated Sets",
           combos_title: "Thoughtful pairings with quiet savings.",
           combos_sub:
@@ -145,7 +145,7 @@ function mountDesktop(root) {
           hero_cta: "কালেকশন দেখুন",
           hero_cta_combos: "কম্বো সেট",
           col_eyebrow: "মূল কালেকশন",
-          col_title: "পাঁচটি স্বতন্ত্র সংস্করণ, প্রতিটি তার নিজস্ব শান্ত আবহে।",
+          col_title: "পাঁচটি স্বতন্ত্র সুগন্ধি, প্রতিটি তার নিজস্ব শান্ত আবহে।",
           col_note:
             "প্রতিটি সুগন্ধিতে ৬ মিলি ও ১০ মিলি একসাথে দেখুন, অথবা একক সাইজ ও সম্পূর্ণ গ্যালারি দেখতে ক্লিক করুন। ডেলিভারি চার্জ প্রযোজ্য।",
           p1_desc: "",
@@ -211,6 +211,7 @@ function mountDesktop(root) {
       };
 
       function setCardView(idx, view) {
+        if ((view === "6ml" || view === "10ml") && !products[idx]?.backend?.variants.some((variant) => variant.sizeMl === Number(view.replace(/ml/i, "")) && variant.inStock)) return;
         cardViews[idx] = view;
         if (view === "6ml" || view === "10ml") productSizes[idx] = view;
         const cardPrice=document.getElementById(`card-price-${idx}`);
@@ -269,12 +270,19 @@ function mountDesktop(root) {
         }
       }
 
+      function orderProductNow(index) {
+        const p = products[index]; const size = Number(productSizes[index].replace(/ml/i, ""));
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
+        window.azraCart.addProduct(p.id, size, 1); window.location.assign("/checkout/");
+      }
+
       function renderDesktopProducts() {
         const container = document.getElementById("desktop-product-list");
         if (!container) return;
         container.replaceChildren();
         const templates = [...document.querySelectorAll("template[data-stitch-product-template]")];
         products.forEach((product, index) => {
+          if (!product.variants.some((variant) => variant.inStock)) return;
           const template = templates[index % templates.length];
           if (!template) return;
           const card = template.content.firstElementChild.cloneNode(true);
@@ -287,6 +295,12 @@ function mountDesktop(root) {
             element.setAttribute("onclick", element.getAttribute("onclick")
               .replaceAll(`openQuickView(${templateIndex}`, `openQuickView(${index}`)
               .replaceAll(`setCardView(${templateIndex}`, `setCardView(${index}`));
+          });
+          card.querySelectorAll('[id$="-6ml"], [id$="-10ml"]').forEach((button) => {
+            const sizeMl = Number(button.id.endsWith("-6ml") ? 6 : 10);
+            const available = product.variants.some((variant) => variant.sizeMl === sizeMl && variant.inStock);
+            button.disabled = !available;
+            button.setAttribute("aria-disabled", String(!available));
           });
           card.classList.forEach((className) => {
             if (className.startsWith("bg-env-")) card.classList.remove(className);
@@ -352,6 +366,8 @@ function mountDesktop(root) {
       }
 
       function orderWhatsApp(itemText) {
+        const whatsappNumber = canonicalCatalogue?.settings?.whatsappNumber;
+        if (!whatsappNumber || canonicalCatalogue?.settings?.showWhatsAppButton === false) return;
         const payload = inferOrderPayload(itemText);
         const lines = [currentLang === "en" ? "Hello AZRA, I would like to order:" : "হ্যালো AZRA, আমি অর্ডার করতে চাই:"];
         if (payload?.kind === "product") {
@@ -378,13 +394,19 @@ function mountDesktop(root) {
           lines.push(itemText);
         }
         lines.push(currentLang === "en" ? "Delivery is charged separately. Please review this message and press Send. AZRA will confirm availability and delivery details." : "ডেলিভারি চার্জ আলাদা। বার্তাটি দেখে Send চাপুন। প্রাপ্যতা ও ডেলিভারির তথ্য AZRA নিশ্চিত করবে।");
-        const url = `https://wa.me/${canonicalCatalogue?.whatsappNumber || WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(url, "_blank", "noopener,noreferrer");
       }
 
+      function applyWhatsAppVisibility() {
+        const visible = canonicalCatalogue?.settings?.showWhatsAppButton !== false;
+        document.querySelectorAll('button[onclick*="orderWhatsApp"]').forEach((button) => { button.hidden = !visible; });
+      }
+
       function openQuickView(index) {
+        quickViewAdding = false;
         currentQvIndex = index;
-        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index,productSizes[index].replace(/ml/i,""));qvThumbIndex=productSizes[index]==="6ml"?3:1;}
+        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index);qvThumbIndex=products[index].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[index].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[index].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
         renderQuickView();
         const dlg = document.getElementById("quick-view-dialog");
         if (!dlg.open) dlg.showModal();
@@ -394,17 +416,31 @@ function mountDesktop(root) {
         document.getElementById("quick-view-dialog").close();
       }
 
+      function addQuickViewToCart(goCheckout) {
+        if (quickViewAdding) return;
+        const p = products[currentQvIndex];
+        const size = Number(productSizes[currentQvIndex].replace(/ml/i, ""));
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
+        quickViewAdding = true;
+        window.azraCart.addProduct(p.id, size, 1);
+        closeQuickView();
+        if (goCheckout) window.location.assign("/checkout/");
+      }
+
       function stepQuickView(delta) {
         currentQvIndex =
           (currentQvIndex + delta + products.length) % products.length;
-        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex,productSizes[currentQvIndex].replace(/ml/i,""));qvThumbIndex=productSizes[currentQvIndex]==="6ml"?3:1;}
+        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex);qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[currentQvIndex].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
         renderQuickView();
       }
 
       function setQvSize(size) {
+        const sizeMl = Number(size.replace(/ml/i, ""));
+        if (!products[currentQvIndex]?.backend?.variants.some((variant) => variant.sizeMl === sizeMl && variant.inStock)) return;
         productSizes[currentQvIndex] = size;
-        setQuickViewGallery(currentQvIndex,size.replace(/ml/i,""));
-        qvThumbIndex = size === "6ml" ? 3 : 1;
+        setQuickViewGallery(currentQvIndex);
+        qvThumbIndex = products[currentQvIndex].images.findIndex((image)=>Number(image.variantSizeMl)===Number(size.replace(/ml/i,"")));
+        if(qvThumbIndex<0)qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;
         setCardView(currentQvIndex, size);
         renderQuickView();
       }
@@ -442,6 +478,8 @@ function mountDesktop(root) {
 
         const b6 = document.getElementById("qv-size-6ml");
         const b10 = document.getElementById("qv-size-10ml");
+        b6.disabled = !p.backend?.variants.some((variant) => variant.sizeMl === 6 && variant.inStock);
+        b10.disabled = !p.backend?.variants.some((variant) => variant.sizeMl === 10 && variant.inStock);
         b6.className = `px-gutter-md py-gutter-xs rounded-sm font-label text-label-md border transition-colors duration-state-change ${activeSize === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface hover:bg-light-surface-container-high"}`;
         b10.className = `px-gutter-md py-gutter-xs rounded-sm font-label text-label-md border transition-colors duration-state-change ${activeSize === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface hover:bg-light-surface-container-high"}`;
 
@@ -461,14 +499,10 @@ function mountDesktop(root) {
           thumbs.appendChild(btn);
         });
 
-        document.getElementById("qv-order-btn").onclick = () =>
-          orderWhatsApp(
-            `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
-          );
-        document.getElementById("qv-cart-btn").onclick = () => {
-          window.azraCart.addProduct(p.id, Number(productSizes[currentQvIndex].replace(/ml/i, "")), 1);
-          closeQuickView();
-        };
+        document.getElementById("qv-order-btn").onclick = () => addQuickViewToCart(true);
+        document.getElementById("qv-cart-btn").onclick = () => addQuickViewToCart(false);
+        const whatsapp = document.getElementById("qv-whatsapp-btn");
+        if (whatsapp) { whatsapp.hidden = canonicalCatalogue?.settings?.showWhatsAppButton === false; whatsapp.onclick = () => orderWhatsApp(`Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`); }
       }
 
       function setComboMode(mode) {
@@ -491,6 +525,8 @@ function mountDesktop(root) {
       }
 
       function setComboItemSize(id, size) {
+        const p = products.find((item) => item.id === id);
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === Number(size.replace(/ml/i, "")) && variant.inStock)) return;
         comboSizes[id] = size;
         renderComboBuilder();
       }
@@ -540,10 +576,10 @@ function mountDesktop(root) {
         renderComboStage();
         const grid = document.getElementById("combo-grid");
         grid.innerHTML = "";
-        products.forEach((p) => {
+        products.filter((p) => p.variants.some((variant) => variant.inStock)).forEach((p) => {
           const isSelected = selectedComboIds.includes(p.id);
           const isFull = selectedComboIds.length >= comboMode && !isSelected;
-          const size = comboSizes[p.id] || "10ml";
+          const size = comboSizes[p.id] || (p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml");
           const imgSrc = size === "6ml" ? p.img6ml : p.img10ml;
           const card = document.createElement("div");
           card.setAttribute("role", "button");
@@ -577,8 +613,8 @@ function mountDesktop(root) {
             <span class="font-mono text-mono-sm ${isSelected ? "text-dark-primary" : "text-dark-on-surface-variant"}">${isSelected ? (currentLang === "en" ? "Selected" : "নির্বাচিত") : currentLang === "en" ? "Select" : "বাছাই"}</span>
           </div>
           <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
-            <button type="button" onclick="event.stopPropagation(); window.azraDesktop.setComboItemSize('${p.id}', '6ml')" class="px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm border ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant hover:border-dark-primary"}">6ml</button>
-            <button type="button" onclick="event.stopPropagation(); window.azraDesktop.setComboItemSize('${p.id}', '10ml')" class="px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm border ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant hover:border-dark-primary"}">10ml</button>
+            <button type="button" ${p.variants.some((variant) => variant.sizeMl === 6 && variant.inStock) ? "" : "disabled"} onclick="event.stopPropagation(); window.azraDesktop.setComboItemSize('${p.id}', '6ml')" class="px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm border disabled:opacity-40 ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant hover:border-dark-primary"}">6ml</button>
+            <button type="button" ${p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "" : "disabled"} onclick="event.stopPropagation(); window.azraDesktop.setComboItemSize('${p.id}', '10ml')" class="px-gutter-sm py-0.5 rounded-sm font-mono text-mono-sm border disabled:opacity-40 ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant hover:border-dark-primary"}">10ml</button>
           </div>
         `;
           grid.appendChild(card);
@@ -681,9 +717,9 @@ function mountDesktop(root) {
         }));
 
         cardViews.splice(0, cardViews.length, ...products.map(() => "pair"));
-        productSizes.splice(0, productSizes.length, ...products.map(() => "10ml"));
+        productSizes.splice(0, productSizes.length, ...products.map((p) => p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml"));
         for (const p of products) {
-          comboSizes[p.id] = comboSizes[p.id] || "10ml";
+          comboSizes[p.id] = comboSizes[p.id] || (p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml");
           setQuickViewGallery(products.indexOf(p));
           for (const variant of p.variants) validatedPrices.products.set(`${p.id}-${variant.sizeMl}ml`, variant.priceBdt);
         }
@@ -701,9 +737,10 @@ function mountDesktop(root) {
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
+        applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, closeQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, orderProductNow, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, addQuickViewToCart, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountDesktop(document.querySelector("#azra-desktop-layout"));
@@ -711,10 +748,10 @@ mountDesktop(document.querySelector("#azra-desktop-layout"));
 function mountMobile(root) {
   const document = createScopedDocument(root, "mobile-");
 
-      const WHATSAPP_NUMBER = "8801325996717";
       let currentLang = "en";
       let currentQvIndex = 0;
       let qvThumbIndex = 0;
+      let quickViewAdding = false;
       let comboMode = 2;
       let selectedComboIds = [];
       const cardViews = [];
@@ -757,9 +794,9 @@ function mountMobile(root) {
           hero_cta_combos: "Curated Sets",
           col_eyebrow: "The Collection",
           col_title:
-            "Five distinct editions, each in its own quiet environment.",
+            "Five distinct fragrances, each in its own quiet environment.",
           col_note_mobile:
-            "Each edition opens with its 6ml & 10ml pair. Switch to 6ml or 10ml, or tap for Quick View. Delivery charges are extra.",
+            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or tap for Quick View. Delivery charges are extra.",
           interlude_eyebrow: "Chapter 02 — Curated Sets",
           interlude_title:
             "Collected together for gifting and personal rotation.",
@@ -817,7 +854,7 @@ function mountMobile(root) {
           hero_cta: "কালেকশন দেখুন",
           hero_cta_combos: "কম্বো সেট",
           col_eyebrow: "মূল কালেকশন",
-          col_title: "পাঁচটি স্বতন্ত্র সংস্করণ, প্রতিটি তার নিজস্ব শান্ত আবহে।",
+          col_title: "পাঁচটি স্বতন্ত্র সুগন্ধি, প্রতিটি তার নিজস্ব শান্ত আবহে।",
           col_note_mobile:
             "প্রতিটি সুগন্ধিতে ৬ মিলি ও ১০ মিলি একসাথে দেখুন, অথবা বিস্তারিত দেখতে Quick View খুলুন। ডেলিভারি চার্জ প্রযোজ্য।",
           interlude_eyebrow: "অধ্যায় ০২ — কিউরেটেড সেট",
@@ -862,6 +899,7 @@ function mountMobile(root) {
       };
 
       function setMobileCardView(idx, view) {
+        if ((view === "6ml" || view === "10ml") && !products[idx]?.backend?.variants.some((variant) => variant.sizeMl === Number(view.replace(/ml/i, "")) && variant.inStock)) return;
         cardViews[idx] = view;
         if (view === "6ml" || view === "10ml") productSizes[idx] = view;
         const cardPrice=document.getElementById(`card-price-${idx}`);
@@ -870,10 +908,17 @@ function mountMobile(root) {
         renderMobileProducts();
       }
 
+      function orderProductNow(index) {
+        const p = products[index]; const size = Number(productSizes[index].replace(/ml/i, ""));
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
+        window.azraCart.addProduct(p.id, size, 1); window.location.assign("/checkout/");
+      }
+
       function renderMobileProducts() {
         const container = document.getElementById("mobile-product-list");
         container.innerHTML = "";
         products.forEach((p, idx) => {
+          if (!p.variants.some((variant) => variant.inStock)) return;
           const view = cardViews[idx];
           const size = productSizes[idx];
           const imgSrc =
@@ -907,16 +952,17 @@ function mountMobile(root) {
           <p class="font-body text-body-md text-light-on-surface-variant">${p[currentLang]}</p>
           <div class="flex items-center gap-gutter-xs" role="group" aria-label="${p.name} bottle view">
             <button type="button" onclick="window.azraMobile.setMobileCardView(${idx}, 'pair')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${view === "pair" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">Pair</button>
-            <button type="button" onclick="window.azraMobile.setMobileCardView(${idx}, '6ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${view === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">6ml</button>
-            <button type="button" onclick="window.azraMobile.setMobileCardView(${idx}, '10ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${view === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">10ml</button>
+            <button type="button" ${p.variants.some((variant) => variant.sizeMl === 6 && variant.inStock) ? "" : "disabled"} onclick="window.azraMobile.setMobileCardView(${idx}, '6ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border disabled:opacity-40 ${view === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">6ml</button>
+            <button type="button" ${p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "" : "disabled"} onclick="window.azraMobile.setMobileCardView(${idx}, '10ml')" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border disabled:opacity-40 ${view === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}">10ml</button>
           </div>
           <div class="grid grid-cols-2 gap-gutter-sm">
             <button type="button" onclick="window.azraMobile.openQuickView(${idx})" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface">
               ${currentLang === "en" ? "Quick View" : "বিস্তারিত"}
             </button>
-            <button type="button" onclick="window.azraMobile.orderWhatsApp('Product: ${p.name} | Size: ${size} | Quantity: 1')" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
-              ${currentLang === "en" ? "Order" : "অর্ডার"}
+            <button type="button" onclick="window.azraMobile.orderProductNow(${idx})" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-md">
+              ${currentLang === "en" ? "Order Now" : "এখনই অর্ডার"}
             </button>
+            <button type="button" onclick="window.azraMobile.orderWhatsApp('Product: ${p.name} | Size: ${size} | Quantity: 1')" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md" ${canonicalCatalogue?.settings?.showWhatsAppButton === false ? "hidden" : ""}>WhatsApp</button>
           </div>
         `;
           container.appendChild(card);
@@ -964,6 +1010,8 @@ function mountMobile(root) {
       }
 
       function orderWhatsApp(itemText) {
+        const whatsappNumber = canonicalCatalogue?.settings?.whatsappNumber;
+        if (!whatsappNumber || canonicalCatalogue?.settings?.showWhatsAppButton === false) return;
         const payload = inferOrderPayload(itemText);
         const lines = [currentLang === "en" ? "Hello AZRA, I would like to order:" : "হ্যালো AZRA, আমি অর্ডার করতে চাই:"];
         if (payload?.kind === "product") {
@@ -990,29 +1038,51 @@ function mountMobile(root) {
           lines.push(itemText);
         }
         lines.push(currentLang === "en" ? "Delivery is charged separately. Please review this message and press Send. AZRA will confirm availability and delivery details." : "ডেলিভারি চার্জ আলাদা। বার্তাটি দেখে Send চাপুন। প্রাপ্যতা ও ডেলিভারির তথ্য AZRA নিশ্চিত করবে।");
-        const url = `https://wa.me/${canonicalCatalogue?.whatsappNumber || WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(url, "_blank", "noopener,noreferrer");
       }
 
+      function applyWhatsAppVisibility() {
+        const visible = canonicalCatalogue?.settings?.showWhatsAppButton !== false;
+        document.querySelectorAll('button[onclick*="orderWhatsApp"]').forEach((button) => { button.hidden = !visible; });
+      }
+
       function openQuickView(index) {
+        quickViewAdding = false;
         currentQvIndex = index;
-        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index,productSizes[index].replace(/ml/i,""));qvThumbIndex=productSizes[index]==="6ml"?3:1;}
+        if(cardViews[index]==="pair")qvThumbIndex=0;else{setQuickViewGallery(index);qvThumbIndex=products[index].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[index].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[index].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
         renderQuickView();
         const dlg = document.getElementById("quick-view-dialog");
         if (!dlg.open) dlg.showModal();
       }
 
+      function closeQuickView() { document.getElementById("quick-view-dialog").close(); }
+
+      function addQuickViewToCart(goCheckout) {
+        if (quickViewAdding) return;
+        const p = products[currentQvIndex];
+        const size = Number(productSizes[currentQvIndex].replace(/ml/i, ""));
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === size && variant.inStock)) return;
+        quickViewAdding = true;
+        window.azraCart.addProduct(p.id, size, 1);
+        closeQuickView();
+        if (goCheckout) window.location.assign("/checkout/");
+      }
+
       function stepQuickView(delta) {
         currentQvIndex =
           (currentQvIndex + delta + products.length) % products.length;
-        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex,productSizes[currentQvIndex].replace(/ml/i,""));qvThumbIndex=productSizes[currentQvIndex]==="6ml"?3:1;}
+        if(cardViews[currentQvIndex]==="pair")qvThumbIndex=0;else{setQuickViewGallery(currentQvIndex);qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>Number(image.variantSizeMl)===Number(productSizes[currentQvIndex].replace(/ml/i,"")));if(qvThumbIndex<0)qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;}
         renderQuickView();
       }
 
       function setQvSize(size) {
+        const sizeMl = Number(size.replace(/ml/i, ""));
+        if (!products[currentQvIndex]?.backend?.variants.some((variant) => variant.sizeMl === sizeMl && variant.inStock)) return;
         productSizes[currentQvIndex] = size;
-        setQuickViewGallery(currentQvIndex,size.replace(/ml/i,""));
-          qvThumbIndex = size === "6ml" ? 3 : 1;
+        setQuickViewGallery(currentQvIndex);
+        qvThumbIndex = products[currentQvIndex].images.findIndex((image)=>Number(image.variantSizeMl)===Number(size.replace(/ml/i,"")));
+        if(qvThumbIndex<0)qvThumbIndex=products[currentQvIndex].images.findIndex((image)=>image.isPair);if(qvThumbIndex<0)qvThumbIndex=0;
         setMobileCardView(currentQvIndex, size);
         renderQuickView();
       }
@@ -1050,6 +1120,8 @@ function mountMobile(root) {
 
         const b6 = document.getElementById("qv-size-6ml");
         const b10 = document.getElementById("qv-size-10ml");
+        b6.disabled = !p.backend?.variants.some((variant) => variant.sizeMl === 6 && variant.inStock);
+        b10.disabled = !p.backend?.variants.some((variant) => variant.sizeMl === 10 && variant.inStock);
         b6.className = `px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${activeSize === "6ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}`;
         b10.className = `px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md border ${activeSize === "10ml" ? "bg-light-primary text-light-on-primary border-light-primary" : "border-light-outline text-light-on-surface"}`;
 
@@ -1068,14 +1140,10 @@ function mountMobile(root) {
           };
           thumbs.appendChild(btn);
         });
-        document.getElementById("qv-order-btn").onclick = () =>
-          orderWhatsApp(
-            `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
-          );
-        document.getElementById("qv-cart-btn").onclick = () => {
-          window.azraCart.addProduct(p.id, Number(productSizes[currentQvIndex].replace(/ml/i, "")), 1);
-          closeQuickView();
-        };
+        document.getElementById("qv-order-btn").onclick = () => addQuickViewToCart(true);
+        document.getElementById("qv-cart-btn").onclick = () => addQuickViewToCart(false);
+        const whatsapp = document.getElementById("qv-whatsapp-btn");
+        if (whatsapp) { whatsapp.hidden = canonicalCatalogue?.settings?.showWhatsAppButton === false; whatsapp.onclick = () => orderWhatsApp(`Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`); }
       }
 
       function setComboMode(mode) {
@@ -1098,6 +1166,8 @@ function mountMobile(root) {
       }
 
       function setComboItemSize(id, size) {
+        const p = products.find((item) => item.id === id);
+        if (!p?.backend?.variants.some((variant) => variant.sizeMl === Number(size.replace(/ml/i, "")) && variant.inStock)) return;
         comboSizes[id] = size;
         renderComboBuilder();
       }
@@ -1147,7 +1217,7 @@ function mountMobile(root) {
         products.forEach((p) => {
           const isSelected = selectedComboIds.includes(p.id);
           const isFull = selectedComboIds.length >= comboMode && !isSelected;
-          const size = comboSizes[p.id] || "10ml";
+          const size = comboSizes[p.id] || (p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml");
           const imgSrc = size === "6ml" ? p.img6ml : p.img10ml;
           const card = document.createElement("div");
           card.setAttribute("role", "button");
@@ -1163,8 +1233,8 @@ function mountMobile(root) {
           <span class="font-body text-label-md text-on-env-charcoal">${p.name}</span>
           <div class="flex items-center justify-between gap-gutter-xs">
             <div class="flex items-center gap-gutter-xs">
-              <button type="button" onclick="event.stopPropagation(); window.azraMobile.setComboItemSize('${p.id}', '6ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">6ml</button>
-              <button type="button" onclick="event.stopPropagation(); window.azraMobile.setComboItemSize('${p.id}', '10ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">10ml</button>
+              <button type="button" ${p.variants.some((variant) => variant.sizeMl === 6 && variant.inStock) ? "" : "disabled"} onclick="event.stopPropagation(); window.azraMobile.setComboItemSize('${p.id}', '6ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border disabled:opacity-40 ${size === "6ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">6ml</button>
+              <button type="button" ${p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "" : "disabled"} onclick="event.stopPropagation(); window.azraMobile.setComboItemSize('${p.id}', '10ml')" class="px-gutter-xs py-0.5 rounded-sm font-mono text-mono-sm border disabled:opacity-40 ${size === "10ml" ? "bg-dark-primary text-dark-on-primary border-dark-primary" : "border-dark-outline text-dark-on-surface-variant"}">10ml</button>
             </div>
             <span class="font-mono text-mono-sm ${isSelected ? "text-dark-primary" : "text-dark-on-surface-variant"}">${isSelected ? (currentLang === "en" ? "✓" : "✓") : "+"}</span>
           </div>
@@ -1259,9 +1329,9 @@ function mountMobile(root) {
         }));
 
         cardViews.splice(0, cardViews.length, ...products.map(() => "pair"));
-        productSizes.splice(0, productSizes.length, ...products.map(() => "10ml"));
+        productSizes.splice(0, productSizes.length, ...products.map((p) => p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml"));
         for (const p of products) {
-          comboSizes[p.id] = comboSizes[p.id] || "10ml";
+          comboSizes[p.id] = comboSizes[p.id] || (p.variants.some((variant) => variant.sizeMl === 10 && variant.inStock) ? "10ml" : "6ml");
           setQuickViewGallery(products.indexOf(p));
           for (const variant of p.variants) validatedPrices.products.set(`${p.id}-${variant.sizeMl}ml`, variant.priceBdt);
         }
@@ -1279,9 +1349,10 @@ function mountMobile(root) {
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
+        applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, orderProductNow, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, addQuickViewToCart, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountMobile(document.querySelector("#azra-mobile-layout"));

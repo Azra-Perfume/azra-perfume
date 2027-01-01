@@ -1,6 +1,5 @@
 import { cart } from "./cart-store.js";
 
-const whatsappNumber = "8801325996717";
 const translations = {
   "Shop": "দোকান", "Combos": "কম্বো", "About": "আমাদের সম্পর্কে", "Collection": "সংগ্রহ",
   "Visual Study": "ছবির গ্যালারি", "Five studio and natural-light perspectives.": "স্টুডিও ও প্রাকৃতিক আলোয় পাঁচটি ছবি।",
@@ -36,6 +35,7 @@ let language = "en";
 let size = null;
 let quantity = 1;
 let galleryIndex = 0;
+const comboSelections = new Map();
 
 function setText(node, value) {
   if (!node) return;
@@ -70,30 +70,34 @@ function updateProductImages() {
     const match = sourceByAlt(image.alt || "");
     if (match) image.src = match.src;
   });
-  document.querySelectorAll("[data-gallery-select]").forEach((button) => {
-    const index = Number(button.dataset.gallerySelect);
-    button.addEventListener("click", () => {
-      galleryIndex = index;
-      const selected = gallery[index] || gallery[0];
-      document.querySelectorAll("[data-gallery-main]").forEach((image) => { image.src = selected.src; });
-    });
-  });
   document.querySelectorAll("#product-desktop-layout [id$='hero-qty'], #product-mobile-layout [id$='hero-qty']").forEach((node) => { node.dataset.quantityValue = ""; node.textContent = quantity; });
   document.querySelectorAll("#product-desktop-layout, #product-mobile-layout").forEach((root) => {
     const gallerySection = [...root.querySelectorAll("section")].find((section) => [...section.querySelectorAll("h2")].some((heading) => /Five studio|five studio/i.test(heading.textContent)));
     const images = [...(gallerySection?.querySelectorAll("button img") || [])];
     images.forEach((image, index) => {
       image.dataset.galleryMain = "";
-      image.closest("button").dataset.gallerySelect = String(index);
-      image.closest("button").addEventListener("click", () => {
+      const button = image.closest("button");
+      button.dataset.gallerySelect = String(index);
+      button.addEventListener("click", () => {
         galleryIndex = index;
-        const dialog = root.querySelector("dialog");
-        const lightboxImage = dialog?.querySelector("img");
-        if (lightboxImage) lightboxImage.src = image.src;
-        if (dialog?.showModal) dialog.showModal();
+        root.querySelectorAll("#desktop-hero-stage-img, #mobile-hero-stage-img").forEach((entry) => { entry.src = gallery[index].src; });
+        openLightbox(root, index);
       });
     });
-    const dialog = root.querySelector("dialog");
+    const dialog = root.querySelector("#lightbox-dialog, #mobile-lightbox-dialog");
+    root.querySelectorAll("[data-lightbox-open]").forEach((button) => button.addEventListener("click", () => {
+      const mainImage = root.querySelector("#desktop-hero-stage-img, #mobile-hero-stage-img");
+      const index = images.findIndex((image) => image.src === mainImage?.src);
+      openLightbox(root, index < 0 ? 0 : index);
+    }));
+    root.querySelectorAll("[data-gallery-main]").forEach((image) => image.addEventListener("click", () => {
+      const index = images.indexOf(image);
+      openLightbox(root, index < 0 ? 0 : index);
+    }));
+    root.querySelectorAll("#desktop-hero-stage-img, #mobile-hero-stage-img").forEach((image) => image.addEventListener("click", () => {
+      const index = images.findIndex((entry) => entry.src === image.src);
+      openLightbox(root, index < 0 ? 0 : index);
+    }));
     dialog?.querySelector("[data-lightbox-close]")?.addEventListener("click", () => dialog.close());
     dialog?.querySelector("[data-lightbox-previous]")?.addEventListener("click", () => moveLightbox(root, -1));
     dialog?.querySelector("[data-lightbox-next]")?.addEventListener("click", () => moveLightbox(root, 1));
@@ -101,14 +105,26 @@ function updateProductImages() {
   document.querySelectorAll("[data-delivery-note]").forEach((node) => { node.textContent = language === "en" ? "Delivery charge confirmed by phone" : "ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে"; });
 }
 
+function openLightbox(root, index) {
+  if (!root) return;
+  const images = [...root.querySelectorAll("[data-gallery-main]")];
+  const image = images[index];
+  const dialog = root.querySelector("#lightbox-dialog, #mobile-lightbox-dialog");
+  const view = dialog?.querySelector("img");
+  if (!image || !dialog || !view) return;
+  galleryIndex = index;
+  view.src = image.src;
+  view.alt = image.alt;
+  const caption = dialog.querySelector("[id$='lb-caption']");
+  if (caption) caption.textContent = `0${index + 1} · ${image.alt}`;
+  if (!dialog.open) dialog.showModal();
+}
+
 function moveLightbox(root, direction) {
   const images = [...root.querySelectorAll("[data-gallery-main]")];
   if (!images.length) return;
   galleryIndex = (galleryIndex + direction + images.length) % images.length;
-  const image = root.querySelector("dialog img");
-  if (image) image.src = images[galleryIndex].src;
-  const caption = root.querySelector("dialog [id$='lb-caption']");
-  if (caption) caption.textContent = `0${galleryIndex + 1} · ${images[galleryIndex].alt}`;
+  openLightbox(root, galleryIndex);
 }
 
 function productVariant(sizeMl) {
@@ -116,37 +132,62 @@ function productVariant(sizeMl) {
 }
 
 function renderComboCards() {
-  const section = [...document.querySelectorAll("section")].find((node) => [...node.querySelectorAll("h2")].some((heading) => /curated sets|curated combo/i.test(heading.textContent)));
-  const grid = section?.querySelector(".grid");
-  if (!grid) return;
-  const relevant = catalogue.combos.filter((combo) => combo.productIds?.includes(product.id) || combo.pickCount).slice(0, 3);
-  grid.replaceChildren(...relevant.map((combo) => {
-    const card = document.createElement("article");
-    card.className = "bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm";
-    const items = combo.productIds?.map((id) => catalogue.products.find((row) => row.id === id)?.name?.[language]).filter(Boolean) || [];
-    const description = combo.pickCount
-      ? (language === "en" ? `Choose any ${combo.pickCount} fragrances in 6ml or 10ml.` : `৬ বা ১০ মিলির যেকোনো ${combo.pickCount}টি সুগন্ধি বেছে নিন।`)
-      : items.join(" + ");
-    card.innerHTML = `<p class="font-mono text-mono-sm uppercase">${combo.pickCount ? `${combo.pickCount}-BOTTLE SET` : `${items.length}-BOTTLE SET`}</p><h3 class="font-headline text-headline-sm"></h3><p class="font-body text-body-md"></p><strong class="font-headline text-headline-sm"></strong><a class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md text-center" href="/checkout/"></a>`;
-    card.querySelector("h3").textContent = combo.name[language] || combo.name.en;
-    card.querySelector("p.font-body").textContent = description;
-    card.querySelector("strong").textContent = money(combo.priceBdt);
-    const button = card.querySelector("a");
-    button.textContent = language === "en" ? "Order Now" : "অর্ডার করুন";
-    button.dataset.comboId = combo.id;
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      const selectedIds = combo.productIds?.length ? combo.productIds : [product.id, ...catalogue.products.filter((row) => row.id !== product.id).map((row) => row.id)].slice(0, combo.pickCount);
-      cart.addCombo(combo.id, selectedIds.map((productId) => ({ productId, sizeMl: size || 10 })));
-      location.assign("/checkout/");
-    });
-    return card;
-  }));
+  const sections = [...document.querySelectorAll("section")].filter((node) => [...node.querySelectorAll("h2")].some((heading) => /curated sets|curated combo/i.test(heading.textContent)));
+  const relevant = catalogue.combos.filter((combo) => combo.productIds?.includes(product.id) || combo.pickCount);
+  for (const section of sections) {
+    const grid = [...section.querySelectorAll(":scope > div > .grid")].at(-1) || section.querySelector(".grid");
+    if (!grid) continue;
+    grid.replaceChildren(...relevant.map((combo) => {
+      const card = document.createElement("article");
+      card.className = "bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm";
+      const title = document.createElement("h3"); title.className = "font-headline text-headline-sm"; title.textContent = combo.name[language] || combo.name.en;
+      const description = document.createElement("p"); description.className = "font-body text-body-md";
+      description.textContent = combo.pickCount ? (language === "en" ? `Choose ${combo.pickCount} distinct fragrances in 6ml or 10ml.` : `৬ বা ১০ মিলি সাইজে ${combo.pickCount}টি আলাদা সুগন্ধি বেছে নিন।`) : combo.productIds.map((id) => catalogue.products.find((row) => row.id === id)?.name?.[language]).filter(Boolean).join(" + ");
+      const price = document.createElement("strong"); price.className = "font-headline text-headline-sm"; price.textContent = money(combo.priceBdt);
+      card.append(title, description, price);
+      let selected = comboSelections.get(combo.id) || [];
+      if (combo.pickCount) {
+        const choices = document.createElement("div"); choices.className = "flex flex-col gap-gutter-xs";
+        for (const candidate of catalogue.products.filter((row) => row.variants.some((variant) => variant.inStock))) {
+          const label = document.createElement("label");
+          const checked = selected.find((entry) => entry.productId === candidate.id);
+          const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = Boolean(checked); checkbox.disabled = !checked && selected.length >= combo.pickCount;
+          checkbox.addEventListener("change", () => {
+            selected = checkbox.checked ? [...selected, { productId: candidate.id, sizeMl: candidate.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl || candidate.variants.find((variant) => variant.inStock).sizeMl }] : selected.filter((entry) => entry.productId !== candidate.id);
+            comboSelections.set(combo.id, selected); renderComboCards();
+          });
+          label.append(checkbox, ` ${candidate.name[language] || candidate.name.en}`);
+          if (checked) {
+            const select = document.createElement("select");
+            for (const variant of candidate.variants.filter((entry) => entry.inStock)) { const option = document.createElement("option"); option.value = String(variant.sizeMl); option.textContent = `${variant.sizeMl}ml`; option.selected = Number(checked.sizeMl) === variant.sizeMl; select.append(option); }
+            select.addEventListener("change", () => { selected = selected.map((entry) => entry.productId === candidate.id ? { ...entry, sizeMl: Number(select.value) } : entry); comboSelections.set(combo.id, selected); }); label.append(select);
+          }
+          choices.append(label);
+        }
+        card.append(choices);
+      }
+      const button = document.createElement("button"); button.type = "button"; button.className = "bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md text-center"; button.textContent = language === "en" ? "Order Now" : "অর্ডার করুন";
+      const members = combo.pickCount ? selected : combo.productIds.map((id) => { const row = catalogue.products.find((entry) => entry.id === id); return { productId: id, sizeMl: row?.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl || row?.variants.find((variant) => variant.inStock)?.sizeMl }; });
+      button.disabled = members.length !== (combo.pickCount || combo.productIds.length) || members.some((entry) => !entry.sizeMl);
+      button.addEventListener("click", () => { if (button.disabled) return; cart.addCombo(combo.id, members); location.assign("/checkout/"); });
+      card.append(button);
+      if (catalogue.settings?.showWhatsAppButton !== false && catalogue.settings?.whatsappNumber) {
+        const whatsapp = document.createElement("a"); whatsapp.className = "text-center underline"; whatsapp.textContent = language === "en" ? "Order via WhatsApp" : "WhatsApp-এ অর্ডার";
+        const names = members.map((entry) => `${catalogue.products.find((row) => row.id === entry.productId)?.name?.[language]} ${entry.sizeMl}ml`).join(", ");
+        whatsapp.href = `https://wa.me/${catalogue.settings.whatsappNumber}?text=${encodeURIComponent(`${combo.name[language] || combo.name.en}: ${names}`)}`;
+        whatsapp.hidden = Boolean(combo.pickCount && members.length !== combo.pickCount); card.append(whatsapp);
+      }
+      return card;
+    }));
+  }
 }
 
 function updateSizeButtons() {
   document.querySelectorAll("[data-select-size]").forEach((button) => {
     const selected = Number(button.dataset.selectSize) === size;
+    const available = Boolean(productVariant(button.dataset.selectSize)?.inStock);
+    button.disabled = !available;
+    button.setAttribute("aria-disabled", String(!available));
     button.setAttribute("aria-pressed", String(selected));
     button.textContent = `${button.dataset.selectSize}ml — ${money(productVariant(button.dataset.selectSize)?.priceBdt || 0)}`;
     button.classList.toggle("bg-light-primary", selected);
@@ -178,6 +219,7 @@ function updateLanguage() {
 }
 
 function setSize(value) {
+  if (!productVariant(value)?.inStock) return;
   size = Number(value);
   updateSizeButtons();
 }
@@ -193,13 +235,15 @@ function showOrderError(root) {
 }
 
 function orderNow(root) {
-  if (!size) { showOrderError(root); return false; }
+  if (!size || !productVariant(size)?.inStock) { showOrderError(root); return false; }
   cart.addProduct(product.id, size, quantity);
   location.assign("/checkout/");
   return true;
 }
 
 function openWhatsApp(text) {
+  const whatsappNumber = catalogue?.settings?.whatsappNumber;
+  if (!whatsappNumber || catalogue.settings.showWhatsAppButton === false) return;
   window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 }
 
@@ -223,6 +267,7 @@ function wirePage() {
     if (!size) { showOrderError(button.closest(".azra-product-layout")); return; }
     openWhatsApp(`AZRA order request: ${product.name.en}, ${size}ml, quantity ${quantity}. Tk ${productVariant(size)?.priceBdt || 0} each. Delivery charge confirmed by phone.`);
   }));
+  if (catalogue.settings?.showWhatsAppButton === false) document.querySelectorAll("[data-whatsapp-product]").forEach((button) => { button.hidden = true; });
   document.querySelectorAll("[data-language-toggle]").forEach((button) => button.addEventListener("click", () => { language = language === "en" ? "bn" : "en"; updateLanguage(); renderDelivery(); }));
   document.querySelectorAll("[data-related-product]").forEach((anchor) => {
     const linked = catalogue.products.find((row) => row.id === anchor.dataset.relatedProduct);
@@ -237,11 +282,17 @@ function wirePage() {
 
 async function initialize() {
   try {
+    const mobileLayout = document.getElementById("product-mobile-layout");
+    for (const [from, to] of [["/#collection", "/#mobile-collection"], ["/#combos", "/#mobile-combos"], ["/#about", "/#mobile-about"]]) {
+      mobileLayout?.querySelectorAll(`a[href="${from}"]`).forEach((link) => { link.href = to; });
+    }
     const response = await fetch("/api/catalog", { headers: { accept: "application/json" } });
     if (!response.ok) throw new Error("catalogue");
     catalogue = await response.json();
     product = catalogue.products.find((item) => item.id === slug);
     if (!product) throw new Error("product");
+    size = product.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl
+      || product.variants.find((variant) => variant.inStock)?.sizeMl || null;
     document.title = `${product.name.en} | AZRA Perfume`;
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", product.description.en);

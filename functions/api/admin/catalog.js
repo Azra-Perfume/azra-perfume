@@ -1,11 +1,23 @@
 import { requireAdmin } from "../../lib/access.js";
 import { readLimitedJson } from "../../lib/request.js";
+import { normalizeBangladeshWhatsAppNumber } from "../../lib/validation.js";
 
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const colours = new Set(["olive", "stone", "rose", "sage", "sand"]);
 
 function validText(value, limit) { return typeof value === "string" && value.trim().length > 0 && value.length <= limit; }
 function integer(value, min = 0, max = 100000000) { return Number.isInteger(value) && value >= min && value <= max; }
+
+export function normalizeAdminSettings(raw = {}) {
+  const deliveryCharges = raw.delivery_charges && typeof raw.delivery_charges === "object" && !Array.isArray(raw.delivery_charges)
+    ? raw.delivery_charges : {};
+  return {
+    whatsappNumber: normalizeBangladeshWhatsAppNumber(raw.whatsapp_number) ?? "8801325996717",
+    showWhatsAppButton: typeof raw.show_whatsapp_button === "boolean" ? raw.show_whatsapp_button : true,
+    deliveryCharges,
+    deliveryAreas: Object.keys(deliveryCharges).length ? Object.keys(deliveryCharges) : Array.isArray(raw.delivery_areas) ? raw.delivery_areas : [],
+  };
+}
 
 async function readCatalogue(db) {
   const [products, variants, images, combos, comboProducts, settings] = await Promise.all([
@@ -35,7 +47,7 @@ async function readCatalogue(db) {
   }));
   return { products: [...productsById.values()], combos: (combos.results ?? []).map((row) => ({ id: row.id,
     name: { en: row.name_en, bn: row.name_bn }, priceBdt: row.price_bdt, ...(row.pick_count ? { pickCount: row.pick_count } : { productIds: idsByCombo.get(row.id) ?? [] }),
-    active: Boolean(row.active), sortOrder: row.sort_order })), settings: parsedSettings };
+    active: Boolean(row.active), sortOrder: row.sort_order })), settings: normalizeAdminSettings(parsedSettings) };
 }
 
 export async function onRequestGet({ request, env }) {
