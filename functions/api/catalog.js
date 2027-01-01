@@ -1,4 +1,6 @@
 import { normalizeBangladeshWhatsAppNumber } from "../lib/validation.js";
+import { comboFromPrice } from "../lib/pricing.js";
+import { publicProductDescription, publicProductName } from "../lib/public-products.js";
 
 function parseSetting(value, fallback) {
   if (value === undefined) return fallback;
@@ -44,13 +46,19 @@ export async function onRequestGet({ env }) {
     const required = comboProducts.get(combo.id) ?? [];
     return required.length > 0 && required.every((id) => eligibleProductIds.has(id));
   });
+  const products = rows(productResult).map((row) => ({ id: row.id, name: publicProductName(row.id, { en: row.name_en, bn: row.name_bn }),
+    description: publicProductDescription(row.id, { en: row.description_en, bn: row.description_bn }), colour: row.colour,
+    variants: variantsByProduct.get(row.id) ?? [], images: imagesByProduct.get(row.id) ?? [] }));
+  const combos = availableCombos.map((row) => {
+    const productIds = comboProducts.get(row.id) ?? [];
+    const combo = { pickCount: row.pick_count, productIds };
+    return { id: row.id, name: { en: row.name_en, bn: row.name_bn },
+      priceBdt: comboFromPrice(combo, products), ...(row.pick_count ? { pickCount: row.pick_count } : { productIds }) };
+  });
   return Response.json({
     currency: "BDT",
-    products: rows(productResult).map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
-      description: { en: row.description_en, bn: row.description_bn }, colour: row.colour,
-      variants: variantsByProduct.get(row.id) ?? [], images: imagesByProduct.get(row.id) ?? [] })),
-    combos: availableCombos.map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
-      priceBdt: row.price_bdt, ...(row.pick_count ? { pickCount: row.pick_count } : { productIds: comboProducts.get(row.id) ?? [] }) })),
+    products,
+    combos,
     settings: { whatsappNumber: normalizeBangladeshWhatsAppNumber(settings.whatsapp_number) ?? "8801325996717", showWhatsAppButton: settings.show_whatsapp_button ?? true,
       deliveryCharge: settings.delivery_charge, deliveryCharges: settings.delivery_charges ?? {},
       deliveryAreas: Object.keys(settings.delivery_charges ?? {}).length ? Object.keys(settings.delivery_charges) : settings.delivery_areas ?? [] },

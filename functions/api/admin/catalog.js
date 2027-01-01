@@ -1,6 +1,8 @@
 import { requireAdmin } from "../../lib/access.js";
 import { readLimitedJson } from "../../lib/request.js";
 import { normalizeBangladeshWhatsAppNumber } from "../../lib/validation.js";
+import { comboFromPrice } from "../../lib/pricing.js";
+import { publicProductDescription, publicProductName } from "../../lib/public-products.js";
 
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const colours = new Set(["olive", "stone", "rose", "sage", "sand"]);
@@ -30,8 +32,8 @@ async function readCatalogue(db) {
   ]);
   const variantsById = new Map((variants.results ?? []).map((item) => [item.id, item]));
   const productsById = new Map();
-  for (const row of products.results ?? []) productsById.set(row.id, { id: row.id, name: { en: row.name_en, bn: row.name_bn },
-    description: { en: row.description_en, bn: row.description_bn }, colour: row.colour, active: Boolean(row.active), sortOrder: row.sort_order, variants: [], images: [] });
+  for (const row of products.results ?? []) productsById.set(row.id, { id: row.id, name: publicProductName(row.id, { en: row.name_en, bn: row.name_bn }),
+    description: publicProductDescription(row.id, { en: row.description_en, bn: row.description_bn }), colour: row.colour, active: Boolean(row.active), sortOrder: row.sort_order, variants: [], images: [] });
   for (const row of variants.results ?? []) productsById.get(row.product_id)?.variants.push({ id: row.id, sizeMl: row.size_ml, priceBdt: row.price_bdt, inStock: Boolean(row.in_stock) });
   for (const row of images.results ?? []) productsById.get(row.product_id)?.images.push({ id: row.id, variantId: row.variant_id,
     variantSizeMl: variantsById.get(row.variant_id)?.size_ml ?? null, localPath: row.local_path,
@@ -45,9 +47,13 @@ async function readCatalogue(db) {
   const parsedSettings = Object.fromEntries((settings.results ?? []).map((row) => {
     try { return [row.key, JSON.parse(row.value)]; } catch { return [row.key, null]; }
   }));
-  return { products: [...productsById.values()], combos: (combos.results ?? []).map((row) => ({ id: row.id,
-    name: { en: row.name_en, bn: row.name_bn }, priceBdt: row.price_bdt, ...(row.pick_count ? { pickCount: row.pick_count } : { productIds: idsByCombo.get(row.id) ?? [] }),
-    active: Boolean(row.active), sortOrder: row.sort_order })), settings: normalizeAdminSettings(parsedSettings) };
+  const productList = [...productsById.values()];
+  const adminCombos = (combos.results ?? []).map((row) => {
+    const productIds = idsByCombo.get(row.id) ?? [];
+    return { id: row.id, name: { en: row.name_en, bn: row.name_bn }, priceBdt: comboFromPrice({ pickCount: row.pick_count, productIds }, productList), ...(row.pick_count ? { pickCount: row.pick_count } : { productIds }),
+      active: Boolean(row.active), sortOrder: row.sort_order };
+  });
+  return { products: productList, combos: adminCombos, settings: normalizeAdminSettings(parsedSettings) };
 }
 
 export async function onRequestGet({ request, env }) {
