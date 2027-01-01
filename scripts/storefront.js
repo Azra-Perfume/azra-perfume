@@ -1,4 +1,5 @@
 import { cart } from "./cart-store.js";
+import { calculateComboPrice } from "../functions/lib/pricing.js";
 window.azraCart = cart;
 
 function createScopedDocument(root, idPrefix = "") {
@@ -61,14 +62,14 @@ function mountDesktop(root) {
           hero_eyebrow: "Exhibition 01 — Five Fragrances",
           hero_title: "A quiet study in five distinct fragrances.",
           hero_sub:
-            "Presented as an intimate botanical gallery. Each bottle is offered individually at Tk 399 or as a curated set.",
+            "Presented as an intimate botanical gallery. Each bottle is offered individually at Tk 449 / Tk 549 or as a curated set.",
           hero_cta: "Explore Collection",
           hero_cta_combos: "Curated Sets",
           col_eyebrow: "The Collection",
           col_title:
             "Five distinct fragrances, each in its own quiet environment.",
           col_note:
-            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or inspect all studio and original views. Delivery charges are extra.",
+            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or inspect all studio and original views. Delivery charge extra, confirmed by phone.",
           p1_desc: "",
           p2_desc: "",
           p3_desc: "",
@@ -83,51 +84,51 @@ function mountDesktop(root) {
           combos_eyebrow: "Curated Sets",
           combos_title: "Thoughtful pairings with quiet savings.",
           combos_sub:
-            "Every set is prepared to order via WhatsApp. Delivery charges are extra.",
+            "Choose website checkout to review your selected set. Delivery charge extra, confirmed by phone.",
           combo_oud_duo_desc: "Oriental Oud + Oud Noor",
           combo_rose_oud_desc: "Rose Milk + Oriental Oud",
           combo_all5_desc: "All five fragrances",
-          save_49: "Save Tk 49",
-          save_346: "Save Tk 346",
+          save_49: "",
+          save_346: "",
           best_value: "Best Value",
-          btn_order_set: "Order Set via WhatsApp",
+          btn_order_set: "Checkout with this set",
           builder_title: "Assemble Your Own Set",
           builder_sub:
-            "Select your preferred fragrances and bottle sizes below. Delivery charges are extra.",
-          pick_any_2: "Pick Any 2 — Tk 749",
-          pick_any_3: "Pick Any 3 — Tk 1,049",
-          btn_order_custom: "Order Custom Set via WhatsApp",
+            "Select your preferred fragrances and bottle sizes below. Delivery charge extra, confirmed by phone.",
+          pick_any_2: "Pick Any 2 — From Tk 870",
+          pick_any_3: "Pick Any 3 — From Tk 1,290",
+          btn_order_custom: "Continue to website checkout",
           steps_eyebrow: "How Ordering Works",
           steps_title: "Three quiet steps from gallery to doorstep.",
           step1_t: "Choose a fragrance or curated set",
           step1_d:
             "Inspect any bottle in the gallery or assemble a Pick Any 2 / Pick Any 3 set.",
-          step2_t: "Open WhatsApp with your selection",
+          step2_t: "Continue to checkout with your selection",
           step2_d:
-            "Your chosen fragrances and total price are prepared into a ready-to-send message.",
-          step3_t: "Press Send in WhatsApp to confirm",
+            "Your selected fragrances, sizes and quantities are carried into secure website checkout.",
+          step3_t: "Review your details and place the website order",
           step3_d:
-            "Share your delivery address in the chat. Delivery charges are extra and confirmed there.",
+            "Delivery charge extra, confirmed by phone.",
           faq_eyebrow: "Questions",
           faq_title: "Details & Ordering",
           faq1_q: "How do I complete my order?",
           faq1_a:
-            "Clicking any WhatsApp order button opens WhatsApp with your selected items pre-filled. Simply press Send in WhatsApp to submit your order.",
+            "Choose Website Checkout to review your items and submit your order. WhatsApp remains available for help where enabled.",
           faq2_q: "Are delivery charges included in the listed prices?",
           faq2_a:
-            "No, delivery charges are extra and depend on your delivery location. They will be confirmed in your WhatsApp conversation.",
+            "Delivery charge extra, confirmed by phone.",
           faq3_q: "Can I mix any fragrances in Pick Any 2 or Pick Any 3?",
           faq3_a:
-            "Yes. Pick Any 2 lets you choose any two different fragrances for Tk 749, and Pick Any 3 lets you choose any three different fragrances for Tk 1,049.",
+            "Yes. Choose distinct fragrances and a size for each bottle. The set total updates from the selected variants.",
           invite_title:
             "Choose the scent that fits your quietest or brightest moments.",
           invite_sub:
             "If you would like help choosing a single bottle or a gift set, message us directly on WhatsApp.",
           invite_cta: "Message on WhatsApp",
           footer_note:
-            "All individual fragrances Tk 399. Delivery charges are extra.",
+            "Five fragrances are available in 6ml and 10ml sizes. Delivery charge extra, confirmed by phone.",
           delivery_note:
-            "Delivery charges are extra. Press Send in WhatsApp to place your order.",
+            "Delivery charge extra, confirmed by phone.",
           btn_order_whatsapp: "Order via WhatsApp",
           btn_prev: "Previous",
           btn_next: "Next",
@@ -161,7 +162,7 @@ function mountDesktop(root) {
           combos_eyebrow: "কিউরেটেড সেট",
           combos_title: "সাশ্রয়ী মূল্যে সাজানো সুগন্ধি সেট।",
           combos_sub:
-            "প্রতিটি সেট হোয়াটসঅ্যাপের মাধ্যমে অর্ডার করা যায়। ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য।",
+            "ওয়েবসাইটে সেট বেছে অর্ডার করুন। WhatsApp-এ সহায়তাও পাওয়া যাবে। ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য।",
           combo_oud_duo_desc: "Oriental Oud + Oud Noor",
           combo_rose_oud_desc: "Rose Milk + Oriental Oud",
           combo_all5_desc: "পাঁচটি সুগন্ধি একসাথে",
@@ -172,8 +173,8 @@ function mountDesktop(root) {
           builder_title: "নিজের পছন্দমতো সেট সাজান",
           builder_sub:
             "নিচ থেকে আপনার পছন্দের সুগন্ধি ও বোতলের সাইজ নির্বাচন করুন। ডেলিভারি চার্জ প্রযোজ্য।",
-          pick_any_2: "যেকোনো ২টি — ৭৪৯ টাকা",
-          pick_any_3: "যেকোনো ৩টি — ১,০৪৯ টাকা",
+          pick_any_2: "যেকোনো ২টি — ৮৭০ টাকা থেকে",
+          pick_any_3: "যেকোনো ৩টি — ১,২৯০ টাকা থেকে",
           btn_order_custom: "হোয়াটসঅ্যাপে কাস্টম সেট অর্ডার করুন",
           steps_eyebrow: "অর্ডার করার নিয়ম",
           steps_title: "তিনটি সহজ ধাপে অর্ডার সম্পন্ন করুন।",
@@ -183,7 +184,7 @@ function mountDesktop(root) {
           step2_t: "আপনার নির্বাচনসহ হোয়াটসঅ্যাপ খুলুন",
           step2_d:
             "আপনার নির্বাচিত সুগন্ধি এবং মোট মূল্য একটি তৈরি মেসেজে সাজানো থাকবে।",
-          step3_t: "অর্ডার নিশ্চিত করতে Send চাপুন",
+          step3_t: "তথ্য দেখে ওয়েবসাইটে অর্ডার দিন",
           step3_d:
             "চ্যাটে আপনার ডেলিভারি ঠিকানা দিন। ডেলিভারি চার্জ সেখানেই জানিয়ে দেওয়া হবে।",
           faq_eyebrow: "প্রশ্নোত্তর",
@@ -196,14 +197,14 @@ function mountDesktop(root) {
             "না, ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য এবং আপনার অবস্থান অনুযায়ী হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।",
           faq3_q: "Pick Any 2 বা Pick Any 3-এ কি যেকোনো সুগন্ধি মেশানো যাবে?",
           faq3_a:
-            "হ্যাঁ। Pick Any 2-এ যেকোনো ২টি ভিন্ন সুগন্ধি ৭৪৯ টাকায় এবং Pick Any 3-এ যেকোনো ৩টি ভিন্ন সুগন্ধি ১,০৪৯ টাকায় নিতে পারবেন।",
+            "হ্যাঁ। প্রতিটি বোতলের আলাদা সাইজ বেছে নিন; নির্বাচিত ভ্যারিয়েন্ট অনুযায়ী মোট মূল্য হিসাব হবে।",
           invite_title: "আপনার প্রতিটি বিশেষ মুহূর্তের জন্য সঠিক সুগন্ধিটি বেছে নিন।",
           invite_sub:
             "একক বোতল বা উপহার সেট নির্বাচনে সহায়তার জন্য সরাসরি হোয়াটসঅ্যাপে মেসেজ করুন।",
           invite_cta: "হোয়াটসঅ্যাপে মেসেজ করুন",
-          footer_note: "প্রতিটি একক সুগন্ধি ৩৯৯ টাকা। ডেলিভারি চার্জ প্রযোজ্য।",
+          footer_note: "পাঁচটি সুগন্ধি ৬ ও ১০ মিলি সাইজে পাওয়া যায়। ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে।",
           delivery_note:
-            "ডেলিভারি চার্জ প্রযোজ্য। অর্ডার পাঠাতে হোয়াটসঅ্যাপে Send চাপুন।",
+            "ডেলিভারি চার্জ প্রযোজ্য। অর্ডার পাঠাতে ওয়েবসাইটে অর্ডার দিন।",
           btn_order_whatsapp: "হোয়াটসঅ্যাপে অর্ডার করুন",
           btn_prev: "পূর্ববর্তী",
           btn_next: "পরবর্তী",
@@ -265,7 +266,7 @@ function mountDesktop(root) {
           document.getElementById("quick-view-dialog").open &&
           currentQvIndex === idx
         ) {
-          if(view==="pair")qvThumbIndex=0;else{setQuickViewGallery(idx,view.replace(/ml/i,""));qvThumbIndex=view==="6ml"?3:1;}
+          if(view==="pair")qvThumbIndex=0;else{setQuickViewGallery(idx,view.replace(/ml/i,""));const sizeMl=Number(view.replace(/ml/i,""));qvThumbIndex=Math.max(0,products[idx].images.findIndex((image)=>Number(image.variantSizeMl)===sizeMl));}
           renderQuickView();
         }
       }
@@ -632,10 +633,9 @@ function mountDesktop(root) {
             : `${selectedComboIds.length} / ${comboMode}টি নির্বাচিত`;
 
         const activeCombo=canonicalCatalogue?.combos.find((c)=>c.id===(comboMode===2?"pick-2":"pick-3"));
-        const activePrice=activeCombo?(validatedPrices.combos.get(activeCombo.id)??activeCombo.priceBdt):0;
-        const normalPrice=comboMode*(canonicalCatalogue?.products[0]?.variants[0]?.priceBdt||0);
-        const savePrice=normalPrice-activePrice;
-        document.getElementById("combo-price-summary").textContent=currentLang==="en"?`${priceLabel(activePrice)} (Normal ${priceLabel(normalPrice)} · Save ${priceLabel(savePrice)})`:`${priceLabel(activePrice)} (নিয়মিত ${priceLabel(normalPrice)} · সাশ্রয় ${priceLabel(savePrice)})`;
+        const selectedPrices=selectedComboIds.map((id)=>canonicalCatalogue?.products.find((product)=>product.id===id)?.variants.find((variant)=>variant.sizeMl===Number((comboSizes[id]||"10ml").replace(/ml/i,"")))?.priceBdt);
+        const activePrice=selectedPrices.length===comboMode&&selectedPrices.every(Number.isInteger)?calculateComboPrice(selectedPrices):activeCombo?.priceBdt;
+        document.getElementById("combo-price-summary").textContent=activePrice?priceLabel(activePrice):(currentLang==="en"?"Choose available sizes to see your total":"সাইজ বেছে মোট মূল্য দেখুন");
 
         if (selectedComboIds.length === 0) {
           namesEl.textContent =
@@ -664,7 +664,8 @@ function mountDesktop(root) {
               `${products.find((x) => x.id === id).name} [${comboSizes[id]}]`,
           )
           .join(" + ");
-        const price = comboMode === 2 ? "Tk 749" : "Tk 1,049";
+        const unitPrices=selectedComboIds.map((id)=>canonicalCatalogue.products.find((product)=>product.id===id)?.variants.find((variant)=>variant.sizeMl===Number((comboSizes[id]||"10ml").replace(/ml/i,"")))?.priceBdt);
+        const price=priceLabel(calculateComboPrice(unitPrices));
         orderWhatsApp(`Pick Any ${comboMode} (${names}) — ${price}`);
       }
 
@@ -692,14 +693,6 @@ function mountDesktop(root) {
         return `${number.replace(/\d/g,(digit)=>"০১২৩৪৫৬৭৮৯"[digit])} টাকা`;
       }
       function priceLabel(amount) { return priceFor(amount,currentLang); }
-      function canonicalizePriceCopy(value, language="en") {
-        if(typeof value!=="string"||!canonicalCatalogue)return value;
-        const firstProduct=canonicalCatalogue.products[0];
-        const unit=firstProduct ? (validatedPrices.products.get(`${firstProduct.id}-10ml`) ?? firstProduct.variants[0]?.priceBdt ?? 0) : 0;
-        const combo=(id)=>validatedPrices.combos.get(id)??canonicalCatalogue.combos.find((c)=>c.id===id)?.priceBdt??0;
-        const pairs=[["Tk 1,995",priceFor(unit*5,language)],["Tk 1,197",priceFor(unit*3,language)],["Tk 1,049",priceFor(combo("pick-3"),language)],["Tk 1,649",priceFor(combo("all-5"),language)],["Tk 798",priceFor(unit*2,language)],["Tk 749",priceFor(combo("pick-2"),language)],["Tk 399",priceFor(unit,language)],["Tk 346",priceFor(unit*5-combo("all-5"),language)],["Tk 148",priceFor(unit*3-combo("pick-3"),language)],["Tk 49",priceFor(unit*2-combo("pick-2"),language)],["১,৯৯৫ টাকা",priceFor(unit*5,language)],["১,১৯৭ টাকা",priceFor(unit*3,language)],["১,০৪৯ টাকা",priceFor(combo("pick-3"),language)],["১,৬৪৯ টাকা",priceFor(combo("all-5"),language)],["৭৯৮ টাকা",priceFor(unit*2,language)],["৭৪৯ টাকা",priceFor(combo("pick-2"),language)],["৩৯৯ টাকা",priceFor(unit,language)],["৩৪৬ টাকা",priceFor(unit*5-combo("all-5"),language)],["১৪৮ টাকা",priceFor(unit*3-combo("pick-3"),language)],["৪৯ টাকা",priceFor(unit*2-combo("pick-2"),language)]];
-        return pairs.reduce((text,[from,to])=>text.replaceAll(from,to),value);
-      }
       async function initializeAzraCatalogue() {
         const response = await fetch("/api/catalog", { headers: { accept: "application/json" } });
         if (!response.ok) throw new Error("catalog_unavailable");
@@ -730,17 +723,14 @@ function mountDesktop(root) {
           i18n.bn[`p${index + 1}_desc`] = p.description.bn;
         }
         for (const language of Object.keys(i18n)) {
-          for (const key of Object.keys(i18n[language])) i18n[language][key] = canonicalizePriceCopy(i18n[language][key], language);
         }
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) walker.currentNode.nodeValue = canonicalizePriceCopy(walker.currentNode.nodeValue);
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
         applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, orderProductNow, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, addQuickViewToCart, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, orderProductNow, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, addQuickViewToCart, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountDesktop(document.querySelector("#azra-desktop-layout"));
@@ -789,54 +779,54 @@ function mountMobile(root) {
           hero_eyebrow: "Exhibition 01 — Five Fragrances",
           hero_title: "A quiet study in five distinct fragrances.",
           hero_sub:
-            "Each bottle is offered individually at Tk 399 or as a curated set.",
+            "Each bottle is offered individually at Tk 449 / Tk 549 or as a curated set.",
           hero_cta: "Explore Collection",
           hero_cta_combos: "Curated Sets",
           col_eyebrow: "The Collection",
           col_title:
             "Five distinct fragrances, each in its own quiet environment.",
           col_note_mobile:
-            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or tap for Quick View. Delivery charges are extra.",
+            "Each fragrance is available in 6ml and 10ml sizes. Switch sizes or tap for Quick View. Delivery charge extra, confirmed by phone.",
           interlude_eyebrow: "Chapter 02 — Curated Sets",
           interlude_title:
             "Collected together for gifting and personal rotation.",
           combos_eyebrow: "Curated Sets",
           combos_title: "Thoughtful pairings with quiet savings.",
           combos_sub:
-            "Every set is prepared to order via WhatsApp. Delivery charges are extra.",
+            "Choose website checkout to review your selected set. Delivery charge extra, confirmed by phone.",
           combo_all5_desc: "All five fragrances",
-          save_49: "Save Tk 49",
-          save_346: "Save Tk 346",
+          save_49: "",
+          save_346: "",
           best_value: "Best Value",
-          btn_order_set: "Order Set via WhatsApp",
+          btn_order_set: "Checkout with this set",
           builder_title: "Assemble Your Own Set",
           builder_sub:
-            "Select your preferred fragrances below. Delivery charges are extra.",
-          pick_any_2: "Pick Any 2 — Tk 749",
-          pick_any_3: "Pick Any 3 — Tk 1,049",
-          btn_order_custom: "Order Custom Set via WhatsApp",
+            "Select your preferred fragrances below. Delivery charge extra, confirmed by phone.",
+          pick_any_2: "Pick Any 2 — From Tk 870",
+          pick_any_3: "Pick Any 3 — From Tk 1,290",
+          btn_order_custom: "Continue to website checkout",
           steps_eyebrow: "How Ordering Works",
           steps_title: "Three quiet steps from gallery to doorstep.",
           step1_t: "Choose a fragrance or curated set",
           step1_d:
             "Inspect any bottle or assemble a Pick Any 2 / Pick Any 3 set.",
-          step2_t: "Open WhatsApp with your selection",
+          step2_t: "Continue to checkout with your selection",
           step2_d:
-            "Your chosen fragrances and total price are prepared into a message.",
-          step3_t: "Press Send in WhatsApp to confirm",
-          step3_d: "Delivery charges are extra and confirmed in WhatsApp.",
+            "Review your selected fragrances, sizes and total in website checkout.",
+          step3_t: "Review your details and place the website order",
+          step3_d: "Delivery charge extra, confirmed by phone.",
           faq_title: "Details & Ordering",
           faq1_q: "How do I complete my order?",
           faq1_a:
-            "Clicking any WhatsApp order button opens WhatsApp with your selected items pre-filled. Press Send in WhatsApp to submit your order.",
+            "Website Checkout is the primary way to place an order. WhatsApp is available for help where enabled.",
           faq2_q: "Are delivery charges included?",
           faq2_a:
-            "No, delivery charges are extra and confirmed in your WhatsApp conversation.",
+            "Delivery charge extra, confirmed by phone.",
           invite_title:
             "Choose the scent that fits your quietest or brightest moments.",
           invite_cta: "Message on WhatsApp",
           footer_note:
-            "All individual fragrances Tk 399. Delivery charges are extra.",
+            "Five fragrances are available in 6ml and 10ml sizes. Delivery charge extra, confirmed by phone.",
           btn_order_whatsapp: "Order via WhatsApp",
           btn_prev: "Previous",
           btn_next: "Next",
@@ -862,7 +852,7 @@ function mountMobile(root) {
           combos_eyebrow: "কিউরেটেড সেট",
           combos_title: "সাশ্রয়ী মূল্যে সাজানো সুগন্ধি সেট।",
           combos_sub:
-            "প্রতিটি সেট হোয়াটসঅ্যাপের মাধ্যমে অর্ডার করা যায়। ডেলিভারি চার্জ প্রযোজ্য।",
+            "ওয়েবসাইটে সেট বেছে অর্ডার করুন। WhatsApp-এ সহায়তাও পাওয়া যাবে। ডেলিভারি চার্জ প্রযোজ্য।",
           combo_all5_desc: "পাঁচটি সুগন্ধি একসাথে",
           save_49: "সাশ্রয় ৪৯ টাকা",
           save_346: "সাশ্রয় ৩৪৬ টাকা",
@@ -871,27 +861,27 @@ function mountMobile(root) {
           builder_title: "নিজের পছন্দমতো সেট সাজান",
           builder_sub:
             "নিচ থেকে আপনার পছন্দের সুগন্ধি নির্বাচন করুন। ডেলিভারি চার্জ প্রযোজ্য।",
-          pick_any_2: "যেকোনো ২টি — ৭৪৯ টাকা",
-          pick_any_3: "যেকোনো ৩টি — ১,০৪৯ টাকা",
+          pick_any_2: "যেকোনো ২টি — ৮৭০ টাকা থেকে",
+          pick_any_3: "যেকোনো ৩টি — ১,২৯০ টাকা থেকে",
           btn_order_custom: "হোয়াটসঅ্যাপে কাস্টম সেট অর্ডার করুন",
           steps_eyebrow: "অর্ডার করার নিয়ম",
           steps_title: "তিনটি সহজ ধাপে অর্ডার সম্পন্ন করুন।",
           step1_t: "সুগন্ধি বা কম্বো সেট বেছে নিন",
           step1_d: "একক সুগন্ধি দেখুন অথবা নিজের পছন্দের ২টি বা ৩টির সেট সাজান।",
           step2_t: "আপনার নির্বাচনসহ হোয়াটসঅ্যাপ খুলুন",
-          step2_d: "আপনার নির্বাচিত সুগন্ধি ও মোট মূল্য মেসেজে সাজানো থাকবে।",
-          step3_t: "অর্ডার নিশ্চিত করতে Send চাপুন",
+          step2_d: "আপনার নির্বাচিত সুগন্ধি, সাইজ ও পরিমাণ চেকআউটে থাকবে।",
+          step3_t: "তথ্য দেখে ওয়েবসাইটে অর্ডার দিন",
           step3_d: "ডেলিভারি চার্জ প্রযোজ্য এবং হোয়াটসঅ্যাপে জানানো হবে।",
           faq_title: "বিস্তারিত ও অর্ডার তথ্য",
           faq1_q: "কীভাবে অর্ডার সম্পন্ন করবো?",
           faq1_a:
-            "যেকোনো হোয়াটসঅ্যাপ অর্ডার বাটনে ক্লিক করলে আপনার নির্বাচিত আইটেমসহ হোয়াটসঅ্যাপ খুলবে। অর্ডার পাঠাতে Send চাপুন।",
+            "ওয়েবসাইট চেকআউট বেছে আইটেম যাচাই করে অর্ডার দিন। WhatsApp সহায়তা চালু থাকলে সেটিও ব্যবহার করতে পারেন।",
           faq2_q: "ডেলিভারি চার্জ কি অন্তর্ভুক্ত?",
           faq2_a:
             "না, ডেলিভারি চার্জ আলাদাভাবে প্রযোজ্য এবং হোয়াটসঅ্যাপে জানিয়ে দেওয়া হবে।",
           invite_title: "আপনার প্রতিটি বিশেষ মুহূর্তের জন্য সঠিক সুগন্ধিটি বেছে নিন।",
           invite_cta: "হোয়াটসঅ্যাপে মেসেজ করুন",
-          footer_note: "প্রতিটি একক সুগন্ধি ৩৯৯ টাকা। ডেলিভারি চার্জ প্রযোজ্য।",
+          footer_note: "পাঁচটি সুগন্ধি ৬ ও ১০ মিলি সাইজে পাওয়া যায়। ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে।",
           btn_order_whatsapp: "হোয়াটসঅ্যাপে অর্ডার করুন",
           btn_prev: "পূর্ববর্তী",
           btn_next: "পরবর্তী",
@@ -1246,10 +1236,9 @@ function mountMobile(root) {
             ? `${selectedComboIds.length} / ${comboMode} selected`
             : `${selectedComboIds.length} / ${comboMode}টি নির্বাচিত`;
         const activeCombo=canonicalCatalogue?.combos.find((c)=>c.id===(comboMode===2?"pick-2":"pick-3"));
-        const activePrice=activeCombo?(validatedPrices.combos.get(activeCombo.id)??activeCombo.priceBdt):0;
-        const normalPrice=comboMode*(canonicalCatalogue?.products[0]?.variants[0]?.priceBdt||0);
-        const savePrice=normalPrice-activePrice;
-        document.getElementById("combo-price-summary").textContent=currentLang==="en"?`${priceLabel(activePrice)} (Normal ${priceLabel(normalPrice)} · Save ${priceLabel(savePrice)})`:`${priceLabel(activePrice)} (নিয়মিত ${priceLabel(normalPrice)} · সাশ্রয় ${priceLabel(savePrice)})`;
+        const selectedPrices=selectedComboIds.map((id)=>canonicalCatalogue?.products.find((product)=>product.id===id)?.variants.find((variant)=>variant.sizeMl===Number((comboSizes[id]||"10ml").replace(/ml/i,"")))?.priceBdt);
+        const activePrice=selectedPrices.length===comboMode&&selectedPrices.every(Number.isInteger)?calculateComboPrice(selectedPrices):activeCombo?.priceBdt;
+        document.getElementById("combo-price-summary").textContent=activePrice?priceLabel(activePrice):(currentLang==="en"?"Choose available sizes to see your total":"সাইজ বেছে মোট মূল্য দেখুন");
         document.getElementById("combo-selected-names").textContent =
           selectedComboIds.length === 0
             ? currentLang === "en"
@@ -1276,7 +1265,7 @@ function mountMobile(root) {
           )
           .join(" + ");
         orderWhatsApp(
-          `Pick Any ${comboMode} (${names}) — ${comboMode === 2 ? "Tk 749" : "Tk 1,049"}`,
+          `Pick Any ${comboMode} (${names}) — ${comboMode === 2 ? "From Tk 870" : "From Tk 1,290"}`,
         );
       }
 
@@ -1304,14 +1293,6 @@ function mountMobile(root) {
         return `${number.replace(/\d/g,(digit)=>"০১২৩৪৫৬৭৮৯"[digit])} টাকা`;
       }
       function priceLabel(amount) { return priceFor(amount,currentLang); }
-      function canonicalizePriceCopy(value, language="en") {
-        if(typeof value!=="string"||!canonicalCatalogue)return value;
-        const firstProduct=canonicalCatalogue.products[0];
-        const unit=firstProduct ? (validatedPrices.products.get(`${firstProduct.id}-10ml`) ?? firstProduct.variants[0]?.priceBdt ?? 0) : 0;
-        const combo=(id)=>validatedPrices.combos.get(id)??canonicalCatalogue.combos.find((c)=>c.id===id)?.priceBdt??0;
-        const pairs=[["Tk 1,995",priceFor(unit*5,language)],["Tk 1,197",priceFor(unit*3,language)],["Tk 1,049",priceFor(combo("pick-3"),language)],["Tk 1,649",priceFor(combo("all-5"),language)],["Tk 798",priceFor(unit*2,language)],["Tk 749",priceFor(combo("pick-2"),language)],["Tk 399",priceFor(unit,language)],["Tk 346",priceFor(unit*5-combo("all-5"),language)],["Tk 148",priceFor(unit*3-combo("pick-3"),language)],["Tk 49",priceFor(unit*2-combo("pick-2"),language)],["১,৯৯৫ টাকা",priceFor(unit*5,language)],["১,১৯৭ টাকা",priceFor(unit*3,language)],["১,০৪৯ টাকা",priceFor(combo("pick-3"),language)],["১,৬৪৯ টাকা",priceFor(combo("all-5"),language)],["৭৯৮ টাকা",priceFor(unit*2,language)],["৭৪৯ টাকা",priceFor(combo("pick-2"),language)],["৩৯৯ টাকা",priceFor(unit,language)],["৩৪৬ টাকা",priceFor(unit*5-combo("all-5"),language)],["১৪৮ টাকা",priceFor(unit*3-combo("pick-3"),language)],["৪৯ টাকা",priceFor(unit*2-combo("pick-2"),language)]];
-        return pairs.reduce((text,[from,to])=>text.replaceAll(from,to),value);
-      }
       async function initializeAzraCatalogue() {
         const response = await fetch("/api/catalog", { headers: { accept: "application/json" } });
         if (!response.ok) throw new Error("catalog_unavailable");
@@ -1342,17 +1323,14 @@ function mountMobile(root) {
           i18n.bn[`p${index + 1}_desc`] = p.description.bn;
         }
         for (const language of Object.keys(i18n)) {
-          for (const key of Object.keys(i18n[language])) i18n[language][key] = canonicalizePriceCopy(i18n[language][key], language);
         }
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) walker.currentNode.nodeValue = canonicalizePriceCopy(walker.currentNode.nodeValue);
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
         applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, orderProductNow, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, addQuickViewToCart, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, orderProductNow, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, addQuickViewToCart, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountMobile(document.querySelector("#azra-mobile-layout"));

@@ -12,10 +12,10 @@ const builtSitemap = await readFile("dist/sitemap.xml", "utf8");
 const productPageScript = await readFile("scripts/product-page.js", "utf8");
 
 test("seed preserves approved products, ten variants, prices, and named combos", () => {
-  assert.deepEqual(catalogue.products.map((product) => product.name.en), ["Oriental Oud", "Oud Noor", "Rose Milk", "Hugo Boss", "Dolce Vita"]);
+  assert.deepEqual(catalogue.products.map((product) => product.name.en), ["Oriental Oud", "Oud Noor", "Rose Milk", "Sage Reserve", "Golden Reverie"]);
   assert.equal(catalogue.products.reduce((sum, product) => sum + product.variants.length, 0), 10);
-  assert.ok(catalogue.products.every((product) => product.variants.every((variant) => variant.priceBdt === 399)));
-  assert.deepEqual(catalogue.combos.map((combo) => [combo.id, combo.priceBdt]), [["oud-duo", 749], ["rose-oud", 749], ["pick-2", 749], ["pick-3", 1049], ["all-5", 1649]]);
+  assert.ok(catalogue.products.every((product) => product.variants.every((variant) => variant.priceBdt === (variant.sizeMl === 6 ? 449 : 549))));
+  assert.deepEqual(catalogue.combos.map((combo) => [combo.id, combo.priceBdt]), [["oud-duo", 870], ["rose-oud", 870], ["pick-2", 870], ["pick-3", 1290], ["all-5", 2130]]);
 });
 
 test("Pages catalogue API returns up to 100 active products and related data", async () => {

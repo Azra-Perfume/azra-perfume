@@ -17,7 +17,7 @@ class MemoryD1 {
         const [productId, sizeMl] = values;
         const valid = ["oriental-oud", "oud-noor", "sold-out", "inactive-product"].includes(productId) && [6, 10].includes(sizeMl);
         if (!valid) return null;
-        return { name_en: productId, active: productId === "inactive-product" ? 0 : 1, price_bdt: 399, in_stock: productId === "sold-out" ? 0 : 1 };
+        return { name_en: productId, active: productId === "inactive-product" ? 0 : 1, price_bdt: sizeMl === 6 ? 449 : 549, in_stock: productId === "sold-out" ? 0 : 1 };
       }
       return null;
     };
@@ -56,16 +56,31 @@ test("order API recalculates prices and saves order, items, and initial status",
   const key = "b8e6f9bb-6ce1-4e03-9d7a-1e18e78c8811";
   const response = await onRequestPost({ request: makeRequest(key, {
     customer: { name: "Customer", phone: "01712345678", address: "Road 1, Dhaka", area: "Dhaka", note: "Call first" },
-    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 2 }],
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 2, unitPrice: 1, priceBdt: 1 }],
   }), env: testEnv(db) });
   const result = await response.json();
   assert.equal(response.status, 201);
-  assert.equal(result.subtotal, 798);
+  assert.equal(result.subtotal, 898);
   assert.equal(result.delivery, 60);
-  assert.equal(result.total, 858);
+  assert.equal(result.total, 958);
   assert.equal(db.orders.size, 1);
   assert.equal(db.items.length, 1);
   assert.equal(db.history.length, 1);
+});
+
+test("fixed combo uses mixed selected variant prices, ignores client prices and records selected sizes", async () => {
+  const db = new MemoryD1();
+  const response = await onRequestPost({ request: makeRequest(crypto.randomUUID(), {
+    customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
+    lines: [{ type: "combo", comboId: "oud-duo", quantity: 1, priceBdt: 1, items: [
+      { productId: "oriental-oud", sizeMl: 6, priceBdt: 1 }, { productId: "oud-noor", sizeMl: 10, priceBdt: 1 },
+    ] }],
+  }), env: testEnv(db) });
+  const result = await response.json();
+  assert.equal(response.status, 201);
+  assert.equal(result.subtotal, 970);
+  assert.equal(db.items[0][6], 970);
+  assert.equal(db.items[0][7], JSON.stringify([{ productId: "oriental-oud", sizeMl: 6 }, { productId: "oud-noor", sizeMl: 10 }]));
 });
 
 test("idempotent retry returns the original order without inserting another", async () => {
