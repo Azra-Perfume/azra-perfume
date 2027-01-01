@@ -43,6 +43,6 @@ test("Access validation checks RSA signature, issuer, audience, and expiry", asy
 });
 
 test("Pages routes invoke Functions only for API and cached product photo paths", () => {
-  assert.deepEqual(routes, { version: 1, include: ["/api/*", "/images/*"], exclude: [] });
+  assert.deepEqual(routes, { version: 1, include: ["/api/*"], exclude: [] });
   assert.ok(!routes.include.includes("/*"));
 });

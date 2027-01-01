@@ -2,7 +2,7 @@
 
 ## Stack
 - Static storefront: HTML, CSS, vanilla JavaScript.
-- Cloudflare Pages Functions, D1, private R2, Access, Turnstile.
+- Cloudflare Pages Functions and D1, Access, Turnstile; static WebP product photos only.
 - React + Vite only for checkout and admin.
 - Cloudflare free plans only; no deploy or DNS changes without owner approval.
 
@@ -20,10 +20,11 @@
 - `functions/` — Pages Functions and API routes.
 - `migrations/` — D1 schema and seed migrations.
 - `checkout/`, `admin/` — Vite React applications.
-- `workers/backup` — scheduled D1 and R2 backup worker.
+- `assets/products` — committed static WebP product photos.
 
 ## Rules
 - Preserve the Stitch look and both mobile/desktop experiences.
+- Never add R2 or paid services; use manual D1 exports documented in `BACKUP_SETUP.md`.
 - Search with `rg` before reading; read only relevant lines.
 - Never print whole HTML, images, lockfiles, minified files, or build output.
 - Keep output quiet; send long logs to files and show errors or last 20 lines.

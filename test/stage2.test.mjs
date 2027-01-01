@@ -22,7 +22,7 @@ test("Pages catalogue API returns up to 100 active products and related data", a
   const queries = {
     "FROM products": manyProducts.slice(0, 100),
     "FROM variants": variants,
-    "FROM product_images": [{ id: "photo", product_id: "product-0", variant_id: "product-0-6", r2_key: "photo.webp", local_path: "/photo.webp", label_en: "Photo", label_bn: "ছবি" }],
+    "FROM product_images": [{ id: "photo", product_id: "product-0", variant_id: "product-0-6", local_path: "/photo.webp", label_en: "Photo", label_bn: "ছবি" }],
     "FROM combos WHERE": [{ id: "pick-2", name_en: "Pick Any 2", name_bn: "যেকোনো ২টি", price_bdt: 749, pick_count: 2 }],
     "FROM combo_products": [],
     "FROM settings": [{ key: "whatsapp_number", value: '"8801325996717"' }, { key: "delivery_charge", value: "null" }],
@@ -40,6 +40,7 @@ test("Pages catalogue API returns up to 100 active products and related data", a
   assert.equal(body.combos[0].pickCount, 2);
   assert.equal(body.settings.deliveryCharge, null);
   assert.equal(body.settings.whatsappNumber, "8801325996717");
+  assert.equal(body.products[0].images[0].src, "/photo.webp");
   assert.match(response.headers.get("cache-control"), /s-maxage=300/);
 });
 
@@ -50,5 +51,5 @@ test("the storefront renders catalogue items into the original desktop card temp
   assert.match(generatedScript, /products\.forEach\(\(product, index\)/);
   assert.match(generatedScript, /renderMobileProducts\(\)/);
   assert.match(generatedScript, /fetch\("\/api\/catalog"/);
-  assert.deepEqual(routes, { version: 1, include: ["/api/*", "/images/*"], exclude: [] });
+  assert.deepEqual(routes, { version: 1, include: ["/api/*"], exclude: [] });
 });

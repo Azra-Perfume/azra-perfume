@@ -9,7 +9,7 @@ export async function onRequestGet({ env }) {
   const [productResult, variantResult, imageResult, comboResult, comboProductResult, settingResult] = await Promise.all([
     env.DB.prepare("SELECT id,name_en,name_bn,description_en,description_bn,colour,sort_order FROM products WHERE active=1 ORDER BY sort_order,id LIMIT 100").all(),
     env.DB.prepare("SELECT id,product_id,size_ml,price_bdt,in_stock FROM variants ORDER BY product_id,size_ml").all(),
-    env.DB.prepare("SELECT id,product_id,variant_id,r2_key,local_path,label_en,label_bn,sort_order FROM product_images ORDER BY product_id,sort_order,id").all(),
+    env.DB.prepare("SELECT id,product_id,variant_id,local_path,label_en,label_bn,sort_order FROM product_images ORDER BY product_id,sort_order,id").all(),
     env.DB.prepare("SELECT id,name_en,name_bn,price_bdt,pick_count,sort_order FROM combos WHERE active=1 ORDER BY sort_order,id").all(),
     env.DB.prepare("SELECT cp.combo_id,cp.product_id FROM combo_products cp JOIN combos c ON c.id=cp.combo_id WHERE c.active=1 AND cp.active=1 ORDER BY cp.combo_id,cp.sort_order").all(),
     env.DB.prepare("SELECT key,value FROM settings WHERE key IN ('whatsapp_number','show_whatsapp_button','delivery_charge','delivery_charges','delivery_areas')").all(),
@@ -26,15 +26,10 @@ export async function onRequestGet({ env }) {
   for (const row of rows(imageResult)) {
     const list = imagesByProduct.get(row.product_id) ?? [];
     list.push({ id: row.id, variantId: row.variant_id, variantSizeMl: variantSize.get(row.variant_id) ?? null,
-      r2Key: row.r2_key, localPath: row.local_path, label: { en: row.label_en, bn: row.label_bn } });
+      src: row.local_path, localPath: row.local_path, label: { en: row.label_en, bn: row.label_bn } });
     imagesByProduct.set(row.product_id, list);
   }
   const settings = Object.fromEntries(rows(settingResult).map((row) => [row.key, parseSetting(row.value, null)]));
-  if (env.PRODUCT_PHOTOS) {
-    await Promise.all([...imagesByProduct.values()].flatMap((images) => images.map(async (image) => {
-      if (await env.PRODUCT_PHOTOS.head(image.r2Key)) image.src = `/images/${image.r2Key}`;
-    })));
-  }
   const comboProducts = new Map();
   for (const row of rows(comboProductResult)) {
     const ids = comboProducts.get(row.combo_id) ?? [];

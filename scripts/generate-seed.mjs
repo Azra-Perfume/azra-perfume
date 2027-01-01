@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 const catalog = JSON.parse(await readFile("data/catalog.json", "utf8"));
 const quote = (value) => `'${String(value).replaceAll("'", "''")}'`;
@@ -17,8 +17,8 @@ for (const product of catalog.products) {
     ].map(sql).join(",")});`);
   }
   for (const image of product.images) {
-    statements.push(`INSERT INTO product_images (id,product_id,variant_id,r2_key,local_path,label_en,label_bn,sort_order) VALUES (${[
-      image.id, product.id, image.variantId ?? null, image.r2Key, image.localPath, image.label.en, image.label.bn, image.order,
+    statements.push(`INSERT INTO product_images (id,product_id,variant_id,local_path,label_en,label_bn,sort_order) VALUES (${[
+      image.id, product.id, image.variantId ?? null, image.localPath, image.label.en, image.label.bn, image.order,
     ].map(sql).join(",")});`);
   }
 }
@@ -41,5 +41,5 @@ for (const [key, value] of Object.entries({
   statements.push(`INSERT INTO settings (key,value) VALUES (${quote(key)},${quote(JSON.stringify(value))});`);
 }
 statements.push("");
-await mkdir("migrations", { recursive: true });
-await writeFile("migrations/0002_seed_catalog.sql", statements.join("\n"));
+const outputPath = process.argv[2] ?? "data/catalog-seed.generated.sql";
+await writeFile(outputPath, statements.join("\n"));

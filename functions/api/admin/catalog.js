@@ -22,7 +22,7 @@ async function readCatalogue(db) {
     description: { en: row.description_en, bn: row.description_bn }, colour: row.colour, active: Boolean(row.active), sortOrder: row.sort_order, variants: [], images: [] });
   for (const row of variants.results ?? []) productsById.get(row.product_id)?.variants.push({ id: row.id, sizeMl: row.size_ml, priceBdt: row.price_bdt, inStock: Boolean(row.in_stock) });
   for (const row of images.results ?? []) productsById.get(row.product_id)?.images.push({ id: row.id, variantId: row.variant_id,
-    variantSizeMl: variantsById.get(row.variant_id)?.size_ml ?? null, r2Key: row.r2_key, localPath: row.local_path,
+    variantSizeMl: variantsById.get(row.variant_id)?.size_ml ?? null, localPath: row.local_path,
     label: { en: row.label_en, bn: row.label_bn }, order: row.sort_order });
   const idsByCombo = new Map();
   for (const row of comboProducts.results ?? []) {

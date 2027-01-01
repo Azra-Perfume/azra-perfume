@@ -21,21 +21,21 @@ Useful commands:
 - `npm run css` — compile Tailwind at build time.
 - `npm run build` — produce storefront, checkout, and admin files under `dist/`.
 - `npm test` — run automated tests.
-- `npm run db:seed` — regenerate the catalogue seed migration from `data/catalog.json`.
+- `npm run db:seed` — write a fresh catalogue seed SQL file to `data/catalog-seed.generated.sql` without changing applied migrations.
 - `npm run db:migrate:local` — apply unapplied migrations to local D1.
 
 ## Project map
 
 - `stitch/desktop/`, `stitch/mobile/` — approved layouts, interactions, and screen images.
 - `data/catalog.json` — source catalogue for the initial D1 seed.
-- `functions/` — public catalogue, orders, protected admin APIs, and cached product-photo route.
+- `functions/` — public catalogue, orders, and protected admin APIs.
+- `assets/products/` — committed WebP product photos served as static Pages assets.
 - `migrations/` — D1 schema, seed, and incremental changes.
 - `checkout/`, `admin/` — React/Vite applications.
-- `workers/backup/` — separate scheduled backup Workflow.
 - `OWNER_GUIDE.md`, `BACKUP_SETUP.md` — owner and backup instructions.
 
 ## Cloudflare setup
 
-`wrangler.jsonc` contains placeholder preview/production database and photo-bucket identifiers. Replace them only after the owner provides Cloudflare access and chooses the account. Keep D1 and R2 private. Store `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `TURNSTILE_SECRET`, and `RATE_LIMIT_SECRET` in Cloudflare settings; set the public `VITE_TURNSTILE_SITE_KEY` as a build variable. The backup Worker also needs `ACCOUNT_ID`, `DATABASE_ID`, `D1_REST_API_TOKEN`, and its private bucket bindings.
+`wrangler.jsonc` keeps local, preview, and production D1 configuration separate. Product photos are static WebP files in `assets/products/`; no object-storage binding or photo upload service is used. Store `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `TURNSTILE_SECRET`, and `RATE_LIMIT_SECRET` in Cloudflare settings; set the public `VITE_TURNSTILE_SITE_KEY` as a build variable. For manual D1 export and restore, follow `BACKUP_SETUP.md`.
 
 No deployment, DNS change, account resource creation, or paid upgrade has been performed. Do not merge `premium` into `main` or go live until the owner approves.
