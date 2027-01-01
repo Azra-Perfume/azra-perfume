@@ -10,6 +10,7 @@ const staticResources = [
   "assets/favicon.svg",
   "data/catalog.json",
   "_routes.json",
+  "sitemap.xml",
 ];
 
 function copyRuntimeAssets() {
