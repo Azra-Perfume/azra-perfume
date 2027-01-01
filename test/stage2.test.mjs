@@ -25,7 +25,8 @@ test("Pages catalogue API returns up to 100 active products and related data", a
     "FROM product_images": [{ id: "photo", product_id: "product-0", variant_id: "product-0-6", local_path: "/photo.webp", label_en: "Photo", label_bn: "ছবি" }],
     "FROM combos WHERE": [{ id: "pick-2", name_en: "Pick Any 2", name_bn: "যেকোনো ২টি", price_bdt: 749, pick_count: 2 }],
     "FROM combo_products": [],
-    "FROM settings": [{ key: "whatsapp_number", value: '"8801325996717"' }, { key: "delivery_charge", value: "null" }],
+    "FROM settings": [{ key: "whatsapp_number", value: '"01712345678"' }, { key: "show_whatsapp_button", value: "false" },
+      { key: "delivery_charge", value: "null" }, { key: "delivery_charges", value: '{"Dhaka":60}' }],
   };
   const db = { prepare(query) { return { async all() {
     const key = Object.keys(queries).find((candidate) => query.includes(candidate));
@@ -39,9 +40,18 @@ test("Pages catalogue API returns up to 100 active products and related data", a
   assert.equal(body.products[0].images[0].variantSizeMl, 6);
   assert.equal(body.combos[0].pickCount, 2);
   assert.equal(body.settings.deliveryCharge, null);
-  assert.equal(body.settings.whatsappNumber, "8801325996717");
+  assert.equal(body.settings.whatsappNumber, "8801712345678");
+  assert.equal(body.settings.showWhatsAppButton, false);
+  assert.deepEqual(body.settings.deliveryCharges, { Dhaka: 60 });
   assert.equal(body.products[0].images[0].src, "/photo.webp");
-  assert.match(response.headers.get("cache-control"), /s-maxage=300/);
+  assert.match(response.headers.get("cache-control"), /s-maxage=30/);
+});
+
+test("catalogue defaults WhatsApp settings only when the settings are absent", async () => {
+  const DB = { prepare: () => ({ all: async () => ({ results: [] }) }) };
+  const body = await (await onRequestGet({ env: { DB } })).json();
+  assert.equal(body.settings.whatsappNumber, "8801325996717");
+  assert.equal(body.settings.showWhatsAppButton, true);
 });
 
 test("the storefront renders catalogue items into the original desktop card templates", () => {

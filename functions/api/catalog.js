@@ -1,3 +1,5 @@
+import { normalizeBangladeshWhatsAppNumber } from "../lib/validation.js";
+
 function parseSetting(value, fallback) {
   if (value === undefined) return fallback;
   try { return JSON.parse(value); } catch { return fallback; }
@@ -43,8 +45,8 @@ export async function onRequestGet({ env }) {
       variants: variantsByProduct.get(row.id) ?? [], images: imagesByProduct.get(row.id) ?? [] })),
     combos: rows(comboResult).map((row) => ({ id: row.id, name: { en: row.name_en, bn: row.name_bn },
       priceBdt: row.price_bdt, ...(row.pick_count ? { pickCount: row.pick_count } : { productIds: comboProducts.get(row.id) ?? [] }) })),
-    settings: { whatsappNumber: settings.whatsapp_number ?? "8801325996717", showWhatsAppButton: settings.show_whatsapp_button ?? true,
+    settings: { whatsappNumber: normalizeBangladeshWhatsAppNumber(settings.whatsapp_number) ?? "8801325996717", showWhatsAppButton: settings.show_whatsapp_button ?? true,
       deliveryCharge: settings.delivery_charge, deliveryCharges: settings.delivery_charges ?? {},
       deliveryAreas: Object.keys(settings.delivery_charges ?? {}).length ? Object.keys(settings.delivery_charges) : settings.delivery_areas ?? [] },
-  }, { headers: { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Content-Type-Options": "nosniff" } });
+  }, { headers: { "Cache-Control": "public, max-age=0, s-maxage=30, must-revalidate", "X-Content-Type-Options": "nosniff" } });
 }

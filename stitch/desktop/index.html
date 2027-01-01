@@ -1002,7 +1002,6 @@
 </div>
 </dialog>
 <script>
-      const WHATSAPP_NUMBER = "8801325996717";
       let currentLang = "en";
       let currentQvIndex = 0;
       let qvThumbIndex = 0;
@@ -1333,6 +1332,8 @@
       }
 
       function orderWhatsApp(itemText) {
+        const whatsappNumber = canonicalCatalogue?.settings?.whatsappNumber;
+        if (!whatsappNumber || canonicalCatalogue?.settings?.showWhatsAppButton === false) return;
         const payload = inferOrderPayload(itemText);
         const lines = [currentLang === "en" ? "Hello AZRA, I would like to order:" : "হ্যালো AZRA, আমি অর্ডার করতে চাই:"];
         if (payload?.kind === "product") {
@@ -1359,8 +1360,13 @@
           lines.push(itemText);
         }
         lines.push(currentLang === "en" ? "Delivery is charged separately. Please review this message and press Send. AZRA will confirm availability and delivery details." : "ডেলিভারি চার্জ আলাদা। বার্তাটি দেখে Send চাপুন। প্রাপ্যতা ও ডেলিভারির তথ্য AZRA নিশ্চিত করবে।");
-        const url = `https://wa.me/${canonicalCatalogue?.whatsappNumber || WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function applyWhatsAppVisibility() {
+        const visible = canonicalCatalogue?.settings?.showWhatsAppButton !== false;
+        document.querySelectorAll('button[onclick*="orderWhatsApp"]').forEach((button) => { button.hidden = !visible; });
       }
 
       function openQuickView(index) {
@@ -1682,6 +1688,7 @@
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
+        applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
       initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));

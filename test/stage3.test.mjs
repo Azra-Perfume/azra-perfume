@@ -4,14 +4,14 @@ import { onRequestPost } from "../functions/api/orders.js";
 import { createCartStore } from "../scripts/cart-store.js";
 
 class MemoryD1 {
-  constructor() { this.orders = new Map(); this.items = []; this.history = []; this.rateLimits = new Map(); }
+  constructor(deliveryCharges = { Dhaka: 60 }) { this.orders = new Map(); this.items = []; this.history = []; this.rateLimits = new Map(); this.deliveryCharges = deliveryCharges; }
   prepare(query) {
     const statement = { query, values: [], bind(...values) { statement.values = values; return statement; } };
     statement.first = async () => {
       const values = statement.values;
       if (query.includes("FROM orders")) return this.orders.get(values[0]) ?? null;
       if (query.includes("FROM order_rate_limits")) return { requests: this.rateLimits.get(`${values[0]}:${values[1]}`) ?? 0 };
-      if (query.includes("FROM settings")) return { value: '{"Dhaka":60}' };
+      if (query.includes("FROM settings")) return { value: JSON.stringify(this.deliveryCharges) };
       if (query.includes("FROM combos")) return values[0] === "oud-duo" ? { id: "oud-duo", name_en: "Oud Duo", price_bdt: 749, pick_count: null } : null;
       if (query.includes("FROM products")) {
         const [productId, sizeMl] = values;
@@ -81,6 +81,7 @@ test("idempotent retry returns the original order without inserting another", as
   assert.equal(retryBody.total, firstBody.total);
   assert.equal(db.orders.size, 1);
   assert.equal(db.items.length, 1);
+  assert.equal([...db.rateLimits.values()].reduce((sum, value) => sum + value, 0), 1);
 });
 
 test("invalid mobile numbers and unavailable products are rejected", async () => {
@@ -112,6 +113,55 @@ test("optional order note accepts omitted, empty, and normal strings but rejects
     if (expectedStatus === 201) assert.equal(db.orders.size, 1);
     else assert.equal(db.orders.size, 0);
   }
+});
+
+test("delivery areas accept Bangladesh names and reject empty, overlong, injected, or control input", async () => {
+  const areas = ["Mirpur-10", "Sector 7", "Uttara, Dhaka", "ধানমন্ডি", "Ward 5/2"];
+  const base = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "" },
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 1 }] };
+  for (const area of areas) {
+    const db = new MemoryD1({});
+    const response = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...base, customer: { ...base.customer, area } }), env: testEnv(db) });
+    assert.equal(response.status, 201, area);
+  }
+  for (const area of ["", "x".repeat(81), "<script>alert(1)</script>", "Dhaka\u0001"] ) {
+    const db = new MemoryD1({});
+    const response = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...base, customer: { ...base.customer, area } }), env: testEnv(db) });
+    assert.equal(response.status, 400, JSON.stringify(area));
+    assert.equal([...db.rateLimits.values()].reduce((sum, value) => sum + value, 0), 0);
+  }
+  const configured = new MemoryD1({ Dhaka: 60 });
+  const typo = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...base, customer: { ...base.customer, area: "Dhakaa" } }), env: testEnv(configured) });
+  assert.equal(typo.status, 400);
+  assert.equal([...configured.rateLimits.values()].reduce((sum, value) => sum + value, 0), 0);
+});
+
+test("validation and failed Turnstile do not consume order allowance; valid retries remain limited", async () => {
+  const db = new MemoryD1();
+  const env = testEnv(db);
+  const validBody = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 1 }] };
+  const invalid = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...validBody, customer: { ...validBody.customer, phone: "02123456789" } }), env });
+  assert.equal(invalid.status, 400);
+  const missing = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...validBody, customer: { ...validBody.customer, name: "" } }), env });
+  assert.equal(missing.status, 400);
+  const unavailable = await onRequestPost({ request: makeRequest(crypto.randomUUID(), { ...validBody, lines: [{ ...validBody.lines[0], productId: "missing" }] }), env });
+  assert.equal(unavailable.status, 400);
+  assert.equal([...db.rateLimits.values()].reduce((sum, value) => sum + value, 0), 0);
+  const oldFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => Response.json({ success: false });
+    const failedChallenge = await onRequestPost({ request: makeRequest(crypto.randomUUID(), validBody), env });
+    assert.equal(failedChallenge.status, 403);
+  } finally { globalThis.fetch = oldFetch; }
+  assert.equal([...db.rateLimits.values()].reduce((sum, value) => sum + value, 0), 0);
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const accepted = await onRequestPost({ request: makeRequest(crypto.randomUUID(), validBody), env });
+    assert.equal(accepted.status, 201);
+  }
+  const blocked = await onRequestPost({ request: makeRequest(crypto.randomUUID(), validBody), env });
+  assert.equal(blocked.status, 429);
+  assert.equal([...db.rateLimits.values()].reduce((sum, value) => sum + value, 0), 6);
 });
 
 test("device cart stores single products and combos, updates sizes, and removes lines", () => {

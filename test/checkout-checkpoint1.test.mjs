@@ -36,7 +36,7 @@ test("checkout has a safe loading view before catalogue resolution and a retryab
   const catalogue = await loadCatalogue(async () => { calls += 1; return Response.json({ settings: {}, products: [], combos: [] }); });
   assert.equal(calls, 2);
   assert.equal(catalogueView(catalogue, "ready"), "ready");
-  assert.match(checkoutSource, /catalogue && catalogue\.settings\?\.showWhatsAppButton/);
+  assert.match(checkoutSource, /catalogue\?\.settings\?\.showWhatsAppButton/);
   assert.match(checkoutSource, /setCatalogueAttempt\(\(attempt\) => attempt \+ 1\)/);
 });
 

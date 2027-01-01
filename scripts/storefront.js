@@ -20,7 +20,6 @@ window.azraLanguage = document.documentElement.lang || "en";
 function mountDesktop(root) {
   const document = createScopedDocument(root, "");
 
-      const WHATSAPP_NUMBER = "8801325996717";
       let currentLang = "en";
       let currentQvIndex = 0;
       let qvThumbIndex = 0;
@@ -352,6 +351,8 @@ function mountDesktop(root) {
       }
 
       function orderWhatsApp(itemText) {
+        const whatsappNumber = canonicalCatalogue?.settings?.whatsappNumber;
+        if (!whatsappNumber || canonicalCatalogue?.settings?.showWhatsAppButton === false) return;
         const payload = inferOrderPayload(itemText);
         const lines = [currentLang === "en" ? "Hello AZRA, I would like to order:" : "হ্যালো AZRA, আমি অর্ডার করতে চাই:"];
         if (payload?.kind === "product") {
@@ -378,8 +379,13 @@ function mountDesktop(root) {
           lines.push(itemText);
         }
         lines.push(currentLang === "en" ? "Delivery is charged separately. Please review this message and press Send. AZRA will confirm availability and delivery details." : "ডেলিভারি চার্জ আলাদা। বার্তাটি দেখে Send চাপুন। প্রাপ্যতা ও ডেলিভারির তথ্য AZRA নিশ্চিত করবে।");
-        const url = `https://wa.me/${canonicalCatalogue?.whatsappNumber || WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function applyWhatsAppVisibility() {
+        const visible = canonicalCatalogue?.settings?.showWhatsAppButton !== false;
+        document.querySelectorAll('button[onclick*="orderWhatsApp"]').forEach((button) => { button.hidden = !visible; });
       }
 
       function openQuickView(index) {
@@ -701,9 +707,10 @@ function mountDesktop(root) {
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
+        applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, closeQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, closeQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountDesktop(document.querySelector("#azra-desktop-layout"));
@@ -711,7 +718,6 @@ mountDesktop(document.querySelector("#azra-desktop-layout"));
 function mountMobile(root) {
   const document = createScopedDocument(root, "mobile-");
 
-      const WHATSAPP_NUMBER = "8801325996717";
       let currentLang = "en";
       let currentQvIndex = 0;
       let qvThumbIndex = 0;
@@ -964,6 +970,8 @@ function mountMobile(root) {
       }
 
       function orderWhatsApp(itemText) {
+        const whatsappNumber = canonicalCatalogue?.settings?.whatsappNumber;
+        if (!whatsappNumber || canonicalCatalogue?.settings?.showWhatsAppButton === false) return;
         const payload = inferOrderPayload(itemText);
         const lines = [currentLang === "en" ? "Hello AZRA, I would like to order:" : "হ্যালো AZRA, আমি অর্ডার করতে চাই:"];
         if (payload?.kind === "product") {
@@ -990,8 +998,13 @@ function mountMobile(root) {
           lines.push(itemText);
         }
         lines.push(currentLang === "en" ? "Delivery is charged separately. Please review this message and press Send. AZRA will confirm availability and delivery details." : "ডেলিভারি চার্জ আলাদা। বার্তাটি দেখে Send চাপুন। প্রাপ্যতা ও ডেলিভারির তথ্য AZRA নিশ্চিত করবে।");
-        const url = `https://wa.me/${canonicalCatalogue?.whatsappNumber || WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function applyWhatsAppVisibility() {
+        const visible = canonicalCatalogue?.settings?.showWhatsAppButton !== false;
+        document.querySelectorAll('button[onclick*="orderWhatsApp"]').forEach((button) => { button.hidden = !visible; });
       }
 
       function openQuickView(index) {
@@ -1279,9 +1292,10 @@ function mountMobile(root) {
         if (typeof renderDesktopProducts === "function") renderDesktopProducts();
         if (typeof renderMobileProducts === "function") renderMobileProducts();
         renderComboBuilder();
+        applyWhatsAppVisibility();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, applyWhatsAppVisibility, openQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountMobile(document.querySelector("#azra-mobile-layout"));

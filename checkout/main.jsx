@@ -117,7 +117,7 @@ export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "lo
     {order ? <section className="checkout-success"><p className="order-number">{t.order} {order.orderNumber}</p><p>{t.status}</p>
       <p>{t.subtotal}: {money(order.subtotal)}</p><p>{t.delivery}: {order.delivery === null ? t.deliveryUnknown : money(order.delivery)}</p>
       {order.total !== null && <strong>{t.total}: {money(order.total)}</strong>}
-      {catalogue && catalogue.settings?.showWhatsAppButton !== false && <a className="checkout-primary" href={`https://wa.me/${catalogue.settings.whatsappNumber || "8801325996717"}?text=${encodeURIComponent(`${t.order} ${order.orderNumber}`)}`}>{t.whatsapp}</a>}
+      {catalogue?.settings?.showWhatsAppButton !== false && catalogue?.settings?.whatsappNumber && <a className="checkout-primary" href={`https://wa.me/${catalogue.settings.whatsappNumber}?text=${encodeURIComponent(`${t.order} ${order.orderNumber}`)}`}>{t.whatsapp}</a>}
     </section> : <div className="checkout-grid">
       <section className="checkout-panel"><p className="checkout-kicker">AZRA · FRAGRANCE EDITIONS</p><h2>{t.title}</h2>
         {!items.length ? <p>{t.empty}</p> : priced.map((item, index) => <article className="cart-line" key={`${item.type}-${item.productId || item.comboId}-${index}`}>
@@ -142,7 +142,7 @@ export function Checkout({ initialCatalogue = null, initialCatalogueStatus = "lo
         <p className="privacy-note">{t.privacy}</p>
         <p className="checkout-cod">{t.cod} · {t.deliveryNote}</p>
         <button className="checkout-primary" disabled={busy || !items.length || !catalogue}>{busy ? t.placing : t.place}</button>
-        {catalogue && catalogue.settings?.showWhatsAppButton !== false && <a className="checkout-secondary" href={`https://wa.me/${catalogue.settings?.whatsappNumber || "8801325996717"}?text=${encodeURIComponent(priced.map((item) => `${item.label}${item.type === "product" ? ` ${item.sizeMl}ml` : ""} x${item.quantity}`).join("; "))}`} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
+        {catalogue?.settings?.showWhatsAppButton !== false && catalogue?.settings?.whatsappNumber && <a className="checkout-secondary" href={`https://wa.me/${catalogue.settings.whatsappNumber}?text=${encodeURIComponent(priced.map((item) => `${item.label}${item.type === "product" ? ` ${item.sizeMl}ml` : ""} x${item.quantity}`).join("; "))}`} target="_blank" rel="noreferrer">{t.whatsapp}</a>}
       </form>
     </div>}
     </>}

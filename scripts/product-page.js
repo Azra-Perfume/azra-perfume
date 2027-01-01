@@ -1,6 +1,5 @@
 import { cart } from "./cart-store.js";
 
-const whatsappNumber = "8801325996717";
 const translations = {
   "Shop": "দোকান", "Combos": "কম্বো", "About": "আমাদের সম্পর্কে", "Collection": "সংগ্রহ",
   "Visual Study": "ছবির গ্যালারি", "Five studio and natural-light perspectives.": "স্টুডিও ও প্রাকৃতিক আলোয় পাঁচটি ছবি।",
@@ -200,6 +199,8 @@ function orderNow(root) {
 }
 
 function openWhatsApp(text) {
+  const whatsappNumber = catalogue?.settings?.whatsappNumber;
+  if (!whatsappNumber || catalogue.settings.showWhatsAppButton === false) return;
   window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 }
 
@@ -223,6 +224,7 @@ function wirePage() {
     if (!size) { showOrderError(button.closest(".azra-product-layout")); return; }
     openWhatsApp(`AZRA order request: ${product.name.en}, ${size}ml, quantity ${quantity}. Tk ${productVariant(size)?.priceBdt || 0} each. Delivery charge confirmed by phone.`);
   }));
+  if (catalogue.settings?.showWhatsAppButton === false) document.querySelectorAll("[data-whatsapp-product]").forEach((button) => { button.hidden = true; });
   document.querySelectorAll("[data-language-toggle]").forEach((button) => button.addEventListener("click", () => { language = language === "en" ? "bn" : "en"; updateLanguage(); renderDelivery(); }));
   document.querySelectorAll("[data-related-product]").forEach((anchor) => {
     const linked = catalogue.products.find((row) => row.id === anchor.dataset.relatedProduct);

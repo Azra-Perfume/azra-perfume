@@ -1,5 +1,6 @@
 import { consumeOrderLimit, verifyTurnstile } from "../lib/rate-limit.js";
 import { readLimitedJson } from "../lib/request.js";
+import { normalizeDeliveryArea } from "../lib/validation.js";
 
 const phonePattern = /^01[3-9]\d{8}$/;
 
@@ -81,20 +82,17 @@ export async function onRequestPost({ request, env }) {
 
   const body = await readLimitedJson(request, 32768);
   if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ error: "invalid_request" }, { status: 400 });
-  const rate = await consumeOrderLimit(request, env);
-  if (rate.unavailable) return Response.json({ error: "order_protection_unavailable" }, { status: 503 });
-  if (!rate.allowed) return Response.json({ error: "rate_limited" }, { status: 429, headers: { "Retry-After": String(rate.retryAfter), "Cache-Control": "no-store" } });
   if (!env.TURNSTILE_SECRET) return Response.json({ error: "checkout_protection_unavailable" }, { status: 503 });
   if (!await verifyTurnstile(body.turnstileToken, env.TURNSTILE_SECRET)) return Response.json({ error: "challenge_failed" }, { status: 403 });
   const customerName = text(body.customer?.name, 120);
   const phone = text(body.customer?.phone, 11);
   const address = text(body.customer?.address, 500);
-  const area = text(body.customer?.area, 80);
+  const area = normalizeDeliveryArea(text(body.customer?.area, 80));
   const note = text(body.customer?.note, 500, false);
   if (!customerName || !phone || !phonePattern.test(phone) || !address || !area || note === null) {
     return Response.json({ error: "invalid_customer_details" }, { status: 400 });
   }
-  if (!/^[\p{L}\p{M} .'-]{2,80}$/u.test(area)) return Response.json({ error: "invalid_area" }, { status: 400 });
+  if (!area) return Response.json({ error: "invalid_area" }, { status: 400 });
 
   const result = await priceLines(env.DB, body.lines);
   if (!result) return Response.json({ error: "items_unavailable" }, { status: 400 });
@@ -106,6 +104,9 @@ export async function onRequestPost({ request, env }) {
   }
   let delivery = deliveryCharges && typeof deliveryCharges === "object" ? deliveryCharges[area] : null;
   if (!Number.isInteger(delivery) || delivery < 0) delivery = null;
+  const rate = await consumeOrderLimit(request, env);
+  if (rate.unavailable) return Response.json({ error: "order_protection_unavailable" }, { status: 503 });
+  if (!rate.allowed) return Response.json({ error: "rate_limited" }, { status: 429, headers: { "Retry-After": String(rate.retryAfter), "Cache-Control": "no-store" } });
   const order = { id: orderId(), number: orderNumber(), createdAt: new Date().toISOString(), customerName, phone,
     address, area, note, subtotal: result.subtotal, delivery, total: delivery === null ? null : result.subtotal + delivery };
   const statements = [
