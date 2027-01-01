@@ -32,5 +32,11 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     assetsInlineLimit: 0,
+    rollupOptions: {
+      input: {
+        storefront: resolve("index.html"),
+        checkout: resolve("checkout/index.html"),
+      },
+    },
   },
 });

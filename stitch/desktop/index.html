@@ -317,6 +317,7 @@
 <a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_shop" href="#collection">Shop</a>
 <a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_combos" href="#combos">Combos</a>
 <a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_about" href="#about">About</a>
+<a class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface" href="/checkout/"><span data-i18n="cart_link">Cart</span> · <span data-cart-count>0</span></a>
 <button aria-label="Switch language between English and Bangla" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" id="lang-toggle" type="button">
 <span data-design-text-token="label-md" id="lang-toggle-label">বাংলা</span>
 </button>
@@ -685,6 +686,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="orderWhatsApp('Oud Duo (Oriental Oud + Oud Noor) — Tk 749')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="addNamedComboToCart('oud-duo')" type="button">Add Oud Duo to cart</button>
 </footer>
 </article>
 <!-- Rose & Oud -->
@@ -715,6 +717,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="orderWhatsApp('Rose &amp; Oud (Rose Milk + Oriental Oud) — Tk 749')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="addNamedComboToCart('rose-oud')" type="button">Add Rose &amp; Oud to cart</button>
 </footer>
 </article>
 <!-- All 5 (Best Value) -->
@@ -757,6 +760,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="orderWhatsApp('All 5 Collection — Tk 1,649')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="addNamedComboToCart('all-5')" type="button">Add All 5 to cart</button>
 </footer>
 </article>
 </div>
@@ -803,6 +807,7 @@
 <button class="px-gutter-xl py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity duration-state-change" disabled="" id="combo-order-btn" onclick="orderCustomCombo()" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_custom">Order Custom Set via WhatsApp</span>
 </button>
+<button class="px-gutter-xl py-gutter-md border border-dark-outline rounded-sm font-label text-label-md disabled:opacity-40" disabled id="combo-cart-btn" onclick="addCustomComboToCart()" type="button">Add set to cart</button>
 </div>
 </div>
 </div>
@@ -983,6 +988,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" id="qv-order-btn" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_whatsapp">Order via WhatsApp</span>
 </button>
+<button class="w-full px-gutter-lg py-gutter-md border border-light-outline rounded-sm font-label text-label-lg mb-gutter-md" id="qv-cart-btn" type="button"><span data-i18n="btn_add_cart">Add to cart</span></button>
 <div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
 <button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high" onclick="stepQuickView(-1)" type="button">
 <span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_back</span>
@@ -1033,6 +1039,8 @@
           nav_shop: "Shop",
           nav_combos: "Combos",
           nav_about: "About",
+          cart_link: "Cart",
+          btn_add_cart: "Add to cart",
           hero_eyebrow: "Exhibition 01 — Five Fragrances",
           hero_title: "A quiet study in five distinct fragrances.",
           hero_sub:
@@ -1111,6 +1119,8 @@
           nav_shop: "কালেকশন",
           nav_combos: "কম্বো সেট",
           nav_about: "সম্পর্কে",
+          cart_link: "কার্ট",
+          btn_add_cart: "কার্টে যোগ করুন",
           hero_eyebrow: "প্রদর্শনী ০১ — পাঁচটি সুগন্ধি",
           hero_title: "পাঁচটি স্বতন্ত্র সুগন্ধির এক শান্ত প্রদর্শনী।",
           hero_sub:
@@ -1437,6 +1447,10 @@
           orderWhatsApp(
             `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
           );
+        document.getElementById("qv-cart-btn").onclick = () => {
+          window.azraCart.addProduct(p.id, Number(productSizes[currentQvIndex].replace(/ml/i, "")), 1);
+          closeQuickView();
+        };
       }
 
       function setComboMode(mode) {
@@ -1556,6 +1570,7 @@
         const priceEl = document.getElementById("combo-price-summary");
         const namesEl = document.getElementById("combo-selected-names");
         const orderBtn = document.getElementById("combo-order-btn");
+        const cartBtn = document.getElementById("combo-cart-btn");
 
         countEl.textContent =
           currentLang === "en"
@@ -1584,6 +1599,7 @@
         }
 
         orderBtn.disabled = selectedComboIds.length !== comboMode;
+        if (cartBtn) cartBtn.disabled = selectedComboIds.length !== comboMode;
       }
 
       function orderCustomCombo() {
@@ -1596,6 +1612,20 @@
           .join(" + ");
         const price = comboMode === 2 ? "Tk 749" : "Tk 1,049";
         orderWhatsApp(`Pick Any ${comboMode} (${names}) — ${price}`);
+      }
+
+      function addNamedComboToCart(comboId) {
+        const combo = canonicalCatalogue?.combos.find((item) => item.id === comboId);
+        if (!combo?.productIds) return;
+        window.azraCart.addCombo(comboId, combo.productIds.map((productId) => ({ productId, sizeMl: 10 })));
+      }
+
+      function addCustomComboToCart() {
+        if (selectedComboIds.length !== comboMode) return;
+        window.azraCart.addCombo(`pick-${comboMode}`, selectedComboIds.map((productId) => ({
+          productId,
+          sizeMl: Number((comboSizes[productId] || "10ml").replace(/ml/i, "")),
+        })));
       }
 
       function priceLabel(amount) {

@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { onRequestPost } from "../functions/api/orders.js";
+import { createCartStore } from "../scripts/cart-store.js";
+
+class MemoryD1 {
+  constructor() { this.orders = new Map(); this.items = []; this.history = []; }
+  prepare(query) {
+    const statement = { query, values: [], bind(...values) { statement.values = values; return statement; } };
+    statement.first = async () => {
+      const values = statement.values;
+      if (query.includes("FROM orders")) return this.orders.get(values[0]) ?? null;
+      if (query.includes("FROM settings")) return { value: "60" };
+      if (query.includes("FROM combos")) return values[0] === "oud-duo" ? { id: "oud-duo", name_en: "Oud Duo", price_bdt: 749, pick_count: null } : null;
+      if (query.includes("FROM products")) {
+        const [productId, sizeMl] = values;
+        const valid = ["oriental-oud", "oud-noor"].includes(productId) && [6, 10].includes(sizeMl);
+        return valid ? { name_en: productId, active: 1, price_bdt: 399, in_stock: 1 } : null;
+      }
+      return null;
+    };
+    statement.all = async () => ({ results: [{ product_id: "oriental-oud" }, { product_id: "oud-noor" }] });
+    return statement;
+  }
+  async batch(statements) {
+    const orderInsert = statements.find((statement) => statement.query.includes("INSERT INTO orders"));
+    const [id, order_number, created_at, customer_name, phone, address, area, note, subtotal_bdt, delivery_bdt, total_bdt, key] = orderInsert.values;
+    if (this.orders.has(key)) throw new Error("unique idempotency key");
+    this.orders.set(key, { order_number, subtotal_bdt, delivery_bdt, total_bdt, status: "new" });
+    for (const statement of statements.filter((item) => item.query.includes("INSERT INTO order_items"))) this.items.push(statement.values);
+    this.history.push({ orderId: id, status: "new", createdAt: created_at });
+    return [];
+  }
+}
+
+function makeRequest(key, body) {
+  return new Request("https://azra.test/api/orders", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": key }, body: JSON.stringify(body) });
+}
+
+test("order API recalculates prices and saves order, items, and initial status", async () => {
+  const db = new MemoryD1();
+  const key = "b8e6f9bb-6ce1-4e03-9d7a-1e18e78c8811";
+  const response = await onRequestPost({ request: makeRequest(key, {
+    customer: { name: "Customer", phone: "01712345678", address: "Road 1, Dhaka", area: "Dhaka", note: "Call first" },
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 2 }],
+  }), env: { DB: db } });
+  const result = await response.json();
+  assert.equal(response.status, 201);
+  assert.equal(result.subtotal, 798);
+  assert.equal(result.delivery, 60);
+  assert.equal(result.total, 858);
+  assert.equal(db.orders.size, 1);
+  assert.equal(db.items.length, 1);
+  assert.equal(db.history.length, 1);
+});
+
+test("idempotent retry returns the original order without inserting another", async () => {
+  const db = new MemoryD1();
+  const key = "790f9291-ef73-41a1-9b01-c942711f5109";
+  const original = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 10, quantity: 1 }] };
+  const first = await onRequestPost({ request: makeRequest(key, original), env: { DB: db } });
+  const firstBody = await first.json();
+  const changedRetry = await onRequestPost({ request: makeRequest(key, { ...original, lines: [{ ...original.lines[0], quantity: 10 }] }), env: { DB: db } });
+  const retryBody = await changedRetry.json();
+  assert.equal(retryBody.duplicate, true);
+  assert.equal(retryBody.orderNumber, firstBody.orderNumber);
+  assert.equal(retryBody.total, firstBody.total);
+  assert.equal(db.orders.size, 1);
+  assert.equal(db.items.length, 1);
+});
+
+test("invalid mobile numbers and unavailable products are rejected", async () => {
+  const db = new MemoryD1();
+  const validBody = { customer: { name: "Customer", phone: "01712345678", address: "Address", area: "Dhaka" },
+    lines: [{ type: "product", productId: "oriental-oud", sizeMl: 6, quantity: 1 }] };
+  const invalidPhone = await onRequestPost({ request: makeRequest("790f9291-ef73-41a1-9b01-c942711f5110", { ...validBody, customer: { ...validBody.customer, phone: "02123456789" } }), env: { DB: db } });
+  assert.equal(invalidPhone.status, 400);
+  const unavailable = await onRequestPost({ request: makeRequest("790f9291-ef73-41a1-9b01-c942711f5111", { ...validBody, lines: [{ ...validBody.lines[0], productId: "inactive-product" }] }), env: { DB: db } });
+  assert.equal(unavailable.status, 400);
+  assert.equal(db.orders.size, 0);
+});
+
+test("device cart stores single products and combos, updates sizes, and removes lines", () => {
+  const values = new Map();
+  const storage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  const store = createCartStore(storage);
+  store.addProduct("oriental-oud", 6);
+  store.addProduct("oriental-oud", 6);
+  store.addCombo("oud-duo", [{ productId: "oriental-oud", sizeMl: 10 }, { productId: "oud-noor", sizeMl: 6 }]);
+  store.updateComboSize(1, 1, 10);
+  assert.equal(store.getItems()[0].quantity, 2);
+  assert.equal(store.getItems()[1].items[1].sizeMl, 10);
+  store.updateQuantity(0, 0);
+  assert.equal(store.getItems().length, 1);
+  store.clear();
+  assert.deepEqual(store.getItems(), []);
+});

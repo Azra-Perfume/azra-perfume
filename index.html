@@ -119,6 +119,7 @@
 <a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_shop" href="#collection">Shop</a>
 <a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_combos" href="#combos">Combos</a>
 <a class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg" data-i18n="nav_about" href="#about">About</a>
+<a class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface" href="/checkout/"><span data-i18n="cart_link">Cart</span> · <span data-cart-count>0</span></a>
 <button aria-label="Switch language between English and Bangla" class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary" id="lang-toggle" type="button">
 <span data-design-text-token="label-md" id="lang-toggle-label">বাংলা</span>
 </button>
@@ -475,6 +476,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="window.azraDesktop.orderWhatsApp('Oud Duo (Oriental Oud + Oud Noor) — Tk 749')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="window.azraDesktop.addNamedComboToCart('oud-duo')" type="button">Add Oud Duo to cart</button>
 </footer>
 </article>
 <!-- Rose & Oud -->
@@ -505,6 +507,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="window.azraDesktop.orderWhatsApp('Rose &amp; Oud (Rose Milk + Oriental Oud) — Tk 749')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="window.azraDesktop.addNamedComboToCart('rose-oud')" type="button">Add Rose &amp; Oud to cart</button>
 </footer>
 </article>
 <!-- All 5 (Best Value) -->
@@ -547,6 +550,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" onclick="window.azraDesktop.orderWhatsApp('All 5 Collection — Tk 1,649')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="window.azraDesktop.addNamedComboToCart('all-5')" type="button">Add All 5 to cart</button>
 </footer>
 </article>
 </div>
@@ -593,6 +597,7 @@
 <button class="px-gutter-xl py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity duration-state-change" disabled="" id="combo-order-btn" onclick="window.azraDesktop.orderCustomCombo()" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_custom">Order Custom Set via WhatsApp</span>
 </button>
+<button class="px-gutter-xl py-gutter-md border border-dark-outline rounded-sm font-label text-label-md disabled:opacity-40" disabled id="combo-cart-btn" onclick="window.azraDesktop.addCustomComboToCart()" type="button">Add set to cart</button>
 </div>
 </div>
 </div>
@@ -773,6 +778,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" id="qv-order-btn" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_whatsapp">Order via WhatsApp</span>
 </button>
+<button class="w-full px-gutter-lg py-gutter-md border border-light-outline rounded-sm font-label text-label-lg mb-gutter-md" id="qv-cart-btn" type="button"><span data-i18n="btn_add_cart">Add to cart</span></button>
 <div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
 <button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high" onclick="window.azraDesktop.stepQuickView(-1)" type="button">
 <span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_back</span>
@@ -800,6 +806,7 @@
 <button aria-label="Open navigation menu" class="w-10 h-10 inline-flex items-center justify-center rounded-sm border border-light-outline-variant text-light-on-surface" onclick="document.getElementById('mobile-nav-drawer').showModal()" type="button">
 <span aria-hidden="true" class="material-symbols-outlined">menu</span>
 </button>
+<a aria-label="Cart" class="px-gutter-sm py-gutter-xs border border-light-outline rounded-sm font-label text-label-md text-light-on-surface" href="/checkout/"><span data-i18n="cart_link">Cart</span> · <span data-cart-count>0</span></a>
 </div>
 </div>
 </header>
@@ -909,6 +916,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg" onclick="window.azraMobile.orderWhatsApp('Oud Duo (Oriental Oud + Oud Noor) — Tk 749')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="window.azraMobile.addNamedComboToCart('oud-duo')" type="button">Add Oud Duo to cart</button>
 </article>
 <!-- Rose & Oud -->
 <article class="bg-dark-surface-container border border-dark-outline-variant p-gutter-lg rounded-sm flex flex-col gap-gutter-md">
@@ -936,6 +944,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg" onclick="window.azraMobile.orderWhatsApp('Rose &amp; Oud (Rose Milk + Oriental Oud) — Tk 749')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="window.azraMobile.addNamedComboToCart('rose-oud')" type="button">Add Rose &amp; Oud to cart</button>
 </article>
 <!-- All 5 -->
 <article class="bg-dark-surface-container-high border border-dark-primary p-gutter-lg rounded-sm flex flex-col gap-gutter-md">
@@ -973,6 +982,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg" onclick="window.azraMobile.orderWhatsApp('All 5 Collection — Tk 1,649')" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_set">Order Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md" onclick="window.azraMobile.addNamedComboToCart('all-5')" type="button">Add All 5 to cart</button>
 </article>
 </div>
 <!-- Mobile Pick Any 2 / Pick Any 3 Builder -->
@@ -1008,6 +1018,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-lg disabled:opacity-40" disabled="" id="mobile-combo-order-btn" onclick="window.azraMobile.orderCustomCombo()" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_custom">Order Custom Set via WhatsApp</span>
 </button>
+<button class="w-full mt-gutter-sm px-gutter-lg py-gutter-md border border-dark-outline rounded-sm font-label text-label-md disabled:opacity-40" disabled="" id="mobile-combo-cart-btn" onclick="window.azraMobile.addCustomComboToCart()" type="button">Add set to cart</button>
 </div>
 </div>
 </section>
@@ -1150,6 +1161,7 @@
 <button class="w-full px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg mb-gutter-md" id="mobile-qv-order-btn" type="button">
 <span data-design-text-token="label-lg" data-i18n="btn_order_whatsapp">Order via WhatsApp</span>
 </button>
+<button class="w-full px-gutter-lg py-gutter-md border border-light-outline rounded-sm font-label text-label-lg mb-gutter-md" id="mobile-qv-cart-btn" type="button"><span data-i18n="btn_add_cart">Add to cart</span></button>
 <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
 <button class="px-gutter-md py-gutter-sm border border-light-outline rounded-sm font-label text-label-md" onclick="window.azraMobile.stepQuickView(-1)" type="button">
 <span data-design-text-token="label-md" data-i18n="btn_prev">Previous</span>

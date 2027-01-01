@@ -1,3 +1,6 @@
+import { cart } from "./cart-store.js";
+window.azraCart = cart;
+
 function createScopedDocument(root, idPrefix = "") {
   const ownerDocument = root.ownerDocument;
   const prefixedId = (id) => idPrefix && !id.startsWith(idPrefix) ? idPrefix + id : id;
@@ -53,6 +56,8 @@ function mountDesktop(root) {
           nav_shop: "Shop",
           nav_combos: "Combos",
           nav_about: "About",
+          cart_link: "Cart",
+          btn_add_cart: "Add to cart",
           hero_eyebrow: "Exhibition 01 — Five Fragrances",
           hero_title: "A quiet study in five distinct fragrances.",
           hero_sub:
@@ -131,6 +136,8 @@ function mountDesktop(root) {
           nav_shop: "কালেকশন",
           nav_combos: "কম্বো সেট",
           nav_about: "সম্পর্কে",
+          cart_link: "কার্ট",
+          btn_add_cart: "কার্টে যোগ করুন",
           hero_eyebrow: "প্রদর্শনী ০১ — পাঁচটি সুগন্ধি",
           hero_title: "পাঁচটি স্বতন্ত্র সুগন্ধির এক শান্ত প্রদর্শনী।",
           hero_sub:
@@ -458,6 +465,10 @@ function mountDesktop(root) {
           orderWhatsApp(
             `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
           );
+        document.getElementById("qv-cart-btn").onclick = () => {
+          window.azraCart.addProduct(p.id, Number(productSizes[currentQvIndex].replace(/ml/i, "")), 1);
+          closeQuickView();
+        };
       }
 
       function setComboMode(mode) {
@@ -577,6 +588,7 @@ function mountDesktop(root) {
         const priceEl = document.getElementById("combo-price-summary");
         const namesEl = document.getElementById("combo-selected-names");
         const orderBtn = document.getElementById("combo-order-btn");
+        const cartBtn = document.getElementById("combo-cart-btn");
 
         countEl.textContent =
           currentLang === "en"
@@ -605,6 +617,7 @@ function mountDesktop(root) {
         }
 
         orderBtn.disabled = selectedComboIds.length !== comboMode;
+        if (cartBtn) cartBtn.disabled = selectedComboIds.length !== comboMode;
       }
 
       function orderCustomCombo() {
@@ -617,6 +630,20 @@ function mountDesktop(root) {
           .join(" + ");
         const price = comboMode === 2 ? "Tk 749" : "Tk 1,049";
         orderWhatsApp(`Pick Any ${comboMode} (${names}) — ${price}`);
+      }
+
+      function addNamedComboToCart(comboId) {
+        const combo = canonicalCatalogue?.combos.find((item) => item.id === comboId);
+        if (!combo?.productIds) return;
+        window.azraCart.addCombo(comboId, combo.productIds.map((productId) => ({ productId, sizeMl: 10 })));
+      }
+
+      function addCustomComboToCart() {
+        if (selectedComboIds.length !== comboMode) return;
+        window.azraCart.addCombo(`pick-${comboMode}`, selectedComboIds.map((productId) => ({
+          productId,
+          sizeMl: Number((comboSizes[productId] || "10ml").replace(/ml/i, "")),
+        })));
       }
 
       function priceLabel(amount) {
@@ -676,7 +703,7 @@ function mountDesktop(root) {
         renderComboBuilder();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, closeQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraDesktop = { variantImage, setQuickViewGallery, setCardView, renderDesktopProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, closeQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountDesktop(document.querySelector("#azra-desktop-layout"));
@@ -720,6 +747,8 @@ function mountMobile(root) {
           nav_shop: "Shop",
           nav_combos: "Combos",
           nav_about: "About",
+          cart_link: "Cart",
+          btn_add_cart: "Add to cart",
           hero_eyebrow: "Exhibition 01 — Five Fragrances",
           hero_title: "A quiet study in five distinct fragrances.",
           hero_sub:
@@ -779,6 +808,8 @@ function mountMobile(root) {
           nav_shop: "কালেকশন",
           nav_combos: "কম্বো সেট",
           nav_about: "সম্পর্কে",
+          cart_link: "কার্ট",
+          btn_add_cart: "কার্টে যোগ করুন",
           hero_eyebrow: "প্রদর্শনী ০১ — পাঁচটি সুগন্ধি",
           hero_title: "পাঁচটি স্বতন্ত্র সুগন্ধির এক শান্ত প্রদর্শনী।",
           hero_sub:
@@ -1041,6 +1072,10 @@ function mountMobile(root) {
           orderWhatsApp(
             `Product: ${p.name} | Size: ${productSizes[currentQvIndex]} | Quantity: 1`,
           );
+        document.getElementById("qv-cart-btn").onclick = () => {
+          window.azraCart.addProduct(p.id, Number(productSizes[currentQvIndex].replace(/ml/i, "")), 1);
+          closeQuickView();
+        };
       }
 
       function setComboMode(mode) {
@@ -1158,6 +1193,8 @@ function mountMobile(root) {
                 .join(", ");
         document.getElementById("combo-order-btn").disabled =
           selectedComboIds.length !== comboMode;
+        const cartButton = document.getElementById("combo-cart-btn");
+        if (cartButton) cartButton.disabled = selectedComboIds.length !== comboMode;
       }
 
       function orderCustomCombo() {
@@ -1171,6 +1208,20 @@ function mountMobile(root) {
         orderWhatsApp(
           `Pick Any ${comboMode} (${names}) — ${comboMode === 2 ? "Tk 749" : "Tk 1,049"}`,
         );
+      }
+
+      function addNamedComboToCart(comboId) {
+        const combo = canonicalCatalogue?.combos.find((item) => item.id === comboId);
+        if (!combo?.productIds) return;
+        window.azraCart.addCombo(comboId, combo.productIds.map((productId) => ({ productId, sizeMl: 10 })));
+      }
+
+      function addCustomComboToCart() {
+        if (selectedComboIds.length !== comboMode) return;
+        window.azraCart.addCombo(`pick-${comboMode}`, selectedComboIds.map((productId) => ({
+          productId,
+          sizeMl: Number((comboSizes[productId] || "10ml").replace(/ml/i, "")),
+        })));
       }
 
       function priceLabel(amount) {
@@ -1230,7 +1281,7 @@ function mountMobile(root) {
         renderComboBuilder();
         applyLanguage(window.azraLanguage || currentLang);
       }
-  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
+  window.azraMobile = { variantImage, setQuickViewGallery, setMobileCardView, renderMobileProducts, applyLanguage, inferOrderPayload, orderWhatsApp, openQuickView, stepQuickView, setQvSize, renderQuickView, setComboMode, setComboItemSize, toggleComboProduct, renderComboStage, renderComboBuilder, orderCustomCombo, addNamedComboToCart, addCustomComboToCart, priceLabel, priceFor, canonicalizePriceCopy, initializeAzraCatalogue };
   initializeAzraCatalogue().catch((error) => console.error("AZRA catalogue failed to load", error));
 }
 mountMobile(document.querySelector("#azra-mobile-layout"));

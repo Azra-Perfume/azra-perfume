@@ -112,7 +112,10 @@ ${compiledLayouts.map((layout) => layout.markup).join("\n")}
 </html>
 `;
 
-const scopedScript = `function createScopedDocument(root, idPrefix = "") {
+const scopedScript = `import { cart } from "./cart-store.js";
+window.azraCart = cart;
+
+function createScopedDocument(root, idPrefix = "") {
   const ownerDocument = root.ownerDocument;
   const prefixedId = (id) => idPrefix && !id.startsWith(idPrefix) ? idPrefix + id : id;
   const scopeSelector = (selector) => idPrefix ? selector.replace(/#([A-Za-z][\\w-]*)/g, (_, id) => "#" + prefixedId(id)) : selector;
