@@ -1,5 +1,5 @@
 # SEO release report
 
-Local implementation and verification are complete: five canonical product routes, Journal index and eight crawlable article routes, unique metadata, source-level JSON-LD, internal links, robots rules and a 15-URL public sitemap. The browser suite loaded the Journal index and every article at desktop and mobile widths and confirmed each feature image loaded.
+The release is merged into `main` and deployed. The homepage, five product routes, Journal index, eight article routes, robots and sitemap returned successful production HTTP responses. The catalogue API returned five products and ten variants at the approved prices. Local Playwright confirmed all Journal routes and feature images at desktop and mobile widths.
 
-The complete branch is pushed, but the release was not merged or deployed. Production Pages variables/secrets could not be fully verified: Wrangler showed no secret names and cannot inspect ordinary plaintext variables. Confirm required production configuration before the main push. Existing production baseline HTTP checks passed. Search Console access was not available, so sitemap submission and indexing requests are not claimed. Google indexing is not asserted.
+The public sitemap contains 15 canonical URLs. Product and Article JSON-LD is present in initial HTML. Search Console access was unavailable, so sitemap submission and indexing requests were not made. Google indexing is not asserted.
