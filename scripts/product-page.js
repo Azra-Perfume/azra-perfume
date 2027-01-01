@@ -1,4 +1,5 @@
 import { cart } from "./cart-store.js";
+import { comboFromPrice, selectedComboPrice } from "../functions/lib/pricing.js";
 
 const translations = {
   "Shop": "দোকান", "Combos": "কম্বো", "About": "আমাদের সম্পর্কে", "Collection": "সংগ্রহ",
@@ -17,8 +18,8 @@ const translations = {
   "Please select 6ml or 10ml before ordering.": "অর্ডারের আগে ৬ বা ১০ মিলি বেছে নিন।",
   "Inspect": "দেখুন", "Inspect Full View": "বড় করে দেখুন", "Previous": "আগেরটি", "Next": "পরেরটি",
   "Delivery charges extra": "ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে", "Delivery charge confirmed by phone": "ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে",
-  "All individual fragrances Tk 399. Delivery charges are extra.": "সব সুগন্ধি ৬ ও ১০ মিলি সাইজে পাওয়া যায়। ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে।",
-  "Both 6ml and 10ml editions are offered at Tk 399 each.": "৬ ও ১০ মিলি—দুই সাইজই পাওয়া যায়।",
+  "All five fragrances are available in 6ml and 10ml sizes. Delivery charge extra, confirmed by phone.": "পাঁচটি সুগন্ধিই ৬ ও ১০ মিলি সাইজে পাওয়া যায়। ডেলিভারি চার্জ ফোনে নিশ্চিত করা হবে।",
+  "Choose a 6ml bottle for Tk 449 or a 10ml bottle for Tk 549.": "৬ মিলি বোতল ৪৪৯ টাকা অথবা ১০ মিলি বোতল ৫৪৯ টাকা।",
   "6ml & 10ml Sizes": "৬ ও ১০ মিলি সাইজ", "All 5 Collection": "সব ৫টি সুগন্ধি",
   "Combo Savings": "কম্বো সাশ্রয়", "Daily Signature Duo": "দৈনিক সিগনেচার ডুও",
   "Need help choosing between 6ml and 10ml or building a gift set?": "সাইজ বা উপহারের সেট বাছতে সাহায্য লাগবে?",
@@ -135,20 +136,29 @@ function renderComboCards() {
   const sections = [...document.querySelectorAll("section")].filter((node) => [...node.querySelectorAll("h2")].some((heading) => /curated sets|curated combo/i.test(heading.textContent)));
   const relevant = catalogue.combos.filter((combo) => combo.productIds?.includes(product.id) || combo.pickCount);
   for (const section of sections) {
-    const grid = [...section.querySelectorAll(":scope > div > .grid")].at(-1) || section.querySelector(".grid");
-    if (!grid) continue;
+    let grid = section.querySelector(":scope > [data-product-combo-grid]");
+    if (!grid) {
+      grid = document.createElement("div");
+      grid.dataset.productComboGrid = "";
+      grid.className = "max-w-[1440px] mx-auto w-full grid grid-cols-1 md:grid-cols-3 gap-gutter-md";
+      const heading = [...section.querySelectorAll("h2")].find((node) => /curated sets|curated combo/i.test(node.textContent));
+      if (!heading) continue;
+      const eyebrow = [...section.querySelectorAll("[data-i18n='combos_eyebrow']")][0];
+      const header = heading.cloneNode(true);
+      section.replaceChildren(...[eyebrow?.cloneNode(true), header, grid].filter(Boolean));
+    }
     grid.replaceChildren(...relevant.map((combo) => {
       const card = document.createElement("article");
       card.className = "bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm";
       const title = document.createElement("h3"); title.className = "font-headline text-headline-sm"; title.textContent = combo.name[language] || combo.name.en;
       const description = document.createElement("p"); description.className = "font-body text-body-md";
       description.textContent = combo.pickCount ? (language === "en" ? `Choose ${combo.pickCount} distinct fragrances in 6ml or 10ml.` : `৬ বা ১০ মিলি সাইজে ${combo.pickCount}টি আলাদা সুগন্ধি বেছে নিন।`) : combo.productIds.map((id) => catalogue.products.find((row) => row.id === id)?.name?.[language]).filter(Boolean).join(" + ");
-      const price = document.createElement("strong"); price.className = "font-headline text-headline-sm"; price.textContent = money(combo.priceBdt);
+      const price = document.createElement("strong"); price.className = "font-headline text-headline-sm";
       card.append(title, description, price);
       let selected = comboSelections.get(combo.id) || [];
       if (combo.pickCount) {
         const choices = document.createElement("div"); choices.className = "flex flex-col gap-gutter-xs";
-        for (const candidate of catalogue.products.filter((row) => row.variants.some((variant) => variant.inStock))) {
+        for (const candidate of catalogue.products.filter((row) => row.active !== false && row.variants.some((variant) => variant.inStock))) {
           const label = document.createElement("label");
           const checked = selected.find((entry) => entry.productId === candidate.id);
           const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = Boolean(checked); checkbox.disabled = !checked && selected.length >= combo.pickCount;
@@ -160,7 +170,7 @@ function renderComboCards() {
           if (checked) {
             const select = document.createElement("select");
             for (const variant of candidate.variants.filter((entry) => entry.inStock)) { const option = document.createElement("option"); option.value = String(variant.sizeMl); option.textContent = `${variant.sizeMl}ml`; option.selected = Number(checked.sizeMl) === variant.sizeMl; select.append(option); }
-            select.addEventListener("change", () => { selected = selected.map((entry) => entry.productId === candidate.id ? { ...entry, sizeMl: Number(select.value) } : entry); comboSelections.set(combo.id, selected); }); label.append(select);
+            select.addEventListener("change", () => { selected = selected.map((entry) => entry.productId === candidate.id ? { ...entry, sizeMl: Number(select.value) } : entry); comboSelections.set(combo.id, selected); renderComboCards(); }); label.append(select);
           }
           choices.append(label);
         }
@@ -168,7 +178,10 @@ function renderComboCards() {
       }
       const button = document.createElement("button"); button.type = "button"; button.className = "bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md text-center"; button.textContent = language === "en" ? "Order Now" : "অর্ডার করুন";
       const members = combo.pickCount ? selected : combo.productIds.map((id) => { const row = catalogue.products.find((entry) => entry.id === id); return { productId: id, sizeMl: row?.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl || row?.variants.find((variant) => variant.inStock)?.sizeMl }; });
-      button.disabled = members.length !== (combo.pickCount || combo.productIds.length) || members.some((entry) => !entry.sizeMl);
+      const available = combo.pickCount ? comboFromPrice(combo, catalogue.products) !== null : members.length === combo.productIds.length && members.every((entry) => catalogue.products.find((row) => row.id === entry.productId && row.active !== false)?.variants.some((variant) => variant.sizeMl === entry.sizeMl && variant.inStock));
+      const total = members.length === (combo.pickCount || combo.productIds.length) ? selectedComboPrice(members, catalogue.products) : null;
+      price.textContent = total === null ? `From ${money(combo.priceBdt)}` : money(total);
+      button.disabled = !available || members.length !== (combo.pickCount || combo.productIds.length) || members.some((entry) => !entry.sizeMl);
       button.addEventListener("click", () => { if (button.disabled) return; cart.addCombo(combo.id, members); location.assign("/checkout/"); });
       card.append(button);
       if (catalogue.settings?.showWhatsAppButton !== false && catalogue.settings?.whatsappNumber) {
@@ -286,7 +299,7 @@ async function initialize() {
     for (const [from, to] of [["/#collection", "/#mobile-collection"], ["/#combos", "/#mobile-combos"], ["/#about", "/#mobile-about"]]) {
       mobileLayout?.querySelectorAll(`a[href="${from}"]`).forEach((link) => { link.href = to; });
     }
-    const response = await fetch("/api/catalog", { headers: { accept: "application/json" } });
+const response = await fetch("/api/catalog", { headers: { accept: "application/json" } });
     if (!response.ok) throw new Error("catalogue");
     catalogue = await response.json();
     product = catalogue.products.find((item) => item.id === slug);
@@ -303,7 +316,8 @@ async function initialize() {
     wirePage();
     updateProductImages();
     updateLanguage();
-  } catch {
+  } catch (error) {
+    console.error("AZRA product catalogue unavailable", error);
     document.querySelectorAll("main").forEach((main) => { main.innerHTML = "<p>Catalogue temporarily unavailable. Please try again.</p>"; });
   }
 }

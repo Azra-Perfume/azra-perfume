@@ -1,6 +1,7 @@
 import { consumeOrderLimit, verifyTurnstile } from "../lib/rate-limit.js";
 import { readLimitedJson } from "../lib/request.js";
 import { normalizeDeliveryArea } from "../lib/validation.js";
+import { calculateComboPrice } from "../lib/pricing.js";
 
 const phonePattern = /^01[3-9]\d{8}$/;
 
@@ -48,28 +49,32 @@ async function priceLines(db, lines) {
     } else if (line.type === "combo") {
       const comboId = text(line.comboId, 80);
       if (!comboId) return null;
-      const combo = await db.prepare("SELECT id,name_en,price_bdt,pick_count FROM combos WHERE id=? AND active=1").bind(comboId).first();
+      const combo = await db.prepare("SELECT id,name_en,pick_count FROM combos WHERE id=? AND active=1").bind(comboId).first();
       if (!combo) return null;
       const selected = Array.isArray(line.items) ? line.items : [];
       if (selected.some((item) => !item || typeof item !== "object" || Array.isArray(item))) return null;
       const ids = selected.map((item) => text(item.productId, 80));
       const sizes = selected.map((item) => Number(item.sizeMl));
       if (ids.some((id) => !id) || new Set(ids).size !== ids.length || sizes.some((size) => ![6, 10].includes(size))) return null;
-      if (combo.pick_count && ids.length !== combo.pick_count) return null;
+      if (combo.pick_count && (![2, 3, 5].includes(combo.pick_count) || ids.length !== combo.pick_count)) return null;
       if (!combo.pick_count) {
         const fixed = await db.prepare("SELECT product_id FROM combo_products WHERE combo_id=? ORDER BY sort_order,product_id").bind(combo.id).all();
         const required = (fixed.results ?? []).map((item) => item.product_id).sort();
-        if (!required.length) return null;
+        if (![2, 3, 5].includes(required.length)) return null;
         if (ids.length !== required.length || [...ids].sort().some((id, index) => id !== required[index])) return null;
       }
+      const unitPrices = [];
       for (const [index, productId] of ids.entries()) {
-        const variant = await db.prepare("SELECT p.name_en,p.active,v.in_stock FROM products p JOIN variants v ON v.product_id=p.id WHERE p.id=? AND v.size_ml=?")
+        const variant = await db.prepare("SELECT p.name_en,p.active,v.price_bdt,v.in_stock FROM products p JOIN variants v ON v.product_id=p.id WHERE p.id=? AND v.size_ml=?")
           .bind(productId, sizes[index]).first();
         if (!variant || !variant.active || !variant.in_stock) return null;
+        unitPrices.push(variant.price_bdt);
       }
-      priced.push({ type: "combo", name: combo.name_en, sizeMl: null, quantity, unitPrice: combo.price_bdt,
+      const unitPrice = calculateComboPrice(unitPrices);
+      if (unitPrice === null) return null;
+      priced.push({ type: "combo", name: combo.name_en, sizeMl: null, quantity, unitPrice,
         selection: selected.map((item, index) => ({ productId: ids[index], sizeMl: sizes[index] })) });
-      subtotal += combo.price_bdt * quantity;
+      subtotal += unitPrice * quantity;
     } else return null;
   }
   return { priced, subtotal };

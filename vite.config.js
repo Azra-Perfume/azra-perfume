@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 
 const staticResources = [
   "assets/products",
+  "assets/journal",
   "assets/stitch/gallery",
   "stitch/desktop/images",
   "stitch/mobile/images",
@@ -11,6 +12,8 @@ const staticResources = [
   "data/catalog.json",
   "_routes.json",
   "sitemap.xml",
+  "robots.txt",
+  "journal",
 ];
 
 function copyRuntimeAssets() {

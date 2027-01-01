@@ -1,4 +1,5 @@
 const storageKey = "azra-cart-v1";
+import { selectedComboPrice, variantPrice } from "../functions/lib/pricing.js";
 
 export function isValidCartQuantity(value) { return Number.isInteger(value) && value >= 1 && value <= 20; }
 export function isValidCartSize(value) { return [6, 10].includes(Number(value)); }
@@ -7,8 +8,11 @@ export function committedQuantity(draft, previous) {
   return isValidCartQuantity(value) ? value : previous;
 }
 
-function validComboItems(items) {
+function validComboItems(items, comboId) {
+  const expectedCount = comboId === "pick-2" || comboId === "oud-duo" || comboId === "rose-oud" ? 2
+    : comboId === "pick-3" ? 3 : comboId === "all-5" ? 5 : null;
   return Array.isArray(items) && items.length >= 2 && items.length <= 5
+    && (expectedCount === null || items.length === expectedCount)
     && items.every((item) => item && typeof item.productId === "string" && item.productId.trim() && isValidCartSize(item.sizeMl))
     && new Set(items.map((item) => item.productId)).size === items.length;
 }
@@ -44,7 +48,7 @@ export function createCartStore(storage = globalThis.localStorage, notify = () =
     return save(items);
   }
   function addCombo(comboId, selectedItems, quantity = 1) {
-    if (typeof comboId !== "string" || !comboId.trim() || !validComboItems(selectedItems) || !isValidCartQuantity(quantity)) return getItems();
+    if (typeof comboId !== "string" || !comboId.trim() || !validComboItems(selectedItems, comboId) || !isValidCartQuantity(quantity)) return getItems();
     const items = getItems();
     items.push({ type: "combo", comboId, items: selectedItems.map(({ productId, sizeMl }) => ({ productId, sizeMl: Number(sizeMl) })), quantity });
     return save(items);
@@ -69,7 +73,11 @@ export function createCartStore(storage = globalThis.localStorage, notify = () =
     return save(items);
   }
   function clear() { return save([]); }
-  return { getItems, addProduct, addCombo, updateQuantity, updateComboSize, remove, clear };
+  function unitPrice(item, products) {
+    return item?.type === "product" ? variantPrice(products?.find((product) => product.id === item.productId), item.sizeMl)
+      : item?.type === "combo" ? selectedComboPrice(item.items, products) : null;
+  }
+  return { getItems, addProduct, addCombo, updateQuantity, updateComboSize, remove, clear, unitPrice };
 }
 
 const memoryStorage = { getItem: () => null, setItem: () => {} };
