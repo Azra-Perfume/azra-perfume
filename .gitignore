@@ -2,6 +2,8 @@
 *.pdf
 /*.jpeg
 node_modules/
+dist/
+assets/site.css
 *.zip
 *.tar.gz
 product-images/

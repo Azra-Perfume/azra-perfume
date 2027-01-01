@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (min-width: 768px) {
+  #azra-mobile-layout { display: none !important; }
+  #azra-desktop-layout { display: block; }
+}
+
+@media (max-width: 767px) {
+  #azra-desktop-layout { display: none !important; }
+  #azra-mobile-layout { display: block; }
+  body { overflow-x: hidden; }
+}
