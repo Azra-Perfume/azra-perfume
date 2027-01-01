@@ -8,6 +8,7 @@ const generatedScript = await readFile("scripts/storefront.js", "utf8");
 const generatedPage = await readFile("index.html", "utf8");
 const routes = JSON.parse(await readFile("dist/_routes.json", "utf8"));
 const sitemap = await readFile("sitemap.xml", "utf8");
+const builtSitemap = await readFile("dist/sitemap.xml", "utf8");
 const productPageScript = await readFile("scripts/product-page.js", "utf8");
 
 test("seed preserves approved products, ten variants, prices, and named combos", () => {
@@ -88,6 +89,7 @@ test("sitemap lists the homepage and all five canonical product routes", async (
     assert.match(page, /name="description"/);
   }
   assert.match(sitemap, /https:\/\/azraperfume\.com\//);
+  assert.equal(builtSitemap, sitemap);
 });
 
 test("product pages wire gallery viewers and route mobile section links to visible homepage sections", () => {
