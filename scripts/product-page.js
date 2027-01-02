@@ -306,7 +306,7 @@ const response = await fetch("/api/catalog", { headers: { accept: "application/j
     if (!product) throw new Error("product");
     size = product.variants.find((variant) => variant.sizeMl === 10 && variant.inStock)?.sizeMl
       || product.variants.find((variant) => variant.inStock)?.sizeMl || null;
-    document.title = `${product.name.en} | AZRA Perfume`;
+    document.title = `${product.name.en} Price in Bangladesh, 6ml & 10ml | AZRA`;
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", product.description.en);
     document.querySelectorAll("#product-desktop-layout span, #product-mobile-layout span, #product-desktop-layout p, #product-mobile-layout p").forEach((node) => {
