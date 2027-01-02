@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { articles } from "../scripts/journal-content.mjs";
 
 const seed = JSON.parse(await readFile("data/catalog.json", "utf8"));
 const sitemap = await readFile("sitemap.xml", "utf8");
@@ -28,10 +29,8 @@ test("public product pages have unique metadata, canonicals and source-level pri
 
 test("homepage and all journal routes have crawlable metadata and valid initial-source JSON-LD", async () => {
   const pages = ["index.html", "journal/index.html", ...seed.products.map((product) => `products/${product.id}/index.html`)];
-  const content = await readFile("scripts/journal-content.mjs", "utf8");
-  const slugs = [...content.matchAll(/slug: "([a-z0-9-]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 8);
-  for (const slug of slugs) pages.push(`journal/${slug}/index.html`);
+  assert.equal(articles.length, 8);
+  for (const article of articles) pages.push(`journal/${article.slug}/index.html`);
   const titles = new Set();
   for (const page of pages) {
     const html = await readFile(page, "utf8");
@@ -40,11 +39,36 @@ test("homepage and all journal routes have crawlable metadata and valid initial-
     assert.match(html, /name="description"/);
     assert.ok(extractSchema(html).length > 0, `${page} needs JSON-LD in initial HTML`);
   }
-  for (const slug of slugs) {
-    assert.ok(sitemap.includes(`https://azraperfume.com/journal/${slug}/`));
-    const html = await readFile(`journal/${slug}/index.html`, "utf8");
-    assert.match(html, /<article class="journal-body">/);
-    assert.match(html, /<img[^>]+width="1200" height="780"/);
+  const landing = await readFile("journal/index.html", "utf8");
+  assert.equal((landing.match(/class="journal-card(?: journal-card-featured)?"/g) || []).length, 8);
+  for (const article of articles) {
+    const route = `/journal/${article.slug}/`;
+    assert.ok(sitemap.includes(`https://azraperfume.com${route}`));
+    const html = await readFile(`journal/${article.slug}/index.html`, "utf8");
+    assert.match(html, /class="journal-prose"/);
+    assert.match(html, new RegExp(`src="${article.coverImage.replaceAll("/", "\\/")}"`));
+    assert.match(html, new RegExp(`width="${article.coverWidth}" height="${article.coverHeight}"`));
+    assert.doesNotMatch(html, /Hugo Boss|Dolce Vita|Tk 399|Tk 749|Tk 1,049/);
+    for (const match of html.matchAll(/href="(\/journal\/[^"]+)"/g)) {
+      const target = match[1].replace(/\/$/, "");
+      assert.ok(target === "/journal" || await readFile(`.${target}/index.html`).then(() => true, () => false), `${article.slug} links to a real Journal route: ${target}`);
+    }
+  }
+  const storyPage = await readFile(`journal/${articles[0].slug}/index.html`, "utf8");
+  for (const product of seed.products) {
+    assert.ok(storyPage.includes(product.name.en));
+    assert.ok(storyPage.includes(`${product.variants.find((variant) => variant.sizeMl === 6).priceBdt}`));
+    assert.ok(storyPage.includes(`${product.variants.find((variant) => variant.sizeMl === 10).priceBdt}`));
+  }
+  const allJournalHtml = [landing, ...await Promise.all(articles.map((article) => readFile(`journal/${article.slug}/index.html`, "utf8")))].join("\n");
+  assert.doesNotMatch(allJournalHtml, /Hugo Boss|Dolce Vita|Tk 399|Tk 749|Tk 1,049/);
+  const homepage = await readFile("index.html", "utf8");
+  assert.equal((homepage.match(/class="azra-journal-home"/g) || []).length, 2);
+  assert.equal((homepage.match(/class="azra-journal-home-stack"/g) || []).length, 2);
+  for (const product of seed.products) {
+    const html = await readFile(`products/${product.id}/index.html`, "utf8");
+    assert.match(html, /journal-product-reading/);
+    assert.match(html, /href="\/journal\//);
   }
 });
 
