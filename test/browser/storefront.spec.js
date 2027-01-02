@@ -62,14 +62,56 @@ for (const viewport of [{ name: "desktop", width: 1280, height: 900 }, { name: "
       const slugs = ["stories-behind-five-fragrances", "how-perfume-is-made", "how-azra-inspired-fragrances-are-prepared", "top-heart-base-notes", "layering-spray-fragrances", "fragrance-in-bangladesh-humidity", "combine-oud-floral-fresh", "choosing-inspired-fragrance"];
       await page.goto("/journal/");
       await expect(page.locator("h1:visible").first()).toBeVisible();
+      const cards = page.locator(".journal-index-grid .journal-card");
+      await expect(cards).toHaveCount(8);
+      for (let index = 0; index < await cards.count(); index += 1) {
+        const card = cards.nth(index);
+        await expect(card.locator("a[href^='/journal/']").first()).toHaveAttribute("href", /\/journal\/[a-z0-9-]+\//);
+        await card.locator("img").scrollIntoViewIfNeeded();
+        expect(await card.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+      }
       for (const slug of slugs) {
         await page.goto(`/journal/${slug}/`);
         await expect(page.locator("h1:visible").first()).toBeVisible();
         const feature = page.locator("main img").first();
         await expect(feature).toBeVisible();
         expect(await feature.evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+        await expect(page.locator(".journal-related-grid .journal-card")).toHaveCount(2);
+        for (const link of await page.locator(".journal-related-grid a[href^='/journal/']").all()) {
+          await expect(link).toHaveAttribute("href", /\/journal\/[a-z0-9-]+\//);
+        }
         expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(viewport.width);
       }
+    });
+
+    test("homepage editorial section and navigation link to the Journal", async ({ page }) => {
+      await mockCatalogue(page);
+      await page.goto("/");
+      const homeJournal = page.locator(".azra-journal-home:visible").first();
+      await expect(homeJournal).toBeVisible();
+      await expect(homeJournal.locator(".journal-card")).toHaveCount(4);
+      const journalImages = homeJournal.locator(".journal-card img");
+      for (let index = 0; index < await journalImages.count(); index += 1) {
+        const image = journalImages.nth(index);
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((node) => node.complete && node.naturalWidth > 0)).toBe(true);
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+      await expect(homeJournal.locator('a[href="/journal/"]').first()).toBeVisible();
+      await page.screenshot({ path: `/tmp/azra-journal-${viewport.name}.png`, fullPage: true });
+      if (viewport.name === "mobile") {
+        await page.locator('button[onclick*="mobile-nav-drawer"][onclick*="showModal"]').first().click();
+        const drawer = page.locator("dialog[open]");
+        const journalLink = drawer.locator('a[href*="journal"]');
+        await expect(journalLink).toBeVisible();
+        await expect(journalLink).toHaveAttribute("href", /journal\/$/);
+        await drawer.locator('button[onclick*="close()"]:visible').click();
+      } else {
+        await expect(page.locator('nav[aria-label="Primary navigation"] a[href="/journal/"]')).toBeVisible();
+      }
+      await page.locator('footer a[href="/journal/"]:visible').first().click();
+      await expect(page).toHaveURL(/\/journal\/$/);
     });
 
     for (const slug of ["oriental-oud", "oud-noor", "rose-milk", "hugo-boss", "dolce-vita"]) {
@@ -79,9 +121,11 @@ for (const viewport of [{ name: "desktop", width: 1280, height: 900 }, { name: "
         await mockCatalogue(page);
         await page.goto(`/products/${slug}/`);
         await expect(page.locator("h1:visible").first()).toBeVisible();
-        const gallery = page.locator("[data-product-combo-grid]:visible").first();
-        await expect(gallery).toBeVisible();
-        await expect(gallery.locator("article")).toHaveCount(catalogue.combos.filter((combo) => combo.productIds?.includes(slug) || combo.pickCount).length);
+        await expect(page.locator(".journal-product-reading:visible")).toBeVisible();
+        const comboHeading = page.getByRole("heading", { name: /Pair .* curated combo/ });
+        await expect(comboHeading).toBeVisible();
+        const comboSection = comboHeading.locator("xpath=ancestor::section[1]");
+        await expect(comboSection.locator("article")).toHaveCount(catalogue.combos.filter((combo) => combo.productIds?.includes(slug) || combo.pickCount).length);
         const open = page.locator("[data-lightbox-open]:visible").first();
         await open.click();
         const dialog = page.locator("dialog:visible").first();

@@ -24,4 +24,17 @@ The public names Sage Reserve and Golden Reverie keep the original product IDs a
 
 ## Original image inventory
 
-Eight custom SVG illustrations are generated at `assets/journal/<article-slug>.svg`; each article uses only its own file. They use muted botanical colours and abstract glass/light forms, with no stock imagery, people, animals, competitor images, fragrance-house bottles or fabricated AZRA packaging. Each has descriptive alt text and a 1200×780 intrinsic viewBox; article pages include width and height attributes. Article feature images load eagerly; landing cards are lazy-loaded.
+The Stitch Journal design references are the desktop and mobile `code.html` files for `azra_the_fragrance_journal`, all eight `azra_journal_*` article folders, and `azra_fragrance_exhibition`. Only the editorial layouts and matching image assets were adapted; Stitch copy was not treated as factual authority. Eight distinct cover images are deduplicated and optimized as local WebP files in `assets/journal/features/`:
+
+| Article | Stitch source | Published asset | Dimensions |
+| --- | --- | --- | ---: |
+| The Stories Behind Five Famous Fragrances | `azra_journal_stories_behind_five_fragrances_desktop/images/image_1.png` | `stories-behind-five-fragrances.webp` | 896×1200 |
+| How Perfume Is Made | `azra_journal_how_perfume_is_made_desktop/images/image_1.png` | `how-perfume-is-made.webp` | 896×1200 |
+| How AZRA's Inspired Fragrances Are Prepared | `azra_journal_how_azra_sprays_are_prepared_desktop/images/image_1.png` | `how-azra-inspired-fragrances-are-prepared.webp` | 1200×896 |
+| Understanding Top, Heart and Base Notes | `azra_journal_top_heart_base_notes_desktop/images/image_1.png` | `top-heart-base-notes.webp` | 896×1200 |
+| How to Layer Spray Fragrances | `azra_journal_layering_spray_fragrances_desktop/images/image_1.png` | `layering-spray-fragrances.webp` | 896×1200 |
+| Wearing Fragrance in Bangladesh's Heat and Humidity | `azra_journal_fragrance_in_bangladesh_humidity_desktop/images/image_1.png` | `fragrance-in-bangladesh-humidity.webp` | 1200×896 |
+| Combining Oud, Floral and Fresh Fragrances | `azra_journal_combining_oud_floral_fresh_desktop/images/image_1.png` | `combine-oud-floral-fresh.webp` | 1024×1024 |
+| How to Choose an Inspired Fragrance | `azra_journal_choosing_an_inspired_fragrance_desktop/images/image_1.png` | `choosing-inspired-fragrance.webp` | 896×1200 |
+
+The homepage Journal section follows `azra_fragrance_exhibition_desktop` and `_mobile`; the referenced card artwork in `images/image_14.png` through `image_17.png` corresponds to its editorial image direction. Images are compressed WebP still lifes with descriptive alt text, intrinsic dimensions in generated HTML, and lazy loading on cards. No embedded base64, Stitch preview screenshots, external stock images, people, animals, competitor images, fragrance-house bottles or fabricated AZRA packaging are shipped. The first story image is shared between the landing feature and its article instead of duplicated.
